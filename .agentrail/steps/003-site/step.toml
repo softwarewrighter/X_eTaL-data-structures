@@ -1,6 +1,6 @@
 number = 3
 slug = "site"
-status = "pending"
+status = "in-progress"
 description = "Build the live site in site/ by adapting ../X_eTaL-libraries/site (Yew/WASM, ..."
 role = "production"
 context_files = []
