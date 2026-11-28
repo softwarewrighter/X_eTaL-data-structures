@@ -1,9 +1,10 @@
 number = 3
 slug = "site"
-status = "in-progress"
+status = "completed"
 description = "Build the live site in site/ by adapting ../X_eTaL-libraries/site (Yew/WASM, ..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:10:04"
+completed_at = "2026-11-28T08:47:07"
 task_type = "site"
-commits = []
+commits = ["df31a600e13398a914318184f19adc67ddf4473c"]

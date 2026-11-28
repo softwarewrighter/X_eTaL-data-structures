@@ -1,0 +1,11 @@
+{
+  "task_type": "site",
+  "state": {
+    "number": 3,
+    "step": "site"
+  },
+  "action": "Copied and adapted site/ and page scripts; native and wasm builds; wrote browser-check with a negative test; published gh-pages; Pages already serving gh-pages; check-live.",
+  "result": "success",
+  "reward": 1,
+  "timestamp": "2026-11-28T08:47:07"
+}
