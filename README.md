@@ -1,5 +1,12 @@
 # X_eTaL data structures
 
+<img src="images/modern-xetal-logo.jpg" alt="X_eTaL" width="130">
+
+<p align="center">
+  <b><a href="https://softwarewrighter.github.io/X_eTaL-data-structures/">The live demo</a></b>
+  -- every library's demos, editable and runnable in your browser (WebAssembly; being built)
+</p>
+
 Data structures written in
 [X_eTaL](https://github.com/softwarewrighter/X_eTaL), the eXperimental
 Extensible Typed Array Language: stacks, queues, linked lists, heaps,
