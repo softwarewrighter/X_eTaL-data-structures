@@ -12,6 +12,8 @@ archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
 ## 2026-11-28
 
+- `docs` README links the companion X_eTaL-algorithms: a row in the ecosystem table (its live page coming), a paragraph on how it uses these libraries (pinned, through exports, never the reverse), and a Related Projects section.
+
 - `feat` Site footer as the other X_eTaL live demos': copyright, MIT License, the repository, the cross-reference, the pinned X_eTaL and X_eTaL-libraries commits, and build (host, short sha, UTC timestamp) from site/build.rs (rebuilt when the branch's ref moves, not only HEAD).
 
 - `lib` Queue (`qu:`), Deque (`dq:`) and Ring (`rg:`), answering X_eTaL-algorithms' alg DS1. Queue and Deque are two stacks (a pair, front reversed then back; the deque splits the other side in half when an end runs out); Ring is (buffer, head, count) of fixed shape, pushed by `a_mend`, its items the rotation `count t_ake (head - 1) o_- buffer`. Measured first: two stacks are about 3.6 times faster than one vector (a push copies only the back), all three still O(n^2) by DS3. Types tied by never-run guard lambdas so each pair or triple is one type (`(a, a)`, `(a, Int, Int)`); helpers defined above their first use. Tests: basics, laws (FIFO, LIFO at either deque end, FIFO across the ring's wrap, sizes, persistence, `v_alid?`), seven error cases; demos: round-robin scheduling with a queue of rows, the sliding-window maximum by a monotonic deque checked against X_eTaL-libraries' `w_indows`, a moving mean over a ring; reference pages with the measurements. Right-to-left evaluation caught twice (`h - 1 + c` is `h - (1 + c)`), by the laws. The site lists the three; README, plan and the asks file updated. Baselines created and reviewed.

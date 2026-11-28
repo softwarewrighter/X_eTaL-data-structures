@@ -44,6 +44,7 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | ---------- | ------------- | ---- |
 | [X_eTaL](https://github.com/softwarewrighter/X_eTaL) | the language: interpreter, REPL, editor, notebook, browser playground | [playground](https://softwarewrighter.github.io/X_eTaL/) |
 | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) (here) | data structures as tested libraries | [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
+| [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) | algorithms (searching, sorting, graphs, dynamic programming), built on these libraries | coming soon |
 | [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable `.xtl` libraries and `.xtlm` macro libraries | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/) |
 | [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | visual array and scientific programs | [catalog](https://softwarewrighter.github.io/X_eTaL-demos/) |
 | [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games) | interactive games and puzzles | [games](https://softwarewrighter.github.io/X_eTaL-games/) |
@@ -66,6 +67,15 @@ with what is planned, is in [`docs/plan.md`](docs/plan.md).
 Libraries here build on
 [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries)
 (Numbers, Check, Sets, Graphs and others) rather than repeating them.
+
+The companion repository
+[X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms)
+takes the algorithms and uses these libraries (queues for breadth-first
+search, a heap for Dijkstra, union-find for Kruskal) through their
+exported functions, pinned to a commit of this repository; this
+repository never depends on it. What it needs from here, and where
+each need stands, is
+[`docs/X_eTaL-algorithms-asks.md`](docs/X_eTaL-algorithms-asks.md).
 
 ## Build
 
@@ -172,6 +182,17 @@ Development is tracked with agentrail sagas, as in X_eTaL:
 `agentrail status` shows the current step, `agentrail next` its
 instructions. Every step ends with the gate passing, docs updated, a
 commit to `main` and a push.
+
+## Related Projects
+
+- [X_eTaL](https://github.com/softwarewrighter/X_eTaL) -- the language
+  ([try it live](https://softwarewrighter.github.io/X_eTaL/))
+- [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms)
+  -- the companion repository: algorithms built on these data
+  structures
+- [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries)
+  -- the general libraries these build on
+  ([live](https://softwarewrighter.github.io/X_eTaL-libraries/))
 
 ## Links
 
