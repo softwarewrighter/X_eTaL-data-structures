@@ -1,0 +1,37 @@
+# cargo (every workspace shares ./target via .cargo/config.toml)
+/target/
+**/target/
+**/*.rs.bk
+
+# agentrail raw session transcripts (large, local only)
+.agentrail/sessions/*.jsonl
+.agentrail-archive/*/sessions/*.jsonl
+
+# Claude Code local state (shared slash commands may live in .claude/commands/)
+.claude/*
+!.claude/commands/
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# the pinned X_eTaL and X_eTaL-libraries clones (scripts/xetal.sh,
+# scripts/libraries.sh; XETAL_COMMIT and LIBRARIES_COMMIT are tracked),
+# the binary's symlink, local scratch and drawn output
+/tmp/
+work/
+bin/xetal
+
+# uv-managed Python venv for scripts/*.py (never system python; uv.lock is tracked)
+.venv/
+__pycache__/
+
+# the built site: published as the gh-pages branch (just publish), never tracked on main
+/pages/
+site/dist/
+
+# reg-rs: .rgt + .out/.err baselines are committed; .tdb* files are caches
+*.tdb*

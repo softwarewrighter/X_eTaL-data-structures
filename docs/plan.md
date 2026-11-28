@@ -1,0 +1,117 @@
+# Plan
+
+How X_eTaL-data-structures is built: the architecture decisions, the
+catalog of structures, and the saga roadmap. The research behind it is
+`docs/research.pdf` (a design conversation, archival, NOT normative:
+where it and this plan differ, this plan governs).
+
+## Purpose
+
+Data structures implemented in X_eTaL, as reusable `.xtl` libraries
+with tests, demos and reference pages, and a live demo on GitHub Pages
+that runs them in the browser. The point is not to transcribe C++ or
+Java structures but to show what each structure becomes in a typed,
+immutable, array-first language: which ideas carry over (a heap is an
+indexed vector in any language), which change (a linked list is index
+arrays, or a native vector, or a function), and which do not fit yet
+(a recursive cons list needs recursive types; see the asks).
+
+Three references, each used for ideas only, never copied (A10):
+
+- DSA Studio (dsa-studio-nine.vercel.app): breadth, the topics a DSA
+  course covers. It is AGPL-3.0; nothing of it is copied.
+- SICP (Abelson and Sussman): abstraction barriers, constructors and
+  selectors, multiple representations, procedural data, persistence,
+  streams.
+- APL and array programming: whole-array formulations (a set as a
+  membership mask, a graph as a matrix, a queue as circular indexing).
+
+The sibling repository X_eTaL-algorithms (planned, not yet created)
+takes the algorithms; this repository takes the structures and the
+shared infrastructure (research section 9.3).
+
+## Architecture decisions
+
+| # | Decision |
+| - | -------- |
+| A1 | X_eTaL is the implementation language. Each structure is a library, `libs/<Name>/`, laid out exactly as X_eTaL-libraries lays out its libraries: `src/<Name>.xtl` (and `.xtlm` where a macro earns its place), `tests/` (reg-rs baselines: `types.rgt` pins the exports' types, one baseline per test program, `demo-D.rgt` per demo), `docs/README.md` (the reference page), `demos/` and a short `README.md`. The scripts are X_eTaL-libraries' scripts, adapted. |
+| A2 | X_eTaL is used only at the commit in `XETAL_COMMIT` (`../X_eTaL/docs/vendoring.md`): `just xetal` clones it into `work/xetal/` and links `bin/xetal`. X_eTaL-libraries is used only at `LIBRARIES_COMMIT`, cloned into `work/libraries/`. Both are moved only at a saga start or when an ask lands, in a commit of their own, with every baseline re-run. Pins at the start: X_eTaL bee71d5 (2026-11-27; newer than X_eTaL-libraries' 8c49bd8 because it has `a_mend`, functional amend, which heaps, rings, union-find and Fenwick trees need; the ten sibling libraries this repository imports were re-run at bee71d5, every baseline identical) and X_eTaL-libraries c7e812e. |
+| A3 | Reuse before writing: `scripts/xt` puts this repository's `libs/*/src` on `XETAL_PATH` first, then X_eTaL-libraries'. What exists there is imported, not rewritten (Numbers' `g_cd`, Check's test reports, Sets' vector sets, Graphs' adjacency matrices, Bits). A library here never takes a sibling library's name (`scripts/libs.py check` fails on it), since it would shadow it. |
+| A4 | Values are immutable (X_eTaL M1), so every operation returns a new structure and every structure is persistent by construction: undo is keeping the old value. A structure is one array when its parts share a type, and a tuple of arrays when they do not (X_eTaL's adt.md: a tuple is justified for one state of parts of different types). Links are indices, 1-origin, with 0 as the null link. |
+| A5 | API conventions, X_eTaL's own: data last, control first (`x st:p_ush s`, like `2 t_ake v`); one or two arguments curried, three or more as a tuple (lang-choices 16); predicates end in `?`; a library exports `v_alid?`, its invariant as a Bool, so tests and demos can check it after every operation; a misuse (pop of an empty stack) stops with an error of the library's own, `[]S_IGNAL` with a code such as `empty-stack`. Generic where the language allows: rank-erased types make most operations work on any element type, and on rows (a stack of vectors is a matrix). |
+| A6 | Testing: every library has types, test programs, demos and error cases as reg-rs baselines; laws (algebraic contracts such as `p_op p_ush x s` gives back `(s, x)`) are written as Check reports (`ch:t_est`), one line per law, so a broken law shows in the baseline as a FAIL line, which the test script refuses. Representation-independent contract tests run the same laws against each representation of an abstract type. Rust differential and property tests come with the Rust workspace (saga 3). |
+| A7 | Macros only where a function or a guard cannot do the job (X_eTaL-libraries' rule): reading the source text of an argument, checking a notation at compile time, creating named definitions. Never because a library could have one. |
+| A8 | The live site: a Yew/WASM app in `site/`, built from X_eTaL-libraries' site (the same engine, `xetal-play`, compiled to WebAssembly), every library's page, source, types and demos runnable and editable in the browser. `just pages` builds `pages/` (never tracked on main); `just publish` makes it the only commit of the `gh-pages` branch. This repository's port is 8491. |
+| A9 | Cost honesty: each library page states each operation's actual cost on the pinned runtime, not the textbook's. Whether `c_at` and `a_mend` copy their array (making an array-backed push O(n)) is measured, not assumed, before a page states a cost; a page says what was measured and what would change it. No claim of O(1), sharing, laziness or tail-call behavior that has not been measured. |
+| A10 | Provenance: original implementations and text, written from the documented behavior of each structure; references cited on each page (DSA Studio for scope, SICP for ideas, textbooks by name). MIT, as every X_eTaL repository. |
+| A11 | Missing X_eTaL features and X_eTaL bugs go in `docs/xetal-asks.md` (status, kind, libraries, why, repro, workaround). This repository never changes X_eTaL; a workaround is named in the ask and on the library's page. A structure that cannot be built waits (it is listed as deferred) and implementable ones go first. |
+| A12 | `CHANGES.md` gets a line for every commit, newest first, grouped by day, Pacific time, with a category, as in X_eTaL and X_eTaL-libraries. |
+
+## Catalog
+
+The research's fifteen modules plus SICP's additions, mapped to
+libraries. Status: `planned`, `live` (library, tests, page), `deferred`
+(waits on an ask), `sibling` (X_eTaL-libraries has it; imported).
+
+| Module | Structures | Library | Status |
+| ------ | ---------- | ------- | ------ |
+| Abstractions | rational numbers (SICP 2.1.1) | Rational | planned |
+| Abstractions | intervals (SICP 2.1.4) | Interval | planned |
+| Stacks | array-backed, persistent, minimum stack | Stack | planned |
+| Queues | circular buffer (ring) | Ring | planned |
+| Queues | two-stack persistent queue, deque | Queue | planned |
+| Lists | singly linked list as index arrays, free list | IndexedList | planned |
+| Lists | nested pairs (SICP cons) | ConsList | deferred (DS1) |
+| Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
+| Heaps | binary heap, d-ary heap, priority queue | Heap | planned |
+| Disjoint sets | union-find, ranked, path compression | UnionFind | planned |
+| Range | prefix sums, difference arrays | Prefix | planned |
+| Range | Fenwick tree | Fenwick | planned |
+| Range | segment tree, lazy segment tree, sparse table | SegmentTree | planned |
+| Bit structures | bit vector, bitset, Bloom filter | BitSet, Bloom | planned |
+| Maps and sets | vector sets, membership masks | Sets | sibling |
+| Maps and sets | linear map, hash map (open addressing) | HashMap | planned |
+| Trees | binary tree, BST as parallel arrays | BinaryTree | planned |
+| Trees | AVL, red-black, B-tree | AVL, ... | planned |
+| Tries | prefix trie as a transition matrix, radix tree | Trie | planned |
+| Graphs | adjacency matrix | Graphs | sibling |
+| Graphs | edge list, adjacency list, CSR | GraphCSR | planned |
+| Matrices | COO and CSR sparse, banded | Sparse | planned |
+| Advanced | LRU cache, skip list, zipper, persistent vector | several | planned |
+| SICP | streams, environments, constraint networks | several | planned |
+
+## Roadmap
+
+Each saga is an agentrail saga (`agentrail status`); each step ends
+with the gate, docs, a commit to main and a push.
+
+- Saga 1, foundation (current): repository scaffold (pins, scripts,
+  gate, docs); Stack; the live site on GitHub Pages (moved forward at
+  the user's request, so every later library lands on a working page);
+  then Ring and Queue, IndexedList, Rational, Interval.
+- Saga 2, core structures: Heap, UnionFind, Prefix, Fenwick,
+  SegmentTree, BitSet and Bloom.
+- Saga 3, Rust: a Cargo workspace with independent Rust reference
+  implementations, differential and property tests (proptest) that
+  drive the X_eTaL libraries through `xetal-play`, and benchmarks
+  (native and WASM, instrumented and not, research section 7).
+- Saga 4, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.
+- Saga 5, graphs and matrices: edge lists, CSR, sparse matrices.
+- Saga 6, abstraction and representation (SICP): one list contract
+  over several representations (native array, index arrays,
+  procedural), contract tests across them, a representation explorer
+  on the site, macro notation where it earns its place, persistence
+  and sharing measured, streams.
+- Saga 7, tracing: a trace protocol, step and replay on the site
+  (research section 8), once X_eTaL's debugger crates are assessed.
+- Later: X_eTaL-algorithms as its own repository, consuming these
+  libraries and the site's shell.
+
+## Open questions for the user
+
+1. Site before breadth: the site was moved into saga 1 (after the
+   first library) so that a live page exists early. Keep it there?
+2. X_eTaL-algorithms: create the repository now (empty, same
+   scaffold), or after this one's site and first saga are done?
+3. Rust differential tests (saga 3) before or after the trees and maps
+   of saga 4?

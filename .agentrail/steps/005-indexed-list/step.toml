@@ -1,0 +1,9 @@
+number = 5
+slug = "indexed-list"
+status = "pending"
+description = "Write libs/IndexedList (alias il:): a singly linked list as parallel arrays (..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:10:04"
+task_type = "library"
+commits = []

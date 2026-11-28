@@ -1,0 +1,6 @@
+[project]
+name = "xetal-data-structures-scripts"
+version = "0.0.0"
+description = "Python tooling for X_eTaL-data-structures (scripts/*.py): stdlib only, no dependencies yet."
+requires-python = ">=3.11"
+dependencies = []

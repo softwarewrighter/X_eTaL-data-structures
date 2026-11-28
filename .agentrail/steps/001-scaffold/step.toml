@@ -1,0 +1,9 @@
+number = 1
+slug = "scaffold"
+status = "in-progress"
+description = "Create the repository scaffold following ../X_eTaL-libraries (library layout,..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:10:04"
+task_type = "scaffold"
+commits = []

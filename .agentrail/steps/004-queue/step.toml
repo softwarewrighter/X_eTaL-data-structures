@@ -1,0 +1,9 @@
+number = 4
+slug = "queue"
+status = "pending"
+description = "Write libs/Ring (alias rg:): a fixed-capacity circular buffer as a tuple (buf..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:10:04"
+task_type = "library"
+commits = []

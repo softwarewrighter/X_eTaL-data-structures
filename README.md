@@ -1,0 +1,146 @@
+# X_eTaL data structures
+
+Data structures written in
+[X_eTaL](https://github.com/softwarewrighter/X_eTaL), the eXperimental
+Extensible Typed Array Language: stacks, queues, linked lists, heaps,
+trees, tries, graphs and range structures as reusable, tested X_eTaL
+libraries, each with a reference page and demos, and a live demo that
+runs them in your browser (WebAssembly; coming soon at
+<https://softwarewrighter.github.io/X_eTaL-data-structures/>).
+
+## Start here
+
+**X_eTaL** is an APL-family array language with inferred static types,
+immutable values and plain ASCII source drawn as readable typography
+(`'+ r_/ v` is a sum). That changes what a data structure is:
+
+- Values never change, so every operation returns a new structure and
+  every structure is persistent: undo is keeping the old value.
+- There are no pointers, so links are indices: a linked list is a
+  vector of values and a vector of next positions, 0 meaning none.
+- Arrays are the unit of work, so many structures become whole-array
+  expressions: a set is a membership mask, a graph a matrix, a queue
+  circular indexing.
+- Types are inferred and rank-erased, so one stack works for numbers,
+  characters, or rows of a matrix, without generics.
+
+Each library says which ideas carry over unchanged, which change shape
+in an array language, and which do not fit yet (and what X_eTaL would
+need: [`docs/xetal-asks.md`](docs/xetal-asks.md)). The approach borrows
+from three places, for ideas only: the topics of a DSA course, the
+abstraction barriers and multiple representations of *Structure and
+Interpretation of Computer Programs*, and APL's whole-array thinking.
+
+**The ecosystem**, one question per repository:
+
+| Repository | What it holds | Live |
+| ---------- | ------------- | ---- |
+| [X_eTaL](https://github.com/softwarewrighter/X_eTaL) | the language: interpreter, REPL, editor, notebook, browser playground | [playground](https://softwarewrighter.github.io/X_eTaL/) |
+| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) (here) | data structures as tested libraries | coming soon |
+| [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable `.xtl` libraries and `.xtlm` macro libraries | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/) |
+| [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | visual array and scientific programs | [catalog](https://softwarewrighter.github.io/X_eTaL-demos/) |
+| [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games) | interactive games and puzzles | [games](https://softwarewrighter.github.io/X_eTaL-games/) |
+| [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) | machine learning in X_eTaL | [catalog](https://softwarewrighter.github.io/X_eTaL-ML/) |
+
+## Libraries
+
+| Library | Alias | What | Status |
+| ------- | ----- | ---- | ------ |
+
+None yet: the first ones (a stack, queues, an index-linked list,
+rational numbers and intervals) are in progress. The full catalog,
+with what is planned, is in [`docs/plan.md`](docs/plan.md).
+
+Libraries here build on
+[X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries)
+(Numbers, Check, Sets, Graphs and others) rather than repeating them.
+
+## Build
+
+Prerequisites:
+
+- [Rust](https://rustup.rs) (stable) and
+  [`just`](https://github.com/casey/just) (`brew install just`)
+- [`uv`](https://docs.astral.sh/uv/) for the helper scripts
+- for the tests: `reg-rs` (the regression-test CLI); for the gate,
+  also `sw-markdown-checker`
+
+```bash
+just                                  # list the tasks
+just xetal                            # build the pinned X_eTaL interpreter
+just eval "'+ r_/_2 2 3 r_eshape r_ange 6"    # try it: row sums, 6 15
+just libs                             # the libraries and their aliases
+just test                             # every library's tests
+just gate                             # the pre-commit gate
+```
+
+The libraries run a known-good X_eTaL commit, pinned in
+`XETAL_COMMIT`, and a known-good X_eTaL-libraries commit, pinned in
+`LIBRARIES_COMMIT`, so they do not change under you as those develop.
+`just xetal` clones X_eTaL into `work/xetal/` (gitignored), checks the
+commit out, builds the CLI and links it as `bin/xetal`; `just
+libraries` does the same for X_eTaL-libraries in `work/libraries/`.
+The first build takes a few minutes; `XETAL_SOURCE=../X_eTaL just
+xetal` clones from a sibling checkout instead of GitHub.
+
+## Using a library
+
+```bash
+export XETAL_PATH="$(just path)"      # every library's src/, ours first
+```
+
+```
+"st:" u_se< "Stack"
+s := 3 st:p_ush 2 st:p_ush st:f_rom 1
+```
+
+Each library is a directory, `libs/<Name>/`:
+
+| Path | What it is |
+| ---- | ---------- |
+| `src/<Name>.xtl` | the library |
+| `docs/README.md` | its reference: every function, its type, examples, measured costs, provenance |
+| `demos/` | programs that use it |
+| `tests/` | reg-rs baselines: test programs, the pinned export types, the demos |
+
+```bash
+just run NAME [PROG]                  # a library's test programs
+just demo NAME [PROG]                 # its demos
+just types NAME                       # its exports and their types
+just test-lib NAME                    # its baselines
+just new-lib Name al: "what it is"    # start a library from templates/Library
+just bless NAME                       # accept new output as its baselines (review the diff)
+```
+
+## Documentation
+
+- [`docs/plan.md`](docs/plan.md) -- architecture decisions, the
+  catalog, the roadmap
+- [`docs/xetal-asks.md`](docs/xetal-asks.md) -- features and fixes the
+  data structures need from X_eTaL
+- `docs/research.pdf` -- the archival design conversation behind the
+  plan
+- [`CHANGES.md`](CHANGES.md) -- every commit, by day
+- [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`) -- the agent workflow
+  (agentrail sagas) and rules
+
+## Development
+
+Development is tracked with agentrail sagas, as in X_eTaL:
+`agentrail status` shows the current step, `agentrail next` its
+instructions. Every step ends with the gate passing, docs updated, a
+commit to `main` and a push.
+
+## Links
+
+- Blog: [Software Wrighter Lab](https://software-wrighter-lab.github.io/)
+- Discord: [Join the community](https://discord.com/invite/Ctzk5uHggZ)
+- YouTube: [Software Wrighter](https://www.youtube.com/@SoftwareWrighter)
+
+## Copyright
+
+Copyright (c) 2026 Michael A Wright
+
+## License
+
+MIT. See [`LICENSE`](LICENSE) and [`COPYRIGHT`](COPYRIGHT).
