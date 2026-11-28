@@ -37,7 +37,10 @@ array as it stands after the step), `counts` an Int vector whose
 meaning the library's page lists (comparisons, swaps, copies, ...).
 This repository's site reads that shape, and its crates for reading
 and drawing it are kept separable so X_eTaL-algorithms can use them
-by path from its pinned clone. Source spans and explanation strings
+by path from its pinned clone. The site exists now (`site/`, saga 1
+step 3): its crate is one Yew app; the reading and drawing of the
+trace shape are split into a crate of their own when the first traced
+library lands, so it can be taken by path. Source spans and explanation strings
 (research 8.2) are a later extension of the same tuple, agreed in both
 files before either uses it.
 

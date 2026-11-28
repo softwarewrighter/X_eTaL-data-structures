@@ -4,16 +4,16 @@
 
 <p align="center">
   <b><a href="https://softwarewrighter.github.io/X_eTaL-data-structures/">The live demo</a></b>
-  -- every library's demos, editable and runnable in your browser (WebAssembly; being built)
+  -- every library's demos, editable and runnable in your browser (WebAssembly)
 </p>
 
 Data structures written in
 [X_eTaL](https://github.com/softwarewrighter/X_eTaL), the eXperimental
 Extensible Typed Array Language: stacks, queues, linked lists, heaps,
 trees, tries, graphs and range structures as reusable, tested X_eTaL
-libraries, each with a reference page and demos, and a live demo that
-runs them in your browser (WebAssembly; coming soon at
-<https://softwarewrighter.github.io/X_eTaL-data-structures/>).
+libraries, each with a reference page and demos, and a
+[live demo](https://softwarewrighter.github.io/X_eTaL-data-structures/)
+that runs them in your browser (WebAssembly).
 
 ## Start here
 
@@ -43,7 +43,7 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | Repository | What it holds | Live |
 | ---------- | ------------- | ---- |
 | [X_eTaL](https://github.com/softwarewrighter/X_eTaL) | the language: interpreter, REPL, editor, notebook, browser playground | [playground](https://softwarewrighter.github.io/X_eTaL/) |
-| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) (here) | data structures as tested libraries | coming soon |
+| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) (here) | data structures as tested libraries | [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
 | [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable `.xtl` libraries and `.xtlm` macro libraries | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/) |
 | [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | visual array and scientific programs | [catalog](https://softwarewrighter.github.io/X_eTaL-demos/) |
 | [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games) | interactive games and puzzles | [games](https://softwarewrighter.github.io/X_eTaL-games/) |
@@ -71,7 +71,9 @@ Prerequisites:
   [`just`](https://github.com/casey/just) (`brew install just`)
 - [`uv`](https://docs.astral.sh/uv/) for the helper scripts
 - for the tests: `reg-rs` (the regression-test CLI); for the gate,
-  also `sw-markdown-checker`
+  also `sw-markdown-checker` and Google Chrome (the browser check)
+- for the live site: `rustup target add wasm32-unknown-unknown` and
+  [trunk](https://trunkrs.dev) (`brew install trunk`)
 
 ```bash
 just                                  # list the tasks
@@ -119,6 +121,31 @@ just test-lib NAME                    # its baselines
 just new-lib Name al: "what it is"    # start a library from templates/Library
 just bless NAME                       # accept new output as its baselines (review the diff)
 ```
+
+## The live site
+
+```bash
+just serve            # the site at http://127.0.0.1:8491/, rebuilt on change
+just pages            # build the whole site into pages/
+just browser-check    # every demo page run in headless Chrome
+just publish          # publish pages/ (the gh-pages branch)
+just check-live       # the published pages, in headless Chrome
+just serve-pages      # preview pages/ at http://127.0.0.1:8491/X_eTaL-data-structures/
+```
+
+The site (`site/`, a Yew app adapted from X_eTaL-libraries') runs the
+real thing: the pinned X_eTaL engine (its `xetal-play` crate, the same
+parser, type checker and evaluator as the `xetal` CLI) compiled to
+WebAssembly, with every library here and every X_eTaL-libraries
+library they import built in, so a demo's `u_se<` works in the
+browser. Each library has its demos (editable and runnable), its
+reference page, its source and its types. Adding `?run` to an address
+runs the demo it names on load:
+`https://softwarewrighter.github.io/X_eTaL-data-structures/?run#Stack/brackets`.
+`pages/` is never tracked on `main`: `just publish` makes it the only
+commit of the `gh-pages` branch, which GitHub Pages serves;
+`pages/doc/` is the cross-reference (`xetal doc`) of every library and
+demo.
 
 ## Documentation
 

@@ -76,6 +76,34 @@ test-lib name:
 bless name:
     XETAL_BLESS=1 scripts/test-libs.sh "$1"
 
+# Build the live site into pages/ (not tracked; the gate builds it too)
+pages:
+    scripts/build-pages.sh
+
+# Build only the cross-reference site (xetal doc) into pages/doc
+doc:
+    scripts/doc-site.sh
+
+# Publish pages/ as the gh-pages branch's only commit (the live site); needs a clean work tree
+publish:
+    scripts/publish-pages.sh
+
+# Serve the live site, rebuilt on change: http://127.0.0.1:8491/ (8491 is this repo's port)
+serve port="8491": xetal libraries
+    cd site && trunk serve --port {{port}} --address 127.0.0.1
+
+# Serve the built pages/ as GitHub Pages will: http://127.0.0.1:8491/X_eTaL-data-structures/
+serve-pages port="8491":
+    scripts/serve-pages.sh "$1"
+
+# Run every demo's built page in headless Chrome (?run): it must show its recorded output
+browser-check *pages:
+    scripts/browser-check.sh "$@"
+
+# The same against the published site (after just publish; GitHub Pages takes a minute)
+check-live *pages:
+    XETAL_PAGES_URL=https://softwarewrighter.github.io/X_eTaL-data-structures scripts/browser-check.sh "$@"
+
 # American spellings only: every tracked file we own, British forms flagged
 spelling:
     @scripts/check-spelling.py

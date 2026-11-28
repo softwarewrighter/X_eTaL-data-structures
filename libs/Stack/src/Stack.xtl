@@ -61,11 +61,11 @@ h:n_onEmpty := { (s, what) -> 0 = t_ally s ? "empty-stack" []S_IGNAL what c_at "
 
 ### Min-stack
 
-## A min-stack is a pair (items, minima): item k of the minima is the
-## least of the first k items, so the least item is always on top of
-## the minima and stays right after a pop. Its invariant is one array
-## expression, `minima m_atch 'm_in s_\ items` (st:m_inValid?): the
-## minima are the running minimum, a scan, kept up one push at a time.
+# A min-stack is a pair (items, minima): item k of the minima is the
+# least of the first k items, so the least item is always on top of
+# the minima and stays right after a pop. Its invariant is one array
+# expression, `minima m_atch 'm_in s_\ items` (st:m_inValid?): the
+# minima are the running minimum, a scan, kept up one push at a time.
 
 ## st:m_inEmpty x: an empty min-stack whose items are like x's.
 l:m_inEmpty := { x -> (0 t_ake x, 0 t_ake x) }

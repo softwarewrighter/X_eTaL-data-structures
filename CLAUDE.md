@@ -449,7 +449,10 @@ Read before working:
     and `uv.lock` (tracked). No dependency is needed yet.
 14. The live site (`site/`, plan A8) is built into `pages/` and never
     tracked on main: `just publish` makes it the gh-pages branch.
-    Publish after a step that changes what the site shows.
+    Publish after a step that changes what the site shows, then `just
+    check-live`. A new library goes into one group of `GROUPS` in
+    `site/src/lib.rs` (a site test fails otherwise); its demos are run
+    by the site's native tests and in headless Chrome by the gate.
 
 ## Every step ends with
 
