@@ -1,0 +1,10 @@
+l:n_ew : (Int, a) -> (a, Int, Int)
+l:i_tems : (a, Int, Int) -> a
+l:p_ush : a -> (a, Int, Int) -> (a, Int, Int)
+l:p_op : (a, Int, Int) -> ((a, Int, Int), a)
+l:p_eek : (a, Int, Int) -> a
+l:s_ize : (a, Int, Int) -> Int
+l:c_apacity : (a, Int, Int) -> Int
+l:e_mpty? : Truthy b => (a, Int, Int) -> b
+l:f_ull? : Truthy b => (a, Int, Int) -> b
+l:v_alid? : Truthy b => (a, Int, Int) -> b

@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Ring: popping an empty ring is error[empty-ring].
+"rg:" u_se< "Ring"
+rg:p_op rg:n_ew (2, 0)

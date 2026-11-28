@@ -1,0 +1,9 @@
+error[bad-capacity]: a ring holds at least one item
+  --> ../src/Ring.xtl:24:31
+   |
+24 | l:n_ew := { (n, x) -> n < 1 ? "bad-capacity" []S_IGNAL "a ring holds at least one item"; h:r_ing ((n c_at s_hape x) r_eshape x, 1, 0) }
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-capacity.xtl:4:1
+   |
+ 4 | rg:n_ew (0, 0)
+   | -------------- called from the program here

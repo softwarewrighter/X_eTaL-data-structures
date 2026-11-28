@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Ring: a ring holds at least one item: error[bad-capacity].
+"rg:" u_se< "Ring"
+rg:n_ew (0, 0)

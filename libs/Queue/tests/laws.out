@@ -1,0 +1,10 @@
+ok: FIFO: pops come out in push order
+ok: items equal the pushes
+ok: peek after a push onto empty
+ok: a push adds one
+ok: a pop takes one
+ok: pushes after pops keep the order
+ok: persistence: the old queue is unchanged
+ok: valid after every operation
+ok: from agrees with pushes
+9 checks, all passed

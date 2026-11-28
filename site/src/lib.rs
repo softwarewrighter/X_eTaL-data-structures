@@ -64,7 +64,7 @@ include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 /// The libraries in groups, as the landing page and the README show
 /// them (a test requires every library to be in exactly one).
 pub const GROUPS: &[(&str, &[&str])] = &[
-    ("Stacks and queues", &["Stack"]),
+    ("Stacks and queues", &["Stack", "Queue", "Deque", "Ring"]),
 ];
 
 /// A program after macro expansion, as `xetal expand` gives it (the

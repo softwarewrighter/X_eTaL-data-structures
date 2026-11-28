@@ -1,0 +1,9 @@
+error[empty-deque]: p_opFront of an empty deque
+  --> ../src/Deque.xtl:83:46
+   |
+83 | h:n_onEmpty := { (s, what) -> 0 = t_ally s ? "empty-deque" []S_IGNAL what c_at " of an empty deque"; @ }
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-front.xtl:4:1
+   |
+ 4 | dq:p_opFront dq:e_mpty 0
+   | ------------------------ called from the program here

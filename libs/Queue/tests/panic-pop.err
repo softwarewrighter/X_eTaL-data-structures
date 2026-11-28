@@ -1,0 +1,9 @@
+error[empty-queue]: p_op of an empty queue
+  --> ../src/Queue.xtl:62:18
+   |
+62 |   0 = t_ally b ? "empty-queue" []S_IGNAL what c_at " of an empty queue"
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-pop.xtl:4:1
+   |
+ 4 | qu:p_op qu:e_mpty 0
+   | ------------------- called from the program here

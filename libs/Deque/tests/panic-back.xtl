@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Deque: the back of an empty deque is error[empty-deque].
+"dq:" u_se< "Deque"
+dq:p_eekBack dq:e_mpty 0

@@ -19,8 +19,8 @@ repositories pin X_eTaL bee71d5 (C7).
 
 | Ask | What | Status here | Where |
 | --- | ---- | ----------- | ----- |
-| alg DS0 | published, pinnable libraries | landing: Stack, the first library, pushed with its baselines passing at X_eTaL bee71d5 | Stack |
-| alg DS1 | queue, deque and stack of Ints | stack: available (Stack); queue and deque: saga 1 step 4 | Stack; Queue, Deque (planned) |
+| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring on main, baselines passing at X_eTaL bee71d5 | libs/ |
+| alg DS1 | queue, deque and stack of Ints | available: Stack, Queue, Deque (and Ring, bounded) | Stack, Queue, Deque, Ring |
 | alg DS2 | binary heap / priority queue of (Float priority, Int item) | planned, saga 1 step 5 | Heap |
 | alg DS3 | union-find | planned, saga 1 step 6 | UnionFind |
 | alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
@@ -43,6 +43,23 @@ trace shape are split into a crate of their own when the first traced
 library lands, so it can be taken by path. Source spans and explanation strings
 (research 8.2) are a later extension of the same tuple, agreed in both
 files before either uses it.
+
+### alg DS1, queue and deque (available)
+
+Queue (`"qu:" u_se< "Queue"`) and Deque (`"dq:" u_se< "Deque"`) follow
+Stack's conventions (the table below): an empty one takes a sample
+(`qu:e_mpty 0`), the item comes first (`x qu:p_ush q`;
+`x dq:p_ushFront d`, `x dq:p_ushBack d`), a pop gives `(rest, item)`
+(`qu:p_op`; `dq:p_opFront`, `dq:p_opBack`), `p_eek` (`dq:p_eekFront`,
+`dq:p_eekBack`), `s_ize`, `e_mpty?`, `i_tems` front first, `v_alid?`;
+empty pops and peeks stop with `error[empty-queue]` or
+`error[empty-deque]`. Their laws tests check every law the ask lists
+(FIFO, sizes, peek after a push onto empty, items equal the pushes)
+plus persistence and LIFO at either end of the deque. The Deque demo
+is the sliding-window maximum by a monotonic deque, which Windows
+(Saga 1 step 10 there) needs. Costs, measured: both are two stacks,
+about 3.6 times faster than one vector, but O(n) a push while X_eTaL
+copies an array it extends (our DS3); not amortized O(1).
 
 ### alg DS1, the stack part (available)
 

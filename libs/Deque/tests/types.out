@@ -1,0 +1,12 @@
+l:e_mpty : a -> (a, a)
+l:f_rom : a -> (a, a)
+l:i_tems : (a, a) -> a
+l:p_ushFront : a -> (a, a) -> (a, a)
+l:p_ushBack : a -> (a, a) -> (a, a)
+l:p_opFront : (a, a) -> ((a, a), a)
+l:p_opBack : (a, a) -> ((a, a), a)
+l:p_eekFront : (a, a) -> a
+l:p_eekBack : (a, a) -> a
+l:s_ize : (a, a) -> Int
+l:e_mpty? : Truthy b => (a, a) -> b
+l:v_alid? : Truthy b => (a, a) -> b

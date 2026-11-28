@@ -1,0 +1,9 @@
+error[full-ring]: p_ush onto a full ring of 2
+  --> ../src/Ring.xtl:35:18
+   |
+35 |   c = t_ally b ? "full-ring" []S_IGNAL "p_ush onto a full ring of " c_at f_ormat t_ally b
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-full.xtl:4:1
+   |
+ 4 | 3 rg:p_ush 2 rg:p_ush 1 rg:p_ush rg:n_ew (2, 0)
+   | ----------------------------------------------- called from the program here

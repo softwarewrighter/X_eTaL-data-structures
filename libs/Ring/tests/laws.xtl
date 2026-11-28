@@ -1,0 +1,21 @@
+#!/usr/bin/env xetal
+# Ring's laws: FIFO across the wrap, sizes, the buffer's shape never
+# changes, persistence, v_alid? after every operation.
+"rg:" u_se< "Ring"
+"ch:" u_se< "Check"
+e := rg:n_ew (3, 0)
+## u:d_rain r: every item popped, in the order popped.
+u:d_rain := { r -> rg:e_mpty? r ? 0 t_ake 0; (s, x) := rg:p_op r; x c_at u:d_rain s }
+a := 3 rg:p_ush 2 rg:p_ush 1 rg:p_ush e
+(b, _) := rg:p_op a
+(c, _) := rg:p_op b
+d := 5 rg:p_ush 4 rg:p_ush c
+c1 := "FIFO across the wrap" ch:t_est 3 4 5 ch:i_s u:d_rain d
+c2 := "items are the rotation" ch:t_est 3 4 5 ch:i_s rg:i_tems d
+c3 := "sizes" ch:t_est 0 3 2 1 3 ch:i_s (rg:s_ize e) c_at (rg:s_ize a) c_at (rg:s_ize b) c_at (rg:s_ize c) c_at rg:s_ize d
+(buf, _, _) := d
+c4 := "the buffer keeps its shape" ch:t_est (s_hape buf) ch:i_s s_hape 0 0 0
+c5 := "persistence" ch:t_est 1 2 3 ch:i_s rg:i_tems a
+c6 := "valid after every operation" ch:t_est ch:t_rue (rg:v_alid? e) & (rg:v_alid? a) & (rg:v_alid? b) & (rg:v_alid? c) & rg:v_alid? d
+c7 := "full and empty" ch:t_est 1 1 0 ch:i_s (rg:f_ull? d) c_at (rg:e_mpty? e) c_at rg:f_ull? c
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7

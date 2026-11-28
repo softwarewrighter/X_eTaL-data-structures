@@ -1,0 +1,10 @@
+ok: push back, pop front: FIFO
+ok: push back, pop back: LIFO
+ok: push front, pop back: FIFO
+ok: push front, pop front: LIFO
+ok: items after pops at both ends
+ok: sizes
+ok: persistence
+ok: valid after every operation
+ok: front and back agree on one item
+9 checks, all passed

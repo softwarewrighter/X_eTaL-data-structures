@@ -1,0 +1,8 @@
+ok: FIFO across the wrap
+ok: items are the rotation
+ok: sizes
+ok: the buffer keeps its shape
+ok: persistence
+ok: valid after every operation
+ok: full and empty
+7 checks, all passed

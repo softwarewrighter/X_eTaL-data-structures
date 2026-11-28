@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Ring: pushing onto a full ring is error[full-ring].
+"rg:" u_se< "Ring"
+3 rg:p_ush 2 rg:p_ush 1 rg:p_ush rg:n_ew (2, 0)

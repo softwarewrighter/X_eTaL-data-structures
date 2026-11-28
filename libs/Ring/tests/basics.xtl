@@ -1,0 +1,18 @@
+#!/usr/bin/env xetal
+# Ring: the basics. Run with "just run Ring basics".
+"rg:" u_se< "Ring"
+r := 3 rg:p_ush 2 rg:p_ush 1 rg:p_ush rg:n_ew (4, 0)
+rg:i_tems r
+r
+(s, x) := rg:p_op r
+x
+# wrap round: the buffer keeps its shape, the head moves
+t := 5 rg:p_ush 4 rg:p_ush s
+t
+rg:i_tems t
+rg:f_ull? t
+rg:c_apacity t
+rg:s_ize t
+# rows: a ring of the last two readings of three sensors
+w := 7 8 9 rg:p_ush 4 5 6 rg:p_ush rg:n_ew (2, 0 0 0)
+rg:i_tems w

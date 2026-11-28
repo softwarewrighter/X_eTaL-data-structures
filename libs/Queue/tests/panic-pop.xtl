@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Queue: popping an empty queue is error[empty-queue].
+"qu:" u_se< "Queue"
+qu:p_op qu:e_mpty 0

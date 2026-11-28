@@ -1,0 +1,22 @@
+#!/usr/bin/env xetal
+# Queue's laws (X_eTaL-algorithms' ask DS1 lists them): first in,
+# first out; sizes; peek after a push onto an empty queue; items equal
+# the pushes; persistence; v_alid? after every operation.
+"qu:" u_se< "Queue"
+"ch:" u_se< "Check"
+e := qu:e_mpty 0
+q := 5 qu:p_ush 4 qu:p_ush 3 qu:p_ush 2 qu:p_ush 1 qu:p_ush e
+## u:d_rain q: every item, popped one at a time, in the order popped.
+u:d_rain := { q -> qu:e_mpty? q ? 0 t_ake 0; (r, x) := qu:p_op q; x c_at u:d_rain r }
+c1 := "FIFO: pops come out in push order" ch:t_est 1 2 3 4 5 ch:i_s u:d_rain q
+c2 := "items equal the pushes" ch:t_est 1 2 3 4 5 ch:i_s qu:i_tems q
+c3 := "peek after a push onto empty" ch:t_est 9 ch:i_s qu:p_eek 9 qu:p_ush e
+c4 := "a push adds one" ch:t_est (1 + qu:s_ize q) ch:i_s qu:s_ize 6 qu:p_ush q
+(r, _) := qu:p_op q
+c5 := "a pop takes one" ch:t_est ((qu:s_ize q) - 1) ch:i_s qu:s_ize r
+m := 7 qu:p_ush 6 qu:p_ush r
+c6 := "pushes after pops keep the order" ch:t_est 2 3 4 5 6 7 ch:i_s u:d_rain m
+c7 := "persistence: the old queue is unchanged" ch:t_est 1 2 3 4 5 ch:i_s qu:i_tems q
+c8 := "valid after every operation" ch:t_est ch:t_rue (qu:v_alid? e) & (qu:v_alid? q) & (qu:v_alid? r) & qu:v_alid? m
+c9 := "from agrees with pushes" ch:t_est (qu:i_tems q) ch:i_s qu:i_tems qu:f_rom 1 2 3 4 5
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9

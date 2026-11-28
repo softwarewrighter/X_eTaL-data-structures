@@ -1,0 +1,9 @@
+error[empty-queue]: p_eek of an empty queue
+  --> ../src/Queue.xtl:62:18
+   |
+62 |   0 = t_ally b ? "empty-queue" []S_IGNAL what c_at " of an empty queue"
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-peek.xtl:5:1
+   |
+ 5 | qu:p_eek r
+   | ---------- called from the program here

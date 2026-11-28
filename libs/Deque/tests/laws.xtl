@@ -1,0 +1,26 @@
+#!/usr/bin/env xetal
+# Deque's laws: a queue from either end (FIFO), a stack at either end
+# (LIFO), pops from one end through the other side's split, sizes,
+# persistence, v_alid? after every operation.
+"dq:" u_se< "Deque"
+"ch:" u_se< "Check"
+e := dq:e_mpty 0
+d := 5 dq:p_ushBack 4 dq:p_ushBack 3 dq:p_ushBack 2 dq:p_ushBack 1 dq:p_ushBack e
+## u:f_ronts d: every item popped from the front, in the order popped.
+u:f_ronts := { d -> dq:e_mpty? d ? 0 t_ake 0; (r, x) := dq:p_opFront d; x c_at u:f_ronts r }
+## u:b_acks d: every item popped from the back, in the order popped.
+u:b_acks := { d -> dq:e_mpty? d ? 0 t_ake 0; (r, x) := dq:p_opBack d; x c_at u:b_acks r }
+c1 := "push back, pop front: FIFO" ch:t_est 1 2 3 4 5 ch:i_s u:f_ronts d
+c2 := "push back, pop back: LIFO" ch:t_est 5 4 3 2 1 ch:i_s u:b_acks d
+f := 5 dq:p_ushFront 4 dq:p_ushFront 3 dq:p_ushFront 2 dq:p_ushFront 1 dq:p_ushFront e
+c3 := "push front, pop back: FIFO" ch:t_est 1 2 3 4 5 ch:i_s u:b_acks f
+c4 := "push front, pop front: LIFO" ch:t_est 5 4 3 2 1 ch:i_s u:f_ronts f
+(r, _) := dq:p_opFront d
+(s, _) := dq:p_opBack r
+c5 := "items after pops at both ends" ch:t_est 2 3 4 ch:i_s dq:i_tems s
+c6 := "sizes" ch:t_est 5 4 3 ch:i_s (dq:s_ize d) c_at (dq:s_ize r) c_at dq:s_ize s
+c7 := "persistence" ch:t_est 1 2 3 4 5 ch:i_s dq:i_tems d
+c8 := "valid after every operation" ch:t_est ch:t_rue (dq:v_alid? e) & (dq:v_alid? d) & (dq:v_alid? r) & dq:v_alid? s
+one := dq:f_rom 7
+c9 := "front and back agree on one item" ch:t_est 7 7 ch:i_s (dq:p_eekFront one) c_at dq:p_eekBack one
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9

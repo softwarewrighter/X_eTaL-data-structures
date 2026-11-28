@@ -1,0 +1,64 @@
+## Queue: a persistent first-in first-out queue, kept as two stacks.
+## Import it with an alias of your choice: "qu:" u_se< "Queue".
+## Put libs/Queue/src on XETAL_PATH ("just path"); the reference is libs/Queue/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A queue is a pair (front, back): items are pushed on the end of the
+## back, and popped from the end of the front, which holds the oldest
+## items reversed; when the front runs out, the back is reversed into
+## it. A push copies only the back (X_eTaL copies an array it extends),
+## which empties at every reversal, and a pop is a view (`d_rop`), so
+## this is faster than one vector (measured on the reference page).
+## Any element type works, and rows (a queue of vectors is a pair of
+## matrices). Only these functions know the representation.
+
+### Making queues
+
+## qu:e_mpty x: an empty queue whose items are like the items of x
+## (`qu:e_mpty 0`, `qu:e_mpty ""`; for rows of three,
+## `qu:e_mpty 1 3 r_eshape 0`).
+l:e_mpty := { x -> (0 t_ake x, 0 t_ake x) }
+
+## qu:f_rom v: the queue holding the items of v, the first at the front.
+l:f_rom := { v -> (r_ev v, 0 t_ake v) }
+
+## qu:i_tems q: the items of q as an array, front first.
+l:i_tems := { (f, b) -> (r_ev f) c_at b }
+
+### Operations
+
+## h:t_ied (f, b): the pair itself, its two sides checked to be of one
+## type (a guard's two results share a type; the lambda is never run).
+h:t_ied := { (f, b) -> _ := { _u -> 1 ? f; b }; (f, b) }
+
+## x qu:p_ush q: q with x at the back.
+l:p_ush := { x (f, b) -> h:t_ied (f, b c_at x) }
+
+## v qu:p_ushAll q: q with every item of v pushed in order, in one copy.
+l:p_ushAll := { v (f, b) -> h:t_ied (f, b c_at v) }
+
+## qu:p_op q: the pair (q without its front item, the front item);
+## error[empty-queue] when q is empty.
+l:p_op := { q -> (f, b) := h:r_eady (q, "p_op"); ((-1 d_rop f, b), f_irst -1 t_ake f) }
+
+## qu:p_eek q: the front item; error[empty-queue] when q is empty.
+l:p_eek := { q -> (f, _) := h:r_eady (q, "p_eek"); f_irst -1 t_ake f }
+
+## qu:s_ize q: how many items q holds.
+l:s_ize := { q -> (f, b) := h:t_ied q; (t_ally f) + t_ally b }
+
+## qu:e_mpty? q: whether q holds no items.
+l:e_mpty? := { q -> 0 = l:s_ize q }
+
+## qu:v_alid? q: the queue's invariant, that front and back are arrays
+## of rank 1 or more with items of one shape.
+l:v_alid? := { q -> (f, b) := h:t_ied q; ((1 <= t_ally s_hape f) & 1 <= t_ally s_hape b) & (1 d_rop s_hape f) m_atch 1 d_rop s_hape b }
+
+## h:r_eady (q, what): q with its front non-empty (the back reversed
+## into it when the front has run out); error[empty-queue] naming the
+## operation when q is empty.
+h:r_eady := { ((f, b), what) ->
+  0 < t_ally f ? (f, b)
+  0 = t_ally b ? "empty-queue" []S_IGNAL what c_at " of an empty queue"
+  (r_ev b, 0 t_ake b)
+}

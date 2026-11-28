@@ -1,0 +1,2 @@
+command = "../../../scripts/xt type ../src/Queue.xtl"
+exit_code = 0

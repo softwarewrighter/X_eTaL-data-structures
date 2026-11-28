@@ -1,0 +1,42 @@
+#!/usr/bin/env xetal
+# The largest item of every window of k, two ways. With a deque of
+# positions (the classic one-pass algorithm): the deque holds positions
+# whose items decrease from front to back, so its front is always the
+# largest of the current window; a new item pops smaller ones off the
+# back, and the front leaves when it slides out of the window. And as a
+# whole-array expression: every window at once (X_eTaL-libraries'
+# Lists), the largest along each. Run with "just demo Deque window-max".
+"dq:" u_se< "Deque"
+"li:" u_se< "Lists"
+v := 1 3 -1 -3 5 3 6 7
+K := 3
+
+## u:s_maller (v, x, deque): the deque without the positions at its
+## back whose items are not larger than x.
+u:s_maller := { (v, x, d) ->
+  dq:e_mpty? d ? d
+  x < (dq:p_eekBack d) s_elect v ? d
+  (rest, _) := dq:p_opBack d
+  u:s_maller (v, x, rest)
+}
+
+## u:s_lide (v, i, deque, out): the window maxima from position i on.
+u:s_lide := { (v, i, d, out) ->
+  i > t_ally v ? out
+  d2 := i dq:p_ushBack u:s_maller (v, i s_elect v, d)
+  d3 := u:e_xpire (i, d2)
+  u:s_lide (v, i + 1, d3, u:e_mit (v, i, d3, out))
+}
+
+## u:e_xpire (i, deque): the deque without its front position when that
+## has slid out of the window ending at i.
+u:e_xpire := { (i, d) -> (dq:p_eekFront d) > i - K ? d; (rest, _) := dq:p_opFront d; rest }
+
+## u:e_mit (v, i, deque, out): out with the window's largest item once
+## the first window is complete.
+u:e_mit := { (v, i, d, out) -> i < K ? out; out c_at (dq:p_eekFront d) s_elect v }
+
+"with a deque:"
+u:s_lide (v, 1, dq:e_mpty 0, 0 t_ake 0)
+"every window at once:"
+'m_ax r_/_2 K li:w_indows v

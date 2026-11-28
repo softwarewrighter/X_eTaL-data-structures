@@ -54,9 +54,13 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | Library | Alias | What | Status |
 | ------- | ----- | ---- | ------ |
 | [Stack](libs/Stack/README.md) | `st:` | a persistent stack (any element type, or rows) and a min-stack; demos: balanced brackets, an undo history | live |
+| [Queue](libs/Queue/README.md) | `qu:` | a persistent FIFO queue as two stacks; demo: round-robin scheduling | live |
+| [Deque](libs/Deque/README.md) | `dq:` | a persistent double-ended queue as two stacks; demo: sliding-window maximum, by deque and as one array expression | live |
+| [Ring](libs/Ring/README.md) | `rg:` | a fixed-capacity circular buffer in one array; demo: a moving mean of the last readings | live |
 
-Next: queues (a ring buffer and a persistent two-stack queue), an
-index-linked list, rational numbers and intervals. The full catalog,
+Next: a binary heap (priority queue), union-find, graph
+representations, then an index-linked list, rational numbers and
+intervals. The full catalog,
 with what is planned, is in [`docs/plan.md`](docs/plan.md).
 
 Libraries here build on

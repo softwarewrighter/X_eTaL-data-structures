@@ -61,8 +61,8 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Abstractions | rational numbers (SICP 2.1.1) | Rational | planned |
 | Abstractions | intervals (SICP 2.1.4) | Interval | planned |
 | Stacks | array-backed, persistent, minimum stack | Stack | live |
-| Queues | circular buffer (ring) | Ring | planned |
-| Queues | two-stack persistent queue, deque | Queue, Deque | planned (alg DS1) |
+| Queues | circular buffer (ring) | Ring | live |
+| Queues | two-stack persistent queue, deque | Queue, Deque | live (alg DS1) |
 | Lists | singly linked list as index arrays, free list | IndexedList | planned |
 | Lists | nested pairs (SICP cons) | ConsList | deferred (DS1) |
 | Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
@@ -93,7 +93,8 @@ with the gate, docs, a commit to main and a push.
   DS3); the live site on GitHub Pages (done; moved forward at
   the user's request, so every later library lands on a working page);
   then what X_eTaL-algorithms is blocked on, in its order: Queue, Deque
-  and Ring (alg DS1), Heap (alg DS2), UnionFind (alg DS3), GraphCSR
+  and Ring (alg DS1; done: two stacks measured 3.6 times faster than
+  one vector, all still O(n^2) by DS3), Heap (alg DS2), UnionFind (alg DS3), GraphCSR
   (alg DS4); then IndexedList, Rational, Interval.
 - Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
   Bloom.

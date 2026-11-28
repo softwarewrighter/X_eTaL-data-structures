@@ -1,0 +1,83 @@
+## Deque: a persistent double-ended queue, pushed and popped at both
+## ends, kept as two stacks.
+## Import it with an alias of your choice: "dq:" u_se< "Deque".
+## Put libs/Deque/src on XETAL_PATH ("just path"); the reference is libs/Deque/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A deque is a pair (front, back): the items in order are the front
+## reversed, then the back, so each end is the end of an array, where a
+## push appends and a pop is a view (`d_rop`). When the end being popped
+## is empty, the other side is split in half and its half nearest that
+## end moved over, so a run of pops from one end costs one split per
+## halving. Any element type works, and rows.
+
+### Making deques
+
+## dq:e_mpty x: an empty deque whose items are like the items of x.
+l:e_mpty := { x -> (0 t_ake x, 0 t_ake x) }
+
+## dq:f_rom v: the deque holding the items of v, the first at the front.
+l:f_rom := { v -> (0 t_ake v, v) }
+
+## dq:i_tems d: the items, front first.
+l:i_tems := { (f, b) -> (r_ev f) c_at b }
+
+### Operations
+
+## h:t_ied (f, b): the pair itself, its two sides checked to be of one
+## type (a guard's two results share a type; the lambda is never run).
+h:t_ied := { (f, b) -> _ := { _u -> 1 ? f; b }; (f, b) }
+
+## x dq:p_ushFront d: d with x at the front.
+l:p_ushFront := { x (f, b) -> h:t_ied (f c_at x, b) }
+
+## x dq:p_ushBack d: d with x at the back.
+l:p_ushBack := { x (f, b) -> h:t_ied (f, b c_at x) }
+
+## dq:p_opFront d: the pair (d without its front item, the front item);
+## error[empty-deque] when d is empty.
+l:p_opFront := { d -> (f, b) := h:f_ronted (d, "p_opFront"); ((-1 d_rop f, b), f_irst -1 t_ake f) }
+
+## dq:p_opBack d: the pair (d without its back item, the back item);
+## error[empty-deque] when d is empty.
+l:p_opBack := { d -> (f, b) := h:b_acked (d, "p_opBack"); ((f, -1 d_rop b), f_irst -1 t_ake b) }
+
+## dq:p_eekFront d: the front item; error[empty-deque] when d is empty.
+l:p_eekFront := { d -> (f, _) := h:f_ronted (d, "p_eekFront"); f_irst -1 t_ake f }
+
+## dq:p_eekBack d: the back item; error[empty-deque] when d is empty.
+l:p_eekBack := { d -> (_, b) := h:b_acked (d, "p_eekBack"); f_irst -1 t_ake b }
+
+## dq:s_ize d: how many items d holds.
+l:s_ize := { d -> (f, b) := h:t_ied d; (t_ally f) + t_ally b }
+
+## dq:e_mpty? d: whether d holds no items.
+l:e_mpty? := { d -> 0 = l:s_ize d }
+
+## dq:v_alid? d: the deque's invariant, that both sides are arrays of
+## rank 1 or more with items of one shape.
+l:v_alid? := { d -> (f, b) := h:t_ied d; ((1 <= t_ally s_hape f) & 1 <= t_ally s_hape b) & (1 d_rop s_hape f) m_atch 1 d_rop s_hape b }
+
+## h:f_ronted (d, what): d with its front side non-empty: when it is
+## empty, the front half of the back (rounded up) reversed into it;
+## error[empty-deque] when d is empty.
+h:f_ronted := { ((f, b), what) ->
+  0 < t_ally f ? (f, b)
+  h:n_onEmpty (b, what)
+  k := c_eiling (t_ally b) / 2
+  (r_ev k t_ake b, k d_rop b)
+}
+
+## h:b_acked (d, what): d with its back side non-empty: when it is
+## empty, the back half of the front (the start of the front array,
+## rounded up) reversed into it; error[empty-deque] when d is empty.
+h:b_acked := { ((f, b), what) ->
+  0 < t_ally b ? (f, b)
+  h:n_onEmpty (f, what)
+  k := c_eiling (t_ally f) / 2
+  (k d_rop f, r_ev k t_ake f)
+}
+
+## h:n_onEmpty (side, what): Unit, or error[empty-deque] when the side
+## (the only one left) is empty too.
+h:n_onEmpty := { (s, what) -> 0 = t_ally s ? "empty-deque" []S_IGNAL what c_at " of an empty deque"; @ }

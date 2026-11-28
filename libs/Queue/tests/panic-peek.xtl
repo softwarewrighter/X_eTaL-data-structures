@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Queue: the front of an empty queue is error[empty-queue].
+"qu:" u_se< "Queue"
+(r, _) := qu:p_op qu:f_rom 1
+qu:p_eek r

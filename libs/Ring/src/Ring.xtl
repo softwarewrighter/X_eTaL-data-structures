@@ -1,0 +1,64 @@
+## Ring: a fixed-capacity circular buffer (a bounded queue) in one
+## array of a fixed shape, with a head position and a count.
+## Import it with an alias of your choice: "rg:" u_se< "Ring".
+## Put libs/Ring/src on XETAL_PATH ("just path"); the reference is libs/Ring/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A ring is a triple (buffer, head, count): the buffer never changes
+## shape, the oldest item is at position head (from 1), and the items
+## run on from it, wrapping round, for count positions. A push writes
+## one cell with `a_mend`, a pop moves the head; the items in order are
+## one array expression, `count t_ake (head - 1) o_- buffer`, a rotation.
+## Its memory is fixed, which is the reason to choose it (hardware
+## FIFOs, the last k readings): on X_eTaL today `a_mend` copies the
+## buffer, so a push costs its whole capacity (the reference page).
+
+### Making rings
+
+## h:r_ing (buffer, head, count): the triple itself, head and count
+## checked to be Ints (a guard's results share a type; never run).
+h:r_ing := { (b, h, c) -> _ := { _u -> 1 ? h; c m_ax t_ally b }; (b, h, c) }
+
+## rg:n_ew (n, x): an empty ring of capacity n whose items are like x
+## (a value of the item type; for rows of three, a row of three).
+l:n_ew := { (n, x) -> n < 1 ? "bad-capacity" []S_IGNAL "a ring holds at least one item"; h:r_ing ((n c_at s_hape x) r_eshape x, 1, 0) }
+
+## rg:i_tems r: the items, oldest first.
+l:i_tems := { r -> (b, h, c) := h:r_ing r; c t_ake (h - 1) o_- b }
+
+### Operations
+
+## x rg:p_ush r: r with x after its newest item; error[full-ring] when
+## r is full.
+l:p_ush := { x r ->
+  (b, h, c) := h:r_ing r
+  c = t_ally b ? "full-ring" []S_IGNAL "p_ush onto a full ring of " c_at f_ormat t_ally b
+  (b a_mend (1 + (h + c - 1) m_od t_ally b, x), h, c + 1)
+}
+
+## rg:p_op r: the pair (r without its oldest item, the oldest item);
+## error[empty-ring] when r is empty.
+l:p_op := { r ->
+  (b, h, c) := h:r_ing r
+  c = 0 ? "empty-ring" []S_IGNAL "p_op of an empty ring"
+  ((b, 1 + h m_od t_ally b, c - 1), h s_elect b)
+}
+
+## rg:p_eek r: the oldest item; error[empty-ring] when r is empty.
+l:p_eek := { r -> (b, h, c) := h:r_ing r; c = 0 ? "empty-ring" []S_IGNAL "p_eek of an empty ring"; h s_elect b }
+
+## rg:s_ize r: how many items r holds.
+l:s_ize := { r -> (_, _, c) := h:r_ing r; c }
+
+## rg:c_apacity r: how many items r can hold.
+l:c_apacity := { r -> (b, _, _) := h:r_ing r; t_ally b }
+
+## rg:e_mpty? r: whether r holds no items.
+l:e_mpty? := { r -> (_, _, c) := h:r_ing r; c = 0 }
+
+## rg:f_ull? r: whether r holds as many items as it can.
+l:f_ull? := { r -> (b, _, c) := h:r_ing r; c = t_ally b }
+
+## rg:v_alid? r: the ring's invariant: capacity at least 1, the head a
+## position of the buffer, the count between 0 and the capacity.
+l:v_alid? := { r -> (b, h, c) := h:r_ing r; n := t_ally b; ((1 <= n) & (1 <= h) & h <= n) & (0 <= c) & c <= n }

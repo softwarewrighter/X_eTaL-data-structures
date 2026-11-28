@@ -1,0 +1,24 @@
+#!/usr/bin/env xetal
+# The last three readings of a sensor in a ring of capacity three: when
+# the ring is full the oldest reading is dropped before the next is
+# pushed, so memory stays fixed however many readings come; after each
+# reading, the mean of the ones held. Run with "just demo Ring readings".
+"rg:" u_se< "Ring"
+readings := 20.0 22.0 21.0 25.0 30.0 28.0
+
+## u:t_ake (ring, reading): the ring with the reading, its oldest
+## dropped first when full.
+u:t_ake := { (r, x) -> rg:f_ull? r ? x rg:p_ush u:o_ldestOut r; x rg:p_ush r }
+
+## u:o_ldestOut ring: the ring without its oldest reading.
+u:o_ldestOut := { r -> (s, _) := rg:p_op r; s }
+
+## u:m_eans (ring, readings): the mean held after each reading.
+u:m_eans := { (r, xs) ->
+  0 = t_ally xs ? 0 t_ake 0.0
+  s := u:t_ake (r, f_irst xs)
+  held := rg:i_tems s
+  (('+ r_/ held) / f_loat t_ally held) c_at u:m_eans (s, 1 d_rop xs)
+}
+
+u:m_eans (rg:n_ew (3, 0.0), readings)

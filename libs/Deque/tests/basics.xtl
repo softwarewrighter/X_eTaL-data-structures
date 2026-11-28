@@ -1,0 +1,14 @@
+#!/usr/bin/env xetal
+# Deque: the basics. Run with "just run Deque basics".
+"dq:" u_se< "Deque"
+d := 0 dq:p_ushFront 4 dq:p_ushBack dq:f_rom 1 2 3
+dq:i_tems d
+dq:p_eekFront d
+dq:p_eekBack d
+(r, x) := dq:p_opFront d
+x
+(s, y) := dq:p_opBack r
+y
+dq:i_tems s
+dq:s_ize s
+dq:i_tems "a" dq:p_ushFront "z" dq:p_ushBack dq:e_mpty ""

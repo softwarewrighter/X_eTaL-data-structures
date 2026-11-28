@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+# Round-robin scheduling with a queue of rows: each row is a task (its
+# id and the time it still needs). The task at the front runs for one
+# time slice, then goes to the back if it is not finished. Run with
+# "just demo Queue scheduler".
+"qu:" u_se< "Queue"
+Slice := 3
+tasks := 4 2 r_eshape 1 5 2 2 3 7 4 3
+
+## u:r_un (queue, clock, done): every task run to the end; done holds a
+## row (id, finish time) per task, in the order they finish.
+u:r_un := { (q, t, done) ->
+  qu:e_mpty? q ? done
+  (rest, task) := qu:p_op q
+  id := f_irst task
+  need := f_irst 1 d_rop task
+  used := need m_in Slice
+  now := t + used
+  need > used ? u:r_run (rest, now, done, id, need - used)
+  u:r_un (rest, now, done c_at id c_at now)
+}
+
+## u:r_run (queue, clock, done, id, left): the task, not finished, back
+## in the queue with the time it has left.
+u:r_run := { (q, t, done, id, left) -> u:r_un ((id c_at left) qu:p_ush q, t, done) }
+
+"task, finish time:"
+u:r_un (qu:f_rom tasks, 0, 0 2 r_eshape 0)

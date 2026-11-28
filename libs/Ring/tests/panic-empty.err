@@ -1,0 +1,9 @@
+error[empty-ring]: p_op of an empty ring
+  --> ../src/Ring.xtl:43:11
+   |
+43 |   c = 0 ? "empty-ring" []S_IGNAL "p_op of an empty ring"
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-empty.xtl:4:1
+   |
+ 4 | rg:p_op rg:n_ew (2, 0)
+   | ---------------------- called from the program here
