@@ -1,9 +1,10 @@
 number = 2
 slug = "stack"
-status = "in-progress"
+status = "completed"
 description = "Write libs/Stack (alias st:): an array-backed persistent stack, top at the en..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:10:04"
+completed_at = "2026-11-28T08:34:45"
 task_type = "library"
-commits = []
+commits = ["422924b0e690b5d58935ff3fdc1ed7fed1a32a4e"]

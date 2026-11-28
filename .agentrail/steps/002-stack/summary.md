@@ -1,0 +1,1 @@
+Stack library (st:) pushed: persistent array stack, generic over types and rows, min-stack with scan invariant, 11 laws, 3 error cases, 2 demos, measured costs (push copies O(n): ask DS3; pop is a view). X_eTaL-algorithms' asks answered in docs/X_eTaL-algorithms-asks.md; saga reordered: site, then Queue/Deque/Ring, Heap, UnionFind, GraphCSR for them.
