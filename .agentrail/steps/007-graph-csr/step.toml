@@ -1,0 +1,8 @@
+number = 7
+slug = "graph-csr"
+status = "pending"
+description = "Write libs/GraphCSR (alias gr:), answering X_eTaL-algorithms' ask DS4: graphs..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:32:41"
+commits = []

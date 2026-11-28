@@ -1,7 +1,7 @@
 number = 4
 slug = "queue"
 status = "pending"
-description = "Write libs/Ring (alias rg:): a fixed-capacity circular buffer as a tuple (buf..."
+description = "Write libs/Queue (alias qu:) and libs/Deque (alias dq:), answering X_eTaL-alg..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:10:04"

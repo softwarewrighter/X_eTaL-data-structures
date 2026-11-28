@@ -26,9 +26,12 @@ Three references, each used for ideas only, never copied (A10):
 - APL and array programming: whole-array formulations (a set as a
   membership mask, a graph as a matrix, a queue as circular indexing).
 
-The sibling repository X_eTaL-algorithms (planned, not yet created)
-takes the algorithms; this repository takes the structures and the
-shared infrastructure (research section 9.3).
+The sibling repository X_eTaL-algorithms takes the algorithms; this
+repository takes the structures and the shared infrastructure
+(research section 9.3). It depends on this one, never the reverse; its
+asks (queues, a heap, union-find, graph representations, the trace
+shape) and their status are `docs/X_eTaL-algorithms-asks.md`, and they
+set saga 1's order.
 
 ## Architecture decisions
 
@@ -57,14 +60,14 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | ------ | ---------- | ------- | ------ |
 | Abstractions | rational numbers (SICP 2.1.1) | Rational | planned |
 | Abstractions | intervals (SICP 2.1.4) | Interval | planned |
-| Stacks | array-backed, persistent, minimum stack | Stack | planned |
+| Stacks | array-backed, persistent, minimum stack | Stack | live |
 | Queues | circular buffer (ring) | Ring | planned |
-| Queues | two-stack persistent queue, deque | Queue | planned |
+| Queues | two-stack persistent queue, deque | Queue, Deque | planned (alg DS1) |
 | Lists | singly linked list as index arrays, free list | IndexedList | planned |
 | Lists | nested pairs (SICP cons) | ConsList | deferred (DS1) |
 | Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
-| Heaps | binary heap, d-ary heap, priority queue | Heap | planned |
-| Disjoint sets | union-find, ranked, path compression | UnionFind | planned |
+| Heaps | binary heap, d-ary heap, priority queue | Heap | planned (alg DS2) |
+| Disjoint sets | union-find, ranked, path compression | UnionFind | planned (alg DS3) |
 | Range | prefix sums, difference arrays | Prefix | planned |
 | Range | Fenwick tree | Fenwick | planned |
 | Range | segment tree, lazy segment tree, sparse table | SegmentTree | planned |
@@ -75,7 +78,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Trees | AVL, red-black, B-tree | AVL, ... | planned |
 | Tries | prefix trie as a transition matrix, radix tree | Trie | planned |
 | Graphs | adjacency matrix | Graphs | sibling |
-| Graphs | edge list, adjacency list, CSR | GraphCSR | planned |
+| Graphs | edge list, adjacency list, CSR | GraphCSR | planned (alg DS4) |
 | Matrices | COO and CSR sparse, banded | Sparse | planned |
 | Advanced | LRU cache, skip list, zipper, persistent vector | several | planned |
 | SICP | streams, environments, constraint networks | several | planned |
@@ -86,11 +89,14 @@ Each saga is an agentrail saga (`agentrail status`); each step ends
 with the gate, docs, a commit to main and a push.
 
 - Saga 1, foundation (current): repository scaffold (pins, scripts,
-  gate, docs); Stack; the live site on GitHub Pages (moved forward at
+  gate, docs; done); Stack (done; measured: every push copies, ask
+  DS3); the live site on GitHub Pages (moved forward at
   the user's request, so every later library lands on a working page);
-  then Ring and Queue, IndexedList, Rational, Interval.
-- Saga 2, core structures: Heap, UnionFind, Prefix, Fenwick,
-  SegmentTree, BitSet and Bloom.
+  then what X_eTaL-algorithms is blocked on, in its order: Queue, Deque
+  and Ring (alg DS1), Heap (alg DS2), UnionFind (alg DS3), GraphCSR
+  (alg DS4); then IndexedList, Rational, Interval.
+- Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
+  Bloom.
 - Saga 3, Rust: a Cargo workspace with independent Rust reference
   implementations, differential and property tests (proptest) that
   drive the X_eTaL libraries through `xetal-play`, and benchmarks
@@ -111,7 +117,8 @@ with the gate, docs, a commit to main and a push.
 
 1. Site before breadth: the site was moved into saga 1 (after the
    first library) so that a live page exists early. Keep it there?
-2. X_eTaL-algorithms: create the repository now (empty, same
-   scaffold), or after this one's site and first saga are done?
+2. X_eTaL-algorithms exists and depends on this repository; its
+   asks were put ahead of the SICP libraries (IndexedList, Rational,
+   Interval). Keep that order?
 3. Rust differential tests (saga 3) before or after the trees and maps
    of saga 4?

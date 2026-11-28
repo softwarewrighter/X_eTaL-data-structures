@@ -1,4 +1,4 @@
-number = 5
+number = 8
 slug = "indexed-list"
 status = "pending"
 description = "Write libs/IndexedList (alias il:): a singly linked list as parallel arrays (..."

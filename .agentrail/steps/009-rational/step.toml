@@ -1,7 +1,7 @@
-number = 7
-slug = "interval"
+number = 9
+slug = "rational"
 status = "pending"
-description = "Write libs/Interval (alias iv:): SICP 2.1.4 interval arithmetic as a tuple (l..."
+description = "Write libs/Rational (alias ra:): SICP 2.1.1 rational numbers behind an abstra..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:10:04"

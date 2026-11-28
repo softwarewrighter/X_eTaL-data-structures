@@ -375,6 +375,10 @@ Read before working:
 - `docs/plan.md` -- architecture decisions (A1-A12), the catalog, the
   saga roadmap
 - `docs/xetal-asks.md` -- what the data structures need from X_eTaL
+- `docs/X_eTaL-algorithms-asks.md` -- what X_eTaL-algorithms (which
+  depends on this repository, never the reverse) needs from it; its
+  contract (C1-C9) is in that repository's
+  `docs/xetal-data-structures-asks.md`
 - `docs/research.pdf` -- the archival design conversation, NOT
   normative
 - `../X_eTaL/docs/lang-choices.md`, `../X_eTaL/docs/reference.md`,

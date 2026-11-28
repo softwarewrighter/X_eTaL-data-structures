@@ -14,7 +14,7 @@ echo "ok: X_eTaL-libraries $(cut -c1-7 LIBRARIES_COMMIT)"
 # American spellings only (and the checker checks itself first).
 "$root/scripts/check-spelling.py" --self-test
 "$root/scripts/check-spelling.py"
-md=(README.md CHANGES.md docs/plan.md docs/xetal-asks.md)
+md=(README.md CHANGES.md docs/plan.md docs/xetal-asks.md docs/X_eTaL-algorithms-asks.md)
 for f in libs/*/README.md libs/*/docs/*.md; do [ -e "$f" ] && md+=("$f"); done
 for f in "${md[@]}"; do sw-markdown-checker -f "$f" >/dev/null || { sw-markdown-checker -f "$f"; exit 1; }; done
 echo "ok: markdown (${#md[@]} files)"

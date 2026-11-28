@@ -1,0 +1,8 @@
+number = 5
+slug = "heap"
+status = "pending"
+description = "Write libs/Heap (alias pq:), answering X_eTaL-algorithms' ask DS2: a binary m..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:32:41"
+commits = []

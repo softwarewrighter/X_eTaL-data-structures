@@ -1,0 +1,8 @@
+number = 6
+slug = "union-find"
+status = "pending"
+description = "Write libs/UnionFind (alias uf:), answering X_eTaL-algorithms' ask DS3: a par..."
+role = "production"
+context_files = []
+created_at = "2026-11-28T08:32:41"
+commits = []

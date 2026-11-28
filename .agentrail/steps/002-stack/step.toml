@@ -1,6 +1,6 @@
 number = 2
 slug = "stack"
-status = "pending"
+status = "in-progress"
 description = "Write libs/Stack (alias st:): an array-backed persistent stack, top at the en..."
 role = "production"
 context_files = []
