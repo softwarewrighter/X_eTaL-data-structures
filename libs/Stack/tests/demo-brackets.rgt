@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../demos/brackets.xtl"
+exit_code = 0

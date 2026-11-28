@@ -1,0 +1,12 @@
+ok: pop after push gives the item
+ok: pop after push gives the stack
+ok: peek is the last push
+ok: push adds one
+ok: the empty stack has size 0
+ok: a push makes it non-empty
+ok: persistence: the old stack is unchanged
+ok: pushAll is pushes in order
+ok: pops come out reversed
+ok: valid after every operation
+ok: a single value is not a stack
+11 checks, all passed

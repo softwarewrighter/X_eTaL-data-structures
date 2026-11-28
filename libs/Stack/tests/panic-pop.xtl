@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Stack: popping an empty stack is error[empty-stack].
+"st:" u_se< "Stack"
+st:p_op st:e_mpty 0

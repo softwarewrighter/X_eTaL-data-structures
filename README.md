@@ -53,9 +53,10 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 
 | Library | Alias | What | Status |
 | ------- | ----- | ---- | ------ |
+| [Stack](libs/Stack/README.md) | `st:` | a persistent stack (any element type, or rows) and a min-stack; demos: balanced brackets, an undo history | live |
 
-None yet: the first ones (a stack, queues, an index-linked list,
-rational numbers and intervals) are in progress. The full catalog,
+Next: queues (a ring buffer and a persistent two-stack queue), an
+index-linked list, rational numbers and intervals. The full catalog,
 with what is planned, is in [`docs/plan.md`](docs/plan.md).
 
 Libraries here build on
@@ -125,6 +126,9 @@ just bless NAME                       # accept new output as its baselines (revi
   catalog, the roadmap
 - [`docs/xetal-asks.md`](docs/xetal-asks.md) -- features and fixes the
   data structures need from X_eTaL
+- [`docs/X_eTaL-algorithms-asks.md`](docs/X_eTaL-algorithms-asks.md) --
+  what [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms),
+  which builds on these libraries, needs from them
 - `docs/research.pdf` -- the archival design conversation behind the
   plan
 - [`CHANGES.md`](CHANGES.md) -- every commit, by day

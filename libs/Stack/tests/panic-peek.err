@@ -1,0 +1,9 @@
+error[empty-stack]: p_eek of an empty stack
+  --> ../src/Stack.xtl:60:46
+   |
+60 | h:n_onEmpty := { (s, what) -> 0 = t_ally s ? "empty-stack" []S_IGNAL what c_at " of an empty stack"; s }
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-peek.xtl:4:1
+   |
+ 4 | st:p_eek st:r_est st:f_rom 1
+   | ---------------------------- called from the program here

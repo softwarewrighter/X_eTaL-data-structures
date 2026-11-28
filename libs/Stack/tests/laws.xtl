@@ -1,0 +1,21 @@
+#!/usr/bin/env xetal
+# Stack's laws, checked with Check on sample stacks: last in, first
+# out; sizes; persistence (an old stack is unchanged by later pushes).
+"st:" u_se< "Stack"
+"ch:" u_se< "Check"
+s := st:f_rom 5 1 4 1 5
+e := st:e_mpty 0
+(r, top) := st:p_op 9 st:p_ush s
+c1 := "pop after push gives the item" ch:t_est 9 ch:i_s top
+c2 := "pop after push gives the stack" ch:t_est (st:i_tems s) ch:i_s st:i_tems r
+c3 := "peek is the last push" ch:t_est 7 ch:i_s st:p_eek 7 st:p_ush s
+c4 := "push adds one" ch:t_est (1 + st:s_ize s) ch:i_s st:s_ize 2 st:p_ush s
+c5 := "the empty stack has size 0" ch:t_est 0 ch:i_s st:s_ize e
+c6 := "a push makes it non-empty" ch:t_est ch:t_rue n_ot st:e_mpty? 3 st:p_ush e
+t := 8 st:p_ush s
+c7 := "persistence: the old stack is unchanged" ch:t_est 5 1 4 1 5 ch:i_s st:i_tems s
+c8 := "pushAll is pushes in order" ch:t_est (st:i_tems 3 st:p_ush 2 st:p_ush s) ch:i_s st:i_tems 2 3 st:p_ushAll s
+c9 := "pops come out reversed" ch:t_est 5 1 4 ch:i_s '{ k -> st:p_eek (k - 1) 'st:r_est p_ower s } e_ach 1 2 3
+c10 := "valid after every operation" ch:t_est ch:t_rue (st:v_alid? s) & (st:v_alid? t) & (st:v_alid? r) & st:v_alid? e
+c11 := "a single value is not a stack" ch:t_est ch:t_rue n_ot st:v_alid? 5
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10 ch:a_nd c11

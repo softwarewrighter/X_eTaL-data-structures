@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Stack: the top of an empty stack is error[empty-stack].
+"st:" u_se< "Stack"
+st:p_eek st:r_est st:f_rom 1

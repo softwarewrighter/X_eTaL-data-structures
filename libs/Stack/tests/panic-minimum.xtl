@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Stack: the least item of an empty min-stack is error[empty-stack].
+"st:" u_se< "Stack"
+st:m_inimum st:m_inEmpty 0

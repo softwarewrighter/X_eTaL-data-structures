@@ -1,0 +1,32 @@
+#!/usr/bin/env xetal
+# Balanced brackets with a stack: push each opener, and pop at each
+# closer, which must match the opener on top. Run with
+# "just demo Stack brackets".
+"st:" u_se< "Stack"
+Opens := "([{"
+Closes := ")]}"
+
+## u:w_alk (text, stack): whether text closes what stack holds open.
+u:w_alk := { (t, s) ->
+  0 = t_ally t ? st:e_mpty? s
+  c := f_irst t
+  rest := 1 d_rop t
+  c m_ember? Opens ? u:w_alk (rest, c st:p_ush s)
+  n_ot c m_ember? Closes ? u:w_alk (rest, s)
+  st:e_mpty? s ? 0
+  (below, top) := st:p_op s
+  (Opens i_ndexOf top) = Closes i_ndexOf c ? u:w_alk (rest, below)
+  0
+}
+
+## u:b_alanced? text: whether every bracket in text is closed in order.
+u:b_alanced? := { text -> u:w_alk (text, st:e_mpty "") }
+
+## u:s_how text: 1 or 0 for balanced, then the text.
+u:s_how := { text -> (f_ormat u:b_alanced? text) c_at "  " c_at text }
+
+u:s_how "(a[b]{c})"
+u:s_how "([)]"
+u:s_how "((x)"
+u:s_how "x)("
+u:s_how "no brackets"

@@ -1,0 +1,97 @@
+## Stack: a persistent stack, last in first out, its top at the end of
+## an array; and a min-stack that also knows its least item.
+## Import it with an alias of your choice: "st:" u_se< "Stack".
+## Put libs/Stack/src on XETAL_PATH ("just path"); the reference is libs/Stack/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A stack is an array, bottom first. Values never change, so every
+## operation gives a new stack and the old one is still there: undo is
+## keeping the old value. Any element type works (numbers, characters,
+## boxes), and so do rows: a stack of vectors is a matrix, one row per
+## item. Only the functions below know the representation (SICP's
+## abstraction barrier); a program should not reach past them.
+
+### Making stacks
+
+## st:e_mpty x: an empty stack whose items are like the items of x
+## (`st:e_mpty 0`, `st:e_mpty ""`, `st:e_mpty 0.0`; for a stack of
+## rows of three, a matrix of rows of three: `st:e_mpty 1 3 r_eshape 0`).
+## An empty array still knows its kind (X_eTaL T9), so it needs a sample.
+l:e_mpty := { x -> 0 t_ake x }
+
+## st:f_rom v: the stack holding the items of v, the last on top.
+l:f_rom := { v -> v }
+
+## st:i_tems s: the items of s as an array, bottom first.
+l:i_tems := { s -> s }
+
+### Operations
+
+## x st:p_ush s: s with x on top.
+l:p_ush := { x s -> s c_at x }
+
+## v st:p_ushAll s: s with every item of v pushed in order, the last of
+## v on top: one copy of the stack, where pushing one by one copies it
+## once per item.
+l:p_ushAll := { v s -> s c_at v }
+
+## st:p_op s: the pair (s without its top, the top);
+## error[empty-stack] when s is empty.
+l:p_op := { s -> t := h:n_onEmpty (s, "p_op"); (-1 d_rop t, f_irst -1 t_ake t) }
+
+## st:p_eek s: the top of s; error[empty-stack] when s is empty.
+l:p_eek := { s -> f_irst -1 t_ake h:n_onEmpty (s, "p_eek") }
+
+## st:r_est s: s without its top; error[empty-stack] when s is empty.
+l:r_est := { s -> -1 d_rop h:n_onEmpty (s, "r_est") }
+
+## st:s_ize s: how many items s holds.
+l:s_ize := { s -> t_ally s }
+
+## st:e_mpty? s: whether s holds no items.
+l:e_mpty? := { s -> 0 = t_ally s }
+
+## st:v_alid? s: the stack's invariant, that s is an array of rank 1 or
+## more (items along the first axis); a single value is not a stack.
+l:v_alid? := { s -> 1 <= t_ally s_hape s }
+
+## h:n_onEmpty (s, what): s itself, or error[empty-stack] naming the
+## operation when s is empty.
+h:n_onEmpty := { (s, what) -> 0 = t_ally s ? "empty-stack" []S_IGNAL what c_at " of an empty stack"; s }
+
+### Min-stack
+
+## A min-stack is a pair (items, minima): item k of the minima is the
+## least of the first k items, so the least item is always on top of
+## the minima and stays right after a pop. Its invariant is one array
+## expression, `minima m_atch 'm_in s_\ items` (st:m_inValid?): the
+## minima are the running minimum, a scan, kept up one push at a time.
+
+## st:m_inEmpty x: an empty min-stack whose items are like x's.
+l:m_inEmpty := { x -> (0 t_ake x, 0 t_ake x) }
+
+## st:m_inFrom v: the min-stack holding the items of v, the last on top.
+l:m_inFrom := { v -> (v, 'm_in s_\ v) }
+
+## x st:m_inPush (items, minima): the min-stack with x on top.
+l:m_inPush := { x (v, m) -> (v c_at x, m c_at h:l_eastWith (x, m)) }
+
+## h:l_eastWith (x, minima): the new running minimum when x is pushed.
+h:l_eastWith := { (x, m) -> 0 = t_ally m ? x; x m_in f_irst -1 t_ake m }
+
+## st:m_inPop (items, minima): the pair (the min-stack without its top,
+## the top); error[empty-stack] when it is empty.
+l:m_inPop := { (v, m) -> (r, top) := l:p_op v; ((r, -1 d_rop m), top) }
+
+## st:m_inPeek (items, minima): the top item; error[empty-stack] when empty.
+l:m_inPeek := { (v, _) -> l:p_eek v }
+
+## st:m_inimum (items, minima): the least item; error[empty-stack] when empty.
+l:m_inimum := { (_, m) -> f_irst -1 t_ake h:n_onEmpty (m, "m_inimum") }
+
+## st:m_inItems (items, minima): the items, bottom first.
+l:m_inItems := { (v, _) -> v }
+
+## st:m_inValid? (items, minima): the min-stack invariant, that the
+## minima are the running minimum of the items.
+l:m_inValid? := { (v, m) -> m m_atch 'm_in s_\ v }

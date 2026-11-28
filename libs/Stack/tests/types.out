@@ -1,0 +1,19 @@
+l:e_mpty : a -> a
+l:f_rom : Any a => a -> a
+l:i_tems : Any a => a -> a
+l:p_ush : a -> a -> a
+l:p_ushAll : a -> a -> a
+l:p_op : a -> (a, a)
+l:p_eek : a -> a
+l:r_est : a -> a
+l:s_ize : a -> Int
+l:e_mpty? : Truthy b => a -> b
+l:v_alid? : Truthy b => a -> b
+l:m_inEmpty : a -> (a, a)
+l:m_inFrom : Num a => a -> (a, a)
+l:m_inPush : Num a => a -> (a, a) -> (a, a)
+l:m_inPop : (a, b) -> ((a, b), a)
+l:m_inPeek : Any b => (a, b) -> a
+l:m_inimum : Any a => (a, b) -> b
+l:m_inItems : (Any a, Any b) => (a, b) -> a
+l:m_inValid? : (Num a, Truthy b) => (a, a) -> b

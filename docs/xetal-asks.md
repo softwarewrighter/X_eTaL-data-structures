@@ -13,6 +13,7 @@ workaround in use.
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
 | DS1 | open | feature | Recursive types (or the records and choices of X_eTaL's adt.md): a value whose type contains itself, so a SICP cons list or a tree of nodes can be built to any depth | ConsList (deferred), later BinaryTree's nested form | index arrays (IndexedList, BinaryTree as parallel arrays) or a native vector; the nested-pair list waits |
+| DS3 | open | speed | Update in place when nothing else holds the array: `s c_at x` and `a_mend` copy the whole array every time, so a push or one amend is O(n) and a structure built by n of them O(n^2) | Stack (every push), Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
 
 ## Details
@@ -43,6 +44,33 @@ index arrays (`IndexedList`) and as a native vector, and the page
 says why the SICP form is missing. Found writing the plan's probes,
 2026-11-28.
 
+### DS3: update in place
+
+Values are immutable (M1), but an array no one else holds could be
+updated in place without anyone seeing it (Rust's `Rc::make_mut`,
+Koka's and Lean's reuse of uniquely referenced values, APL
+interpreters' reference counts). Today every `c_at` and `a_mend`
+copies (`d_rop` does not: n pops of `-1 d_rop s` grow linearly, 0.05 s
+for 32000, so it gives a view). Measured on bee71d5 (natively, `xetal run`), n
+pushes in a recursive loop:
+
+```
+u:f_ill := { (s, k) -> k = 0 ? s; u:f_ill (s c_at k, k - 1) }
+t_ally u:f_ill (0 t_ake 0, 32000)
+```
+
+| n | loop alone | `c_at` | `a_mend` (same loop, `s a_mend (k, k)`) |
+| - | ---------- | ------ | ---------------------------------------- |
+| 8000 | 0.02 s | 0.33 s | 0.41 s |
+| 16000 | 0.05 s | 1.29 s | 1.59 s |
+| 32000 | 0.09 s | 4.97 s | 6.10 s |
+
+Doubling n quadruples the time: a copy per operation, about 10 ns an
+item. Every array-backed structure here inherits it (a push, a pop,
+a heap sift, a union-find link, a Fenwick update). Workaround: batch
+where the algorithm allows (`st:p_ushAll`), and state the cost on each
+page (plan A9). Found measuring Stack, 2026-11-28.
+
 ### DS2: amend (landed)
 
 X_eTaL has no indexed assignment (M1), so "this array with item i
@@ -50,6 +78,4 @@ replaced" was a select over a catenation:
 `((r_ange n) + (n + 1 - r_ange n) * i = r_ange n) s_elect v c_at x`.
 X_eTaL G3 (step 149) added `v a_mend (positions, values)`, in the
 pinned bee71d5 (`10 20 30 40 a_mend (2 4, 99 98)` is `10 99 30 98`).
-Its cost on the pinned runtime (a copy, or an update in place when
-nothing else holds the array) is to be measured before any page states
-it (plan A9).
+It copies the array on the pinned runtime (measured: DS3).

@@ -1,0 +1,12 @@
+(3 4 1 2, 3 3 1 1)
+1
+2
+2
+1
+3
+ok: valid after pushes
+ok: valid after pops
+ok: from agrees with pushes
+ok: a broken pair is not valid
+ok: items unchanged by min tracking
+5 checks, all passed

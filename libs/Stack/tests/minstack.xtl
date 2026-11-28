@@ -1,0 +1,20 @@
+#!/usr/bin/env xetal
+# Stack's min-stack: the least item after every push and pop, and the
+# invariant (minima are the running minimum) after each.
+"st:" u_se< "Stack"
+"ch:" u_se< "Check"
+m := 2 st:m_inPush 1 st:m_inPush 4 st:m_inPush 3 st:m_inPush st:m_inEmpty 0
+m
+st:m_inimum m
+st:m_inPeek m
+(m2, top) := st:m_inPop m
+top
+st:m_inimum m2
+(m3, _) := st:m_inPop m2
+st:m_inimum m3
+c1 := "valid after pushes" ch:t_est ch:t_rue st:m_inValid? m
+c2 := "valid after pops" ch:t_est ch:t_rue st:m_inValid? m3
+c3 := "from agrees with pushes" ch:t_est ch:t_rue m m_atch st:m_inFrom 3 4 1 2
+c4 := "a broken pair is not valid" ch:t_est ch:t_rue n_ot st:m_inValid? (3 4 1, 3 3 3)
+c5 := "items unchanged by min tracking" ch:t_est 3 4 1 2 ch:i_s st:m_inItems m
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5

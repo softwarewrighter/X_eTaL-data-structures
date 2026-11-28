@@ -1,0 +1,9 @@
+error[empty-stack]: m_inimum of an empty stack
+  --> ../src/Stack.xtl:60:46
+   |
+60 | h:n_onEmpty := { (s, what) -> 0 = t_ally s ? "empty-stack" []S_IGNAL what c_at " of an empty stack"; s }
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-minimum.xtl:4:1
+   |
+ 4 | st:m_inimum st:m_inEmpty 0
+   | -------------------------- called from the program here
