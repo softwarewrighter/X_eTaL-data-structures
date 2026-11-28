@@ -437,15 +437,21 @@ pub fn app() -> Html {
             }
         </main>
         <footer>
-            <a href="https://github.com/softwarewrighter/X_eTaL-data-structures">{ "Source on GitHub" }</a>
-            { " | " }
-            <a href="doc/index.html" target="_blank">{ "Cross-reference (xetal doc)" }</a>
-            { " | " }
-            <a href="https://github.com/softwarewrighter/X_eTaL">{ "X_eTaL" }</a>
-            { " | MIT License, Copyright (c) 2026 Michael A Wright" }
+            <span>{ "Copyright (c) 2026 Michael A Wright" }</span>{ sep() }
+            <span>{ "MIT License" }</span>{ sep() }
+            <a href="https://github.com/softwarewrighter/X_eTaL-data-structures" target="_blank">{ "Repository" }</a>{ sep() }
+            <a href="doc/index.html" target="_blank">{ "Cross-reference (xetal doc)" }</a>{ sep() }
+            <a href="https://github.com/softwarewrighter/X_eTaL" target="_blank">{ format!("X_eTaL {}", env!("XETAL_SHA")) }</a>{ sep() }
+            <a href="https://github.com/softwarewrighter/X_eTaL-libraries" target="_blank">{ format!("X_eTaL-libraries {}", env!("LIBRARIES_SHA")) }</a>{ sep() }
+            <span>{ format!("build (host {}, sha {}, {})", env!("BUILD_HOST"), env!("BUILD_SHA"), env!("BUILD_TIMESTAMP")) }</span>
         </footer>
         </>
     }
+}
+
+/// The separator between footer items, as the X_eTaL live demos draw it.
+fn sep() -> Html {
+    html! { <span class="sep">{ "\u{00b7}" }</span> }
 }
 
 /// A program's output: text, with each `$$ ... $$` line drawn as math

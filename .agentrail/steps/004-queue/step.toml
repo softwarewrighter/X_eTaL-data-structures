@@ -1,6 +1,6 @@
 number = 4
 slug = "queue"
-status = "pending"
+status = "in-progress"
 description = "Write libs/Queue (alias qu:) and libs/Deque (alias dq:), answering X_eTaL-alg..."
 role = "production"
 context_files = []

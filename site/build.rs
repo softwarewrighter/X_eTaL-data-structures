@@ -2,7 +2,10 @@
 //! source, reference page (rendered to HTML), demos and tests' types,
 //! as a generated catalog (OUT_DIR/catalog.rs); and the sources of the
 //! pinned X_eTaL-libraries (../work/libraries, scripts/libraries.sh),
-//! which these libraries and their demos may import (plan A3).
+//! which these libraries and their demos may import (plan A3); and
+//! build provenance for the footer, as the other X_eTaL live demos show
+//! it: the build host, this repository's short commit, the build time
+//! (UTC), and the pinned X_eTaL and X_eTaL-libraries commits.
 
 #[path = "src/render.rs"]
 mod render;
@@ -13,7 +16,40 @@ use std::path::{Path, PathBuf};
 
 const REPO: &str = "https://github.com/softwarewrighter/X_eTaL-data-structures/blob/main";
 
+/// A command's trimmed output, or "unknown".
+fn run(cmd: &str, args: &[&str]) -> String {
+    std::process::Command::new(cmd)
+        .args(args)
+        .output()
+        .ok()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "unknown".into())
+}
+
+/// The first seven characters of a pin file (XETAL_COMMIT, LIBRARIES_COMMIT).
+fn pinned(file: &str) -> String {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join(file);
+    println!("cargo:rerun-if-changed={}", path.display());
+    match fs::read_to_string(path).unwrap_or_default().trim() {
+        "" => "unknown".into(),
+        c => c.chars().take(7).collect(),
+    }
+}
+
 fn main() {
+    println!("cargo:rustc-env=BUILD_SHA={}", run("git", &["rev-parse", "--short", "HEAD"]));
+    println!("cargo:rustc-env=BUILD_HOST={}", run("hostname", &["-s"]));
+    println!("cargo:rustc-env=BUILD_TIMESTAMP={}", run("date", &["-u", "+%Y%m%dT%H%M%S"]));
+    println!("cargo:rustc-env=XETAL_SHA={}", pinned("XETAL_COMMIT"));
+    println!("cargo:rustc-env=LIBRARIES_SHA={}", pinned("LIBRARIES_COMMIT"));
+    // A commit moves the branch's ref, not HEAD (which names the branch).
+    let git = Path::new(env!("CARGO_MANIFEST_DIR")).join("../.git");
+    println!("cargo:rerun-if-changed={}", git.join("HEAD").display());
+    let head = fs::read_to_string(git.join("HEAD")).unwrap_or_default();
+    if let Some(r) = head.trim().strip_prefix("ref: ") {
+        println!("cargo:rerun-if-changed={}", git.join(r).display());
+    }
     let libs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../libs");
     println!("cargo:rerun-if-changed={}", libs.display());
     let mut names: Vec<PathBuf> = fs::read_dir(&libs)
