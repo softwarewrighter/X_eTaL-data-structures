@@ -1,30 +1,162 @@
 # Asks for X_eTaL
 
-Features the data structures need that X_eTaL does not have yet, and
+What the data structures need from X_eTaL and do not have yet, and
 bugs they uncovered. This repository does not change X_eTaL: each ask
 is filed here (and taken to `../X_eTaL`), the library uses the
 workaround noted below or waits, and the workaround is removed when
 the ask lands in the known-good commit (`XETAL_COMMIT`, now bee71d5).
 
-Each entry: status (open, filed, landed, dropped), kind (feature, bug
-or speed), which libraries need it, why, a minimal repro, and the
+Each entry: status (open, filed, landed, dropped), kind (bug or
+speed), which libraries need it, why, a minimal repro, and the
 workaround in use.
+
+## Policy: X_eTaL stays scalars, arrays and tuples
+
+Decided with the user, 2026-11-28 (`docs/research2.pdf`, "Keeping
+X_eTaL Simple", archival; X_eTaL-algorithms holds the same policy and
+its contract C10): X_eTaL's data is scalars, homogeneous arrays and
+fixed-shape tuples, with functions and inferred static types. This
+repository asks X_eTaL for **runtime and implementation improvements
+and bug fixes only**, never for new kinds of data or types. Every
+structure here is built from what the core has:
+
+- Linked structures (lists, trees, graphs, tries) are index-based:
+  parallel arrays of values and next or child indices, 1-origin, 0 for
+  none, in a tuple (a binary tree is `(values, left, right, root)`); a
+  recursive algorithm takes the arrays and a node index. A recursive
+  algorithm does not need a recursive type: the type stays finite, the
+  depth is unlimited but for memory.
+- Flat structures (heaps, Fenwick and segment trees, rings) are one
+  vector with index arithmetic; graphs are CSR arrays, edge lists or
+  matrices.
+- Keyed items (a priority queue's entries) are a tuple of a key vector
+  and an item vector, never a record.
+- Choices (a red-black node's color) are small Int codes.
+- Structural invariants (indices in range, no cycle, ordering,
+  balance) are checked by each library's `v_alid?` and its laws tests,
+  not by the type checker.
+- Named access, where it helps reading, comes from libraries and
+  macros (X_eTaL-libraries' Tags), which expand to ordinary tuples.
+
+Not asked for, by this policy (with what is used instead):
+
+| Not asked | Instead |
+| --------- | ------- |
+| Recursive types (a SICP cons list of nested pairs, a tree of nested nodes) | index arrays (IndexedList, BinaryTree); a native vector for lists; SICP's procedural pairs as a lesson, where their types stay finite |
+| Records, structs | tuples, with Tags where names help |
+| Sum types, algebraic data types | Int codes, guarded by `v_alid?` |
+| Nominal tag types | exported constructors and selectors as the only way in (contract C2 with X_eTaL-algorithms); to be weighed only if mixing structurally equal tuples causes real bugs |
+| Native collection handles (Rust extensions) | X_eTaL arrays and tuples; not a prerequisite for anything here |
+| Generic dispatch, inheritance, dynamic types | one explicit library per representation; generic code by inferred parametric types, as now |
+
+## The asks
 
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
-| DS1 | open | feature | Recursive types (or the records and choices of X_eTaL's adt.md): a value whose type contains itself, so a SICP cons list or a tree of nodes can be built to any depth | ConsList (deferred), later BinaryTree's nested form | index arrays (IndexedList, BinaryTree as parallel arrays) or a native vector; the nested-pair list waits |
-| DS3 | open | speed | Update in place when nothing else holds the array: `s c_at x` and `a_mend` copy the whole array every time, so a push or one amend is O(n) and a structure built by n of them O(n^2) | Stack (every push), Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
+| DS3 | open, a priority; one ask with X_eTaL-algorithms' X1 (the same text in both files, below) | speed | Reuse an array's storage when nothing else holds it, for `a_mend` and for extending by `c_at`: today each copies the whole array, so a push or one amend is O(n) and a structure built by n of them O(n^2). A runtime optimization, not a language change: values stay immutable, aliases and old versions are unchanged | Stack (every push), Queue, Deque, Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
+| DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, next, head)` |
+
+X_eTaL-algorithms' X2 (self-calls in tail position in constant stack)
+is the other runtime priority the research names; this repository
+needs it less (recursion 1,000,000 deep runs on bee71d5) and does not
+file it twice.
 
 ## Details
 
-### DS1: recursive types
+### DS3 / X1: reuse an array's storage when nothing else holds it (one ask, two repositories)
 
-SICP builds a list from pairs: `cons x l` is a pair of an item and a
-list. In X_eTaL a pair is a tuple, and a tuple can be boxed, so one
-cons cell is `e_nclose (x, l)`. But the type of a list then contains
-itself (a box of an item and a list), and X_eTaL's types are finite,
-so a function that builds a list of any length does not type-check:
+Filed in both X_eTaL-data-structures (`docs/xetal-asks.md`, DS3) and
+X_eTaL-algorithms (`docs/xetal-asks.md`, X1), with the same text, as
+one ask: the X_eTaL ledger can take it as a single row with both
+numbers. Kind: speed (a runtime change; no syntax, type or semantic
+change). Priority: the first of the two runtime asks research2
+(section 11) names; X1's sibling X2 (constant-stack tail calls) is
+separate.
+
+**What is slow.** On the pinned bee71d5 every `v a_mend (i, x)` and
+every `s c_at x` copies the whole array, also when nothing else can
+see the old one and also when it rebinds a `!` variable
+(`w! := w! a_mend (i, x)`). So one write or one push is O(n), and a
+structure or algorithm built from n of them is O(n^2): every
+array-backed push, heap sift, union-find link, Fenwick update and
+textbook swap is O(n) slower than the operation it teaches. `d_rop`
+is already a view (n pops of `-1 d_rop s` grow linearly).
+
+**Benchmarks** (natively, `xetal run`, an Apple Silicon Mac):
+
+Pushes by `c_at`, and the same loop writing by `a_mend` (from
+X_eTaL-data-structures):
+
+```
+u:f_ill := { (s, k) -> k = 0 ? s; u:f_ill (s c_at k, k - 1) }
+t_ally u:f_ill (0 t_ake 0, 32000)
+```
+
+| n | loop alone | `c_at` | `a_mend` (`s a_mend (k, k)` into a vector of n) |
+| - | ---------- | ------ | ----------------------------------------------- |
+| 8,000 | 0.02 s | 0.33 s | 0.41 s |
+| 16,000 | 0.05 s | 1.29 s | 1.59 s |
+| 32,000 | 0.09 s | 4.97 s | 6.10 s |
+
+n writes by `a_mend` into an n-item array (from X_eTaL-algorithms,
+`docs/audit.md` A3, repro `audit/a3-amend.xtl`; a `!` variable
+measured the same, 5.9 s at 32,000):
+
+| n | n writes by `a_mend` | the same loop, no writes |
+| - | -------------------- | ------------------------ |
+| 2,000 | 0.04 s | 0.01 s |
+| 8,000 | 0.54 s | 0.02 s |
+| 32,000 | 7.9 s | 0.08 s |
+| 128,000 | 128 s | 0.32 s |
+
+**What is asked.** Reuse the storage in place when no live reference
+can observe the old value (a reference count of one, or a uniqueness
+analysis: X_eTaL's choice), for `a_mend` and for extending by `c_at`.
+
+**What must not change** (research2 section 7):
+
+- Value semantics: after `v2 := v1 a_mend (2, 99)`, `v1` is unchanged
+  whenever it is still reachable; aliases and old versions see
+  nothing. Persistence is the point of both repositories' structures.
+- Views hold their buffer: a `d_rop` view shares storage, so a unique
+  view is not by itself safe to extend or amend in place (offsets and
+  retained slices count).
+- Reuse makes a write O(1); an append is amortized O(1) only with
+  spare capacity and geometric growth as well.
+
+**Accepted when:**
+
+1. The tables above grow linearly in n: 32,000 pushes by `c_at`, and
+   32,000 writes by `a_mend` (on a recursive parameter and on a `!`
+   variable), each within a small factor of the loop alone.
+2. Persistence still holds: a program that keeps an old version, then
+   updates the new one, still sees the old one unchanged (both
+   repositories' laws tests do this: Stack, Queue, Deque, Ring laws in
+   X_eTaL-data-structures keep earlier versions and check them after
+   later operations).
+3. Every baseline of both repositories is unchanged at the new pin.
+
+**Workaround until then:** batch where an algorithm allows
+(`st:p_ushAll`: one copy for many items); libraries report operation
+counts (the textbook complexity) and every page states the measured
+cost on the pinned runtime.
+
+### DS2: amend (landed)
+
+X_eTaL has no indexed assignment (M1), so "this array with item i
+replaced" was a select over a catenation:
+`((r_ange n) + (n + 1 - r_ange n) * i = r_ange n) s_elect v c_at x`.
+X_eTaL G3 (step 149) added `v a_mend (positions, values)`, in the
+pinned bee71d5 (`10 20 30 40 a_mend (2 4, 99 98)` is `10 99 30 98`).
+It copies the array on the pinned runtime (measured: DS3).
+
+### DS1: recursive types (dropped)
+
+Filed while planning, dropped the same day by the policy above. SICP
+builds a list from pairs: `cons x l` is a pair of an item and a list.
+A pair is a tuple and can be boxed, but the type of a list of any
+length would then contain itself, and X_eTaL's types are finite:
 
 ```
 u:c_ons := { x l -> e_nclose (x, l) }
@@ -36,46 +168,10 @@ u:f_romVec 1 2 3
 error[type-mismatch]: expected a number, found Box (a, b)
 ```
 
-A fixed depth works (`e_nclose (10, e_nclose (20, 0))`), any depth
-does not. This is X_eTaL's adt.md territory (records and choices,
-array first), not a request for any particular design; this
-repository will use whatever lands. Until then the list is taught by
-index arrays (`IndexedList`) and as a native vector, and the page
-says why the SICP form is missing. Found writing the plan's probes,
-2026-11-28.
-
-### DS3: update in place
-
-Values are immutable (M1), but an array no one else holds could be
-updated in place without anyone seeing it (Rust's `Rc::make_mut`,
-Koka's and Lean's reuse of uniquely referenced values, APL
-interpreters' reference counts). Today every `c_at` and `a_mend`
-copies (`d_rop` does not: n pops of `-1 d_rop s` grow linearly, 0.05 s
-for 32000, so it gives a view). Measured on bee71d5 (natively, `xetal run`), n
-pushes in a recursive loop:
-
-```
-u:f_ill := { (s, k) -> k = 0 ? s; u:f_ill (s c_at k, k - 1) }
-t_ally u:f_ill (0 t_ake 0, 32000)
-```
-
-| n | loop alone | `c_at` | `a_mend` (same loop, `s a_mend (k, k)`) |
-| - | ---------- | ------ | ---------------------------------------- |
-| 8000 | 0.02 s | 0.33 s | 0.41 s |
-| 16000 | 0.05 s | 1.29 s | 1.59 s |
-| 32000 | 0.09 s | 4.97 s | 6.10 s |
-
-Doubling n quadruples the time: a copy per operation, about 10 ns an
-item. Every array-backed structure here inherits it (a push, a pop,
-a heap sift, a union-find link, a Fenwick update). Workaround: batch
-where the algorithm allows (`st:p_ushAll`), and state the cost on each
-page (plan A9). Found measuring Stack, 2026-11-28.
-
-### DS2: amend (landed)
-
-X_eTaL has no indexed assignment (M1), so "this array with item i
-replaced" was a select over a catenation:
-`((r_ange n) + (n + 1 - r_ange n) * i = r_ange n) s_elect v c_at x`.
-X_eTaL G3 (step 149) added `v a_mend (positions, values)`, in the
-pinned bee71d5 (`10 20 30 40 a_mend (2 4, 99 98)` is `10 99 30 98`).
-It copies the array on the pinned runtime (measured: DS3).
+That is the intended behavior, not a defect, and no ask follows from
+it. The SICP list keeps its interface and changes its representation:
+IndexedList's cells are `(values, next, head)`, `c_dr` moves the head
+and `c_ons` adds a cell, all finite types; its page shows the
+nested-pair form above and says why X_eTaL does not take it. A macro
+cannot get round this (it expands to ordinary code, which the same
+checker types), and none is used.

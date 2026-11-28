@@ -1,6 +1,6 @@
 number = 5
 slug = "heap"
-status = "pending"
+status = "in-progress"
 description = "Write libs/Heap (alias pq:), answering X_eTaL-algorithms' ask DS2: a binary m..."
 role = "production"
 context_files = []

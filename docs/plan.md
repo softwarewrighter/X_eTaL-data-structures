@@ -3,7 +3,9 @@
 How X_eTaL-data-structures is built: the architecture decisions, the
 catalog of structures, and the saga roadmap. The research behind it is
 `docs/research.pdf` (a design conversation, archival, NOT normative:
-where it and this plan differ, this plan governs).
+where it and this plan differ, this plan governs), with
+`docs/research2.pdf` ("Keeping X_eTaL Simple", archival, the source of
+A13).
 
 ## Purpose
 
@@ -13,8 +15,10 @@ that runs them in the browser. The point is not to transcribe C++ or
 Java structures but to show what each structure becomes in a typed,
 immutable, array-first language: which ideas carry over (a heap is an
 indexed vector in any language), which change (a linked list is index
-arrays, or a native vector, or a function), and which do not fit yet
-(a recursive cons list needs recursive types; see the asks).
+arrays, or a native vector, or a function), and which take another
+representation (SICP's list of nested pairs needs a recursive type,
+which X_eTaL does not have and will not get: A13; the list keeps its
+interface over index arrays).
 
 Three references, each used for ideas only, never copied (A10):
 
@@ -47,7 +51,8 @@ set saga 1's order.
 | A8 | The live site: a Yew/WASM app in `site/`, built from X_eTaL-libraries' site (the same engine, `xetal-play`, compiled to WebAssembly), every library's page, source, types and demos runnable and editable in the browser, with X_eTaL-libraries' sources built into its store so imports work. `?run` in an address runs the named demo on load. Checked three ways: the site's native tests run every demo through `xetal-play` against its baseline; the gate loads every demo page in headless Chrome (`scripts/browser-check.sh`); `just check-live` does the same on the published site. `just pages` builds `pages/` (never tracked on main); `just publish` makes it the only commit of the `gh-pages` branch. This repository's port is 8491. |
 | A9 | Cost honesty: each library page states each operation's actual cost on the pinned runtime, not the textbook's. Whether `c_at` and `a_mend` copy their array (making an array-backed push O(n)) is measured, not assumed, before a page states a cost; a page says what was measured and what would change it. No claim of O(1), sharing, laziness or tail-call behavior that has not been measured. |
 | A10 | Provenance: original implementations and text, written from the documented behavior of each structure; references cited on each page (DSA Studio for scope, SICP for ideas, textbooks by name). MIT, as every X_eTaL repository. |
-| A11 | Missing X_eTaL features and X_eTaL bugs go in `docs/xetal-asks.md` (status, kind, libraries, why, repro, workaround). This repository never changes X_eTaL; a workaround is named in the ask and on the library's page. A structure that cannot be built waits (it is listed as deferred) and implementable ones go first. |
+| A11 | Needed X_eTaL runtime improvements (within A13) and X_eTaL bugs go in `docs/xetal-asks.md` (status, kind, libraries, why, repro, workaround). This repository never changes X_eTaL; a workaround is named in the ask and on the library's page. A structure that cannot be built waits (it is listed as deferred) and implementable ones go first. |
+| A13 | X_eTaL stays scalars, homogeneous arrays and fixed-shape tuples, with functions and inferred static types (decided with the user 2026-11-28, `docs/research2.pdf`; X_eTaL-algorithms' contract C10). Every structure is built from those: linked structures as parallel arrays of values and index links in a tuple (A4), flat structures as one vector, graphs as CSR, edge lists or matrices, choices as Int codes, invariants by `v_alid?` and laws, names (where they help) by X_eTaL-libraries' Tags macros. Asks of X_eTaL (A11) are for runtime improvements and bug fixes only, never new kinds of data or types: no recursive types, records, sum types, nominal tags, native handles or dispatch (`docs/xetal-asks.md` lists each with what is used instead). |
 | A12 | `CHANGES.md` gets a line for every commit, newest first, grouped by day, Pacific time, with a category, as in X_eTaL and X_eTaL-libraries. |
 
 ## Catalog
@@ -63,8 +68,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Stacks | array-backed, persistent, minimum stack | Stack | live |
 | Queues | circular buffer (ring) | Ring | live |
 | Queues | two-stack persistent queue, deque | Queue, Deque | live (alg DS1) |
-| Lists | singly linked list as index arrays, free list | IndexedList | planned |
-| Lists | nested pairs (SICP cons) | ConsList | deferred (DS1) |
+| Lists | singly linked list as index arrays, free list; SICP's `c_ons`, `c_ar`, `c_dr` over it | IndexedList | planned |
 | Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
 | Heaps | binary heap, d-ary heap, priority queue | Heap | planned (alg DS2) |
 | Disjoint sets | union-find, ranked, path compression | UnionFind | planned (alg DS3) |
@@ -74,7 +78,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Bit structures | bit vector, bitset, Bloom filter | BitSet, Bloom | planned |
 | Maps and sets | vector sets, membership masks | Sets | sibling |
 | Maps and sets | linear map, hash map (open addressing) | HashMap | planned |
-| Trees | binary tree, BST as parallel arrays | BinaryTree | planned |
+| Trees | binary tree, BST as parallel arrays `(values, left, right, root)` | BinaryTree | planned (alg DS6, to be filed) |
 | Trees | AVL, red-black, B-tree | AVL, ... | planned |
 | Tries | prefix trie as a transition matrix, radix tree | Trie | planned |
 | Graphs | adjacency matrix | Graphs | sibling |
@@ -105,8 +109,8 @@ with the gate, docs, a commit to main and a push.
 - Saga 4, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.
 - Saga 5, graphs and matrices: edge lists, CSR, sparse matrices.
 - Saga 6, abstraction and representation (SICP): one list contract
-  over several representations (native array, index arrays,
-  procedural), contract tests across them, a representation explorer
+  over several representations (native array, index arrays, and
+  procedural pairs for the part whose types stay finite; A13), contract tests across them, a representation explorer
   on the site, macro notation where it earns its place, persistence
   and sharing measured, streams.
 - Saga 7, tracing: a trace protocol, step and replay on the site
@@ -124,6 +128,10 @@ with the gate, docs, a commit to main and a push.
   states, counts)`, `states` a matrix with one row per step, `counts`
   an Int vector whose meaning the library's page lists. Yes; the site
   (saga 1 step 3) reads it.
+- 2026-11-28: X_eTaL stays scalars, arrays and tuples (A13, from
+  `docs/research2.pdf`): ask DS1 (recursive types) dropped, the
+  ConsList entry folded into IndexedList, DS3 restated as a runtime
+  optimization and joined with X_eTaL-algorithms' X1.
 
 ## Open questions for the user
 

@@ -2,20 +2,26 @@
 
 What [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms)
 needs from this repository, and where each need stands here. Its own
-record, with the contract (C1-C9) and each ask's operations and laws,
+record, with the contract (C1-C10) and each ask's operations and laws,
 is `docs/xetal-data-structures-asks.md` in that repository; this file
 answers it. Its ask numbers are written `alg DS1` here, to keep them
 apart from this repository's own asks of X_eTaL (`docs/xetal-asks.md`,
 DS1-DS3).
 
-The contract is accepted as written. In particular: this repository
+The contract is accepted as written, C10 included (added there in
+86a2832). In particular: this repository
 never depends on X_eTaL-algorithms (C1: no import, pin or code
 reference; this file is documentation); a library's exports, their
 types and laws are its interface (C2), and a change to them is noted
 in `CHANGES.md` as breaking (C9); libraries follow X_eTaL-libraries'
 layout (C4); asks name concrete element types (C3), and the libraries
 here are generic, which covers each one without dispatch; and both
-repositories pin X_eTaL bee71d5 (C7).
+repositories pin X_eTaL bee71d5 (C7); and every structure here is
+built from scalars, arrays and tuples (C10), the policy both
+repositories hold (`docs/xetal-asks.md`, decided with the user
+2026-11-28 from research2): no ask of either waits on recursive types,
+records or sum types, and the one X_eTaL runtime ask they share is one
+ask (this repository's DS3 is X1 there, with both benchmarks).
 
 | Ask | What | Status here | Where |
 | --- | ---- | ----------- | ----- |
@@ -24,9 +30,28 @@ repositories pin X_eTaL bee71d5 (C7).
 | alg DS2 | binary heap / priority queue of (Float priority, Int item) | planned, saga 1 step 5 | Heap |
 | alg DS3 | union-find | planned, saga 1 step 6 | UnionFind |
 | alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
+| alg DS6 (to be filed there) | binary tree in parallel arrays | noted: BinaryTree, `(values, left, right, root)`, 0 for no child, with `v_alid?`; saga 4, sooner if their Saga 3 needs it first | BinaryTree |
 | alg DS5 | the shared trace shape and visualizer components | shape accepted (below); the reading crates come with the site, saga 1 step 3 | site/ |
 
 ## Answers
+
+### C10 and alg DS6, the binary tree (noted)
+
+C10 is this repository's policy too. Its catalog was already
+index-based (plan A4): lists as `(values, next, head)`, the binary
+tree as parallel arrays, heaps, Fenwick and segment trees as one flat
+vector, graphs as CSR. The one structure that waited on X_eTaL, a
+SICP list of nested pairs (our ask DS1), is dropped: IndexedList is
+the SICP list, with `c_ons`, `c_ar` and `c_dr` over index arrays.
+
+The binary tree X_eTaL-algorithms will file as DS6 is BinaryTree in
+the catalog, in the representation its note asks for: `(values, left,
+right, root)`, 1-origin, 0 for no child, a `v_alid?` that checks every
+link is a node or 0, each node has one parent, the root none, and
+there is no cycle. It is in saga 4 (trees and maps); if their Saga 3
+is planned before that, file it and it moves up, as alg DS1-DS4 did.
+Recursive DFS by node index, iterative DFS with Stack, frontier BFS
+and matrix reachability all take that tuple as it is.
 
 ### alg DS5, the trace shape (accepted)
 

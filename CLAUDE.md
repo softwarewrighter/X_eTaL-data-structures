@@ -377,10 +377,12 @@ Read before working:
 - `docs/xetal-asks.md` -- what the data structures need from X_eTaL
 - `docs/X_eTaL-algorithms-asks.md` -- what X_eTaL-algorithms (which
   depends on this repository, never the reverse) needs from it; its
-  contract (C1-C9) is in that repository's
+  contract (C1-C10) is in that repository's
   `docs/xetal-data-structures-asks.md`
 - `docs/research.pdf` -- the archival design conversation, NOT
   normative
+- `docs/research2.pdf` -- "Keeping X_eTaL Simple", archival; the
+  source of plan A13 (X_eTaL stays scalars, arrays and tuples)
 - `../X_eTaL/docs/lang-choices.md`, `../X_eTaL/docs/reference.md`,
   `../X_eTaL/docs/adt.md`, `../X_eTaL/docs/tuples.md` -- the language
   (read the era of XETAL_COMMIT, `work/xetal/docs/`, not newer)
@@ -419,11 +421,14 @@ Read before working:
    [REF]` move a pin (a COMMITTED ref, at a saga start or when an ask
    has landed, never mid-step, always in its own commit with every
    baseline re-run). Never edit files under `work/`.
-6. Missing X_eTaL features and X_eTaL bugs go in `docs/xetal-asks.md`
-   (status, kind, libraries, why, minimal repro, workaround). Do not
-   fix X_eTaL from this repo and do not hide a workaround: name it in
-   the ask and on the library's page. A structure that cannot be built
-   is deferred; implementable ones first.
+6. X_eTaL stays scalars, arrays and tuples (plan A13): build every
+   structure from those (index links in parallel arrays, flat vectors,
+   CSR, Int codes) and never ask X_eTaL for new kinds of data or types
+   (recursive types, records, sum types, nominal tags, handles,
+   dispatch). Needed runtime improvements and X_eTaL bugs go in
+   `docs/xetal-asks.md` (status, kind, libraries, why, minimal repro,
+   workaround). Do not fix X_eTaL from this repo and do not hide a
+   workaround: name it in the ask and on the library's page.
 7. Macros only where they solve a problem a function or a guard cannot
    (plan A7, X_eTaL-libraries' rule).
 8. `just` is the entry point (recipes call `scripts/*.sh`). New tasks

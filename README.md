@@ -172,6 +172,8 @@ demo.
   which builds on these libraries, needs from them
 - `docs/research.pdf` -- the archival design conversation behind the
   plan
+- `docs/research2.pdf` -- "Keeping X_eTaL Simple", archival: why
+  every structure here is built from scalars, arrays and tuples
 - [`CHANGES.md`](CHANGES.md) -- every commit, by day
 - [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`) -- the agent workflow
   (agentrail sagas) and rules
