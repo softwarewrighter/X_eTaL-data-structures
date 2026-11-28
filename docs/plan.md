@@ -113,12 +113,20 @@ with the gate, docs, a commit to main and a push.
 - Later: X_eTaL-algorithms as its own repository, consuming these
   libraries and the site's shell.
 
+## Decided with the user
+
+- 2026-11-28: X_eTaL-algorithms' asks (alg DS1-DS4: queues, heap,
+  union-find, graph representations) go ahead of the SICP libraries
+  (IndexedList, Rational, Interval). Yes.
+- 2026-11-28: the shared trace shape (alg DS5) starts from
+  X_eTaL-algorithms' proposal: a traced function returns `(result,
+  states, counts)`, `states` a matrix with one row per step, `counts`
+  an Int vector whose meaning the library's page lists. Yes; the site
+  (saga 1 step 3) reads it.
+
 ## Open questions for the user
 
 1. Site before breadth: the site was moved into saga 1 (after the
    first library) so that a live page exists early. Keep it there?
-2. X_eTaL-algorithms exists and depends on this repository; its
-   asks were put ahead of the SICP libraries (IndexedList, Rational,
-   Interval). Keep that order?
-3. Rust differential tests (saga 3) before or after the trees and maps
+2. Rust differential tests (saga 3) before or after the trees and maps
    of saga 4?
