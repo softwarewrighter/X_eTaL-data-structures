@@ -13,7 +13,9 @@ never depends on X_eTaL-algorithms (C1: no import, pin or code
 reference; this file is documentation); a library's exports, their
 types and laws are its interface (C2), and a change to them is noted
 in `CHANGES.md` as breaking (C9); libraries follow X_eTaL-libraries'
-layout (C4); and both repositories pin X_eTaL bee71d5 (C7).
+layout (C4); asks name concrete element types (C3), and the libraries
+here are generic, which covers each one without dispatch; and both
+repositories pin X_eTaL bee71d5 (C7).
 
 | Ask | What | Status here | Where |
 | --- | ---- | ----------- | ----- |
@@ -22,9 +24,22 @@ layout (C4); and both repositories pin X_eTaL bee71d5 (C7).
 | alg DS2 | binary heap / priority queue of (Float priority, Int item) | planned, saga 1 step 5 | Heap |
 | alg DS3 | union-find | planned, saga 1 step 6 | UnionFind |
 | alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
-| alg DS5 | the shared trace shape and visualizer components | planned with the site, saga 1 step 3 (a first answer on the shape) | site/ |
+| alg DS5 | the shared trace shape and visualizer components | shape accepted (below); the reading crates come with the site, saga 1 step 3 | site/ |
 
 ## Answers
+
+### alg DS5, the trace shape (accepted)
+
+Decided with the user, 2026-11-28: the shape is X_eTaL-algorithms'
+proposal as written. A traced function returns `(result, states,
+counts)`: `states` a matrix with one row per step (the structure or
+array as it stands after the step), `counts` an Int vector whose
+meaning the library's page lists (comparisons, swaps, copies, ...).
+This repository's site reads that shape, and its crates for reading
+and drawing it are kept separable so X_eTaL-algorithms can use them
+by path from its pinned clone. Source spans and explanation strings
+(research 8.2) are a later extension of the same tuple, agreed in both
+files before either uses it.
 
 ### alg DS1, the stack part (available)
 
