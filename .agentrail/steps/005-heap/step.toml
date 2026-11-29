@@ -1,8 +1,9 @@
 number = 5
 slug = "heap"
-status = "in-progress"
+status = "completed"
 description = "Write libs/Heap (alias pq:), answering X_eTaL-algorithms' ask DS2: a binary m..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:32:41"
-commits = []
+completed_at = "2026-11-29T09:38:40"
+commits = ["598d65b9ef4d8634a20cfecbbdf864c01763c3d9"]
