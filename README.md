@@ -58,6 +58,7 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | [Queue](libs/Queue/README.md) | `qu:` | a persistent FIFO queue as two stacks; demo: round-robin scheduling | live |
 | [Deque](libs/Deque/README.md) | `dq:` | a persistent double-ended queue as two stacks; demo: sliding-window maximum, by deque and as one array expression | live |
 | [Ring](libs/Ring/README.md) | `rg:` | a fixed-capacity circular buffer in one array; demo: a moving mean of the last readings | live |
+| [Heap](libs/Heap/README.md) | `pq:` | a binary min-heap priority queue, ties in insertion order; demos: top-k of a stream, merging sorted runs | live |
 
 Next: a binary heap (priority queue), union-find, graph
 representations, then an index-linked list, rational numbers and

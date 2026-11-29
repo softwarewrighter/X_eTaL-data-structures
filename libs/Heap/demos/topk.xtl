@@ -1,0 +1,27 @@
+#!/usr/bin/env xetal
+# The three largest readings of a stream, kept in a heap of at most
+# three: each reading goes in, and when there are four the least comes
+# out, so memory stays at k however long the stream. Checked against
+# the whole-array answer (sort, take the last three). Run with
+# "just demo Heap topk".
+"pq:" u_se< "Heap"
+readings := 12.0 47.5 3.25 88.0 15.0 61.0 47.5 9.0 70.25 2.0
+k := 3
+
+## u:l_eastOut h: h without its least reading.
+u:l_eastOut := { h -> (g, _, _) := pq:p_opMin h; g }
+
+## u:k_eep (h, i): the heap after reading i (its position is the item).
+u:k_eep := { (h, i) ->
+  g := (i s_elect readings, i) pq:i_nsert h
+  (pq:s_ize g) > k ? u:l_eastOut g
+  g
+}
+
+## u:r_un (h, i): the heap after readings i to the last.
+u:r_un := { (h, i) -> i > t_ally readings ? h; u:r_un (u:k_eep (h, i), i + 1) }
+
+(top, at) := pq:i_tems u:r_un (pq:e_mpty (0.0, 0), 1)
+top
+at
+top m_atch (n_eg k) t_ake s_ort readings

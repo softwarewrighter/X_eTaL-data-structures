@@ -1,0 +1,40 @@
+#!/usr/bin/env xetal
+# Heap's laws: popping every item gives nondecreasing priorities, ties
+# in insertion order; the popped items are the inserted ones; v_alid?
+# after every insertion and every pop; f_romPairs agrees with inserting
+# one by one; sizes; persistence.
+"pq:" u_se< "Heap"
+"ch:" u_se< "Check"
+# 60 priorities with many ties (eleven values), items 1 to 60
+n := 60
+ps := f_loat (37 * r_ange n) m_od 11
+xs := r_ange n
+## u:a_dd (h, k): h with items k to n inserted, and whether every heap on
+## the way was valid.
+u:a_dd := { (h, k) -> k > n ? (h, pq:v_alid? h); g := (k s_elect ps, k) pq:i_nsert h; (r, ok) := u:a_dd (g, k + 1); (r, ok & pq:v_alid? g) }
+## u:d_rain h: (priorities, items) as popped, and whether every heap on
+## the way was valid.
+u:d_rain := { h ->
+  pq:e_mpty? h ? (0 t_ake 0.0, 0 t_ake 0, pq:v_alid? h)
+  (g, p, x) := pq:p_opMin h
+  (qs, ys, ok) := u:d_rain g
+  (p c_at qs, x c_at ys, ok & pq:v_alid? g)
+}
+(h, okIn) := u:a_dd (pq:e_mpty (0.0, 0), 1)
+(qs, ys, okOut) := u:d_rain h
+c1 := "priorities popped nondecreasing" ch:t_est ch:t_rue '& r_/ (-1 d_rop qs) <= 1 d_rop qs
+c2 := "popped items are the inserted ones" ch:t_est (s_ort ys) ch:i_s xs
+c3 := "ties leave in insertion order" ch:t_est ys ch:i_s g_rade ps
+c4 := "valid after every insertion and pop" ch:t_est ch:t_rue okIn & okOut
+(fp, fx) := pq:i_tems pq:f_romPairs (ps, xs)
+(hp, hx) := pq:i_tems h
+c5 := "f_romPairs agrees with inserting" ch:t_est (fx ch:i_s hx) ch:a_nd fp ch:i_s hp
+c6 := "items are the pop order" ch:t_est ys ch:i_s hx
+(h1, _, _) := pq:p_opMin h
+c7 := "sizes" ch:t_est 0 60 59 ch:i_s (pq:s_ize pq:e_mpty (0.0, 0)) c_at (pq:s_ize h) c_at pq:s_ize h1
+(_, ys2, _) := u:d_rain h
+c8 := "persistence: h pops the same after h1 was taken from it" ch:t_est ys2 ch:i_s ys
+(pp, px) := pq:p_eekMin h
+c9 := "peek is the next pop" ch:t_est (px ch:i_s f_irst ys) ch:a_nd pp ch:i_s f_irst qs
+c10 := "v_alid? refuses a parent above its child" ch:t_est ch:t_rue n_ot pq:v_alid? (2.0 1.0, 1 2, 1 2, 3)
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10

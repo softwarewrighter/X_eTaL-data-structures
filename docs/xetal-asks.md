@@ -54,6 +54,7 @@ Not asked for, by this policy (with what is used instead):
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
 | DS3 | open, a priority; one ask with X_eTaL-algorithms' X1 (the same text in both files, below) | speed | Reuse an array's storage when nothing else holds it, for `a_mend` and for extending by `c_at`: today each copies the whole array, so a push or one amend is O(n) and a structure built by n of them O(n^2). A runtime optimization, not a language change: values stay immutable, aliases and old versions are unchanged | Stack (every push), Queue, Deque, Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
+| DS4 | open | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by `a_mend` or `c_at` take time proportional to its length (an `r_ange` vector does not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
 | DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, next, head)` |
 
@@ -141,6 +142,44 @@ analysis: X_eTaL's choice), for `a_mend` and for extending by `c_at`.
 (`st:p_ushAll`: one copy for many items); libraries report operation
 counts (the textbook complexity) and every page states the measured
 cost on the pinned runtime.
+
+### DS4: reading one item costs the whole array
+
+Found measuring Heap, 2026-11-29, on bee71d5 (natively, `xetal run`).
+20000 reads of one item of a vector of n Ints, in a recursive loop:
+
+```
+p := (r_ange 64000) a_mend (1, 5)
+u:r_ec := { (k, t) -> k = 0 ? t; u:r_ec (k - 1, t + 1 s_elect p) }
+u:r_ec (20000, 0)
+```
+
+| the vector | n | 20000 reads |
+| ---------- | - | ----------- |
+| `(r_ange n) a_mend (1, 5)` | 16000 | 1.00 s |
+| `(r_ange n) a_mend (1, 5)` | 32000 | 1.51 s |
+| `(r_ange n) a_mend (1, 5)` | 64000 | 3.16 s |
+| `r_ange n` (not amended) | 64000 | 0.07 s |
+| `(r_ange n) a_mend (1, 5)`, by `f_irst p` | 64000 | 2.98 s |
+| the same, by `f_irst (k + 100) d_rop p` (a view) | 64000 | 9.41 s |
+| the same vector passed as an argument and not read | 64000 | 0.11 s |
+
+So the cost is in the read, it grows with the vector's length (about
+45 ns an item at 64000), and it does not depend on where the vector
+is held (a global or an argument). A vector straight from `r_ange` (and
+`f_loat r_ange` of 1000: 0.17 s) reads quickly, so the representation
+an `a_mend` or `c_at` result gets may be what is slow; that is a guess
+for X_eTaL to confirm, not a finding. Expected: reading one item by
+position is O(1) whatever made the array. It is filed as speed
+(possibly a bug) because no semantics change.
+
+Effect here: a heap pop reads two keys a level, O(log n) reads, and
+costs four times an insertion (Heap's page: 38.97 s for 16000 pops);
+any textbook loop that reads `i s_elect v` (a binary search, a
+union-find walk, a Fenwick query) is O(n) a read. Accepted when the
+loop above takes about the same time for every vector of the table.
+X_eTaL-algorithms' textbook loops read the same way, so it may file
+the same ask, as it did for DS3.
 
 ### DS2: amend (landed)
 

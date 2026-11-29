@@ -1,0 +1,9 @@
+l:e_mpty : (a, b) -> (a, b, Int, Int)
+l:f_romPairs : Ord a => (a, b) -> (a, b, Int, Int)
+l:i_nsert : Ord a => (a, b) -> (a, b, Int, Int) -> (a, b, Int, Int)
+l:p_opMin : Ord a => (a, b, Int, Int) -> ((a, b, Int, Int), a, b)
+l:p_eekMin : (a, b, Int, Int) -> (a, b)
+l:s_ize : Any b => (a, b, Int, Int) -> Int
+l:e_mpty? : (Any b, Truthy c) => (a, b, Int, Int) -> c
+l:i_tems : Ord a => (a, b, Int, Int) -> (a, b)
+l:v_alid? : (Ord a, Truthy c) => (a, b, Int, Int) -> c

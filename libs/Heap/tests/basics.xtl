@@ -1,0 +1,21 @@
+#!/usr/bin/env xetal
+# Heap: the basics. Run with "just run Heap basics".
+"pq:" u_se< "Heap"
+e := pq:e_mpty (0.0, 0)
+h := (2.5, 30) pq:i_nsert (1.0, 10) pq:i_nsert (4.0, 40) pq:i_nsert (1.0, 11) pq:i_nsert e
+h
+pq:s_ize h
+pq:p_eekMin h
+(h2, p, x) := pq:p_opMin h
+p
+x
+# ties leave in insertion order: 11 came before 10
+(h3, p3, x3) := pq:p_opMin h2
+x3
+pq:i_tems h3
+pq:v_alid? h3
+# from vectors, sorted on the way in
+f := pq:f_romPairs (3.0 1.0 2.0 1.0, 7 8 9 6)
+pq:i_tems f
+pq:v_alid? f
+pq:e_mpty? e

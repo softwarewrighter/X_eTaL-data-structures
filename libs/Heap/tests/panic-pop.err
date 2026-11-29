@@ -1,0 +1,9 @@
+error[empty-heap]: p_opMin of an empty heap
+  --> ../src/Heap.xtl:99:11
+   |
+99 |   n = 0 ? "empty-heap" []S_IGNAL "p_opMin of an empty heap"
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-pop.xtl:4:1
+   |
+ 4 | pq:p_opMin pq:e_mpty (0.0, 0)
+   | ----------------------------- called from the program here

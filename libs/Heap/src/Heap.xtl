@@ -1,0 +1,141 @@
+## Heap: a binary min-heap priority queue: items with priorities, the
+## item of least priority taken first, ties taken in insertion order.
+## Import it with an alias of your choice: "pq:" u_se< "Heap".
+## Put libs/Heap/src on XETAL_PATH ("just path"); the reference is libs/Heap/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A heap is four parts (priorities, items, sequence numbers, next
+## sequence number): three vectors of one length laid out as the
+## textbook's implicit binary tree (position i has children 2i and
+## 2i + 1, parent i d_iv 2), and the number the next insertion takes.
+## An item's key is its priority, then its sequence number, so no two
+## keys tie and equal priorities leave in the order they came in. A
+## parent's key is below its children's (the heap property, v_alid?).
+##
+## A sift moves the items along one path of the tree, as the textbook
+## does, reading O(log n) keys; the path is found first and then
+## rewritten by one a_mend per vector, every moved item at once. On
+## X_eTaL today a read of one item and a write each cost the whole
+## vector (asks DS4 and DS3; the reference page has the measurements).
+
+### The representation
+
+## h:h_eap (p, x, s, k): the four parts themselves, the sequence
+## numbers and the next one tied to Ints (a guard's results share a
+## type; never run).
+h:h_eap := { (p, x, s, k) -> _ := { _u -> 1 ? k; 1 ? 1 s_elect s; t_ally s }; (p, x, s, k) }
+
+## h:l_ess (pa, sa, pb, sb): whether key (pa, sa) is below key (pb, sb):
+## by priority, then by sequence number; item by item on vectors.
+h:l_ess := { (pa, sa, pb, sb) -> (pa < pb) | (pa = pb) & sa < sb }
+
+## h:p_ath m: position m and its ancestors up to the root, m first.
+h:p_ath := { m -> m <= 1 ? 1; m c_at h:p_ath m d_iv 2 }
+
+## h:s_maller (p, s, l): of the children l and l + 1 (when there is
+## one), the position of the smaller key.
+h:s_maller := { (p, s, l) ->
+  r := l + 1
+  r > t_ally p ? l
+  h:l_ess (r s_elect p, r s_elect s, l s_elect p, l s_elect s) ? r
+  l
+}
+
+## h:d_own (p, s, i, q, r): the path a key (q, r) placed at position i
+## sinks along: i, then the smaller child while that child's key is
+## below (q, r).
+h:d_own := { (p, s, i, q, r) ->
+  l := 2 * i
+  l > t_ally p ? i
+  c := h:s_maller (p, s, l)
+  h:l_ess (c s_elect p, c s_elect s, q, r) ? i c_at h:d_own (p, s, c, q, r)
+  i
+}
+
+## h:m_ove (v, path, y): v with each item of the path (but the last)
+## replaced by the item after it on the path, and the last by y: one
+## a_mend.
+h:m_ove := { (v, path, y) -> v a_mend (path, ((1 d_rop path) s_elect v) c_at y) }
+
+### Making heaps
+
+## pq:e_mpty (q, y): an empty heap whose priorities are like q and
+## items like y (values of those types: (0.0, 0) for Float priorities
+## and Int items).
+l:e_mpty := { (q, y) -> h:h_eap (0 t_ake q, 0 t_ake y, 0 t_ake 0, 1) }
+
+## pq:f_romPairs (ps, xs): the heap of items xs with priorities ps,
+## their sequence numbers their positions (so ties leave in the order
+## given); error[bad-pairs] when the lengths differ. Built by sorting:
+## a sorted vector is a heap (the reference page says why not Floyd's
+## heapify on today's X_eTaL).
+l:f_romPairs := { (ps, xs) ->
+  (t_ally ps) != t_ally xs ? "bad-pairs" []S_IGNAL "f_romPairs of " c_at (f_ormat t_ally ps) c_at " priorities and " c_at (f_ormat t_ally xs) c_at " items"
+  g := g_rade ps
+  h:h_eap (g s_elect ps, g s_elect xs, g, 1 + t_ally ps)
+}
+
+### Operations
+
+## (q, y) pq:i_nsert h: h with item y of priority q added (it is the
+## newest, so it leaves after every item already there of priority q).
+l:i_nsert := { (q, y) h ->
+  (p, x, s, k) := h:h_eap h
+  pp := p c_at q
+  ss := s c_at k
+  path := h:p_ath t_ally pp
+  up := 1 d_rop path
+  j := t_ally w_here h:l_ess (q, k, up s_elect pp, up s_elect ss)
+  at := (j + 1) t_ake path
+  (h:m_ove (pp, at, q), h:m_ove (x c_at y, at, y), h:m_ove (ss, at, k), k + 1)
+}
+
+## pq:p_opMin h: the triple (h without it, priority, item) for an item
+## of least priority, the oldest of those tied; error[empty-heap] when
+## h is empty.
+l:p_opMin := { h ->
+  (p, x, s, k) := h:h_eap h
+  n := t_ally p
+  n = 0 ? "empty-heap" []S_IGNAL "p_opMin of an empty heap"
+  (q, y, r) := (n s_elect p, n s_elect x, n s_elect s)
+  (p2, x2, s2) := (-1 d_rop p, -1 d_rop x, -1 d_rop s)
+  n = 1 ? ((p2, x2, s2, k), 1 s_elect p, 1 s_elect x)
+  path := h:d_own (p2, s2, 1, q, r)
+  ((h:m_ove (p2, path, q), h:m_ove (x2, path, y), h:m_ove (s2, path, r), k), 1 s_elect p, 1 s_elect x)
+}
+
+## pq:p_eekMin h: the pair (priority, item) pq:p_opMin would take;
+## error[empty-heap] when h is empty.
+l:p_eekMin := { h ->
+  (p, x, _, _) := h:h_eap h
+  0 = t_ally p ? "empty-heap" []S_IGNAL "p_eekMin of an empty heap"
+  (1 s_elect p, 1 s_elect x)
+}
+
+## pq:s_ize h: how many items h holds.
+l:s_ize := { h -> (p, _, _, _) := h:h_eap h; t_ally p }
+
+## pq:e_mpty? h: whether h holds no items.
+l:e_mpty? := { h -> (p, _, _, _) := h:h_eap h; 0 = t_ally p }
+
+## pq:i_tems h: the pair (priorities, items) in the order pq:p_opMin
+## takes them: by priority, ties by insertion.
+l:i_tems := { h ->
+  (p, x, s, _) := h:h_eap h
+  a := g_rade s
+  o := ((g_rade a s_elect p) s_elect a)
+  (o s_elect p, o s_elect x)
+}
+
+## pq:v_alid? h: the heap's invariant: three parts of one length, each
+## parent's key below its children's, the sequence numbers distinct and
+## below the next one.
+l:v_alid? := { h ->
+  (p, x, s, k) := h:h_eap h
+  n := t_ally p
+  i := 1 d_rop r_ange n
+  u := i d_iv 2
+  bad := '| r_/ 0 c_at h:l_ess (i s_elect p, i s_elect s, u s_elect p, u s_elect s)
+  seq := (n = t_ally u_nique s) & '& r_/ 1 c_at s < k
+  (n = t_ally x) & (n = t_ally s) & seq & n_ot bad
+}

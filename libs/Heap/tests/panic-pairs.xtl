@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Heap: priorities and items of different lengths are error[bad-pairs].
+"pq:" u_se< "Heap"
+pq:f_romPairs (1.0 2.0, 1 2 3)

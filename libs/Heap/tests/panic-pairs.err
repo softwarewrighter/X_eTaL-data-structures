@@ -1,0 +1,9 @@
+error[bad-pairs]: f_romPairs of 2 priorities and 3 items
+  --> ../src/Heap.xtl:73:30
+   |
+73 |   (t_ally ps) != t_ally xs ? "bad-pairs" []S_IGNAL "f_romPairs of " c_at (f_ormat t_ally ps) c_at " priorities and " c_at (f_ormat t_ally xs) c_at " items"
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-pairs.xtl:4:1
+   |
+ 4 | pq:f_romPairs (1.0 2.0, 1 2 3)
+   | ------------------------------ called from the program here

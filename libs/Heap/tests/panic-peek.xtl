@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Heap: peeking into an empty heap is error[empty-heap].
+"pq:" u_se< "Heap"
+pq:p_eekMin pq:e_mpty (0.0, 0)

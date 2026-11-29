@@ -1,0 +1,11 @@
+ok: priorities popped nondecreasing
+ok: popped items are the inserted ones
+ok: ties leave in insertion order
+ok: valid after every insertion and pop
+ok: f_romPairs agrees with inserting
+ok: items are the pop order
+ok: sizes
+ok: persistence: h pops the same after h1 was taken from it
+ok: peek is the next pop
+ok: v_alid? refuses a parent above its child
+10 checks, all passed

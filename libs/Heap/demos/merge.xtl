@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+# Merging sorted runs (the last step of an external sort): a heap holds
+# the head of each run, keyed by its value; the least comes out and the
+# next item of its run goes in. Runs are one vector and where each
+# starts, plain arrays. Checked against sorting everything. Run with
+# "just demo Heap merge".
+"pq:" u_se< "Heap"
+values := 3 9 14 20 1 2 15 40 41 5 6 7 8 30
+starts := 1 5 10
+ends := (1 d_rop starts) c_at 1 + t_ally values
+
+## u:f_rom (h, at, r): the heap with run r's item at position at, if
+## the run has one left.
+u:f_rom := { (h, at, r) -> at >= r s_elect ends ? h; (at s_elect values, at) pq:i_nsert h }
+
+## u:m_erge h: the merged values: the least head, then the merge of the
+## rest with the next item of its run.
+u:m_erge := { h ->
+  pq:e_mpty? h ? 0 t_ake 0
+  (g, v, at) := pq:p_opMin h
+  r := '+ r_/ starts <= at
+  v c_at u:m_erge u:f_rom (g, at + 1, r)
+}
+
+heads := pq:f_romPairs (starts s_elect values, starts)
+merged := u:m_erge heads
+merged
+merged m_atch s_ort values

@@ -25,15 +25,47 @@ ask (this repository's DS3 is X1 there, with both benchmarks).
 
 | Ask | What | Status here | Where |
 | --- | ---- | ----------- | ----- |
-| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring on main, baselines passing at X_eTaL bee71d5 | libs/ |
+| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring, Heap on main, baselines passing at X_eTaL bee71d5 | libs/ |
 | alg DS1 | queue, deque and stack of Ints | available: Stack, Queue, Deque (and Ring, bounded) | Stack, Queue, Deque, Ring |
-| alg DS2 | binary heap / priority queue of (Float priority, Int item) | planned, saga 1 step 5 | Heap |
+| alg DS2 | binary heap / priority queue of (Float priority, Int item) | available: Heap | Heap |
 | alg DS3 | union-find | planned, saga 1 step 6 | UnionFind |
 | alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
 | alg DS6 (to be filed there) | binary tree in parallel arrays | noted: BinaryTree, `(values, left, right, root)`, 0 for no child, with `v_alid?`; saga 4, sooner if their Saga 3 needs it first | BinaryTree |
 | alg DS5 | the shared trace shape and visualizer components | shape accepted (below); the reading crates come with the site, saga 1 step 3 | site/ |
 
 ## Answers
+
+### alg DS2, the priority queue (available)
+
+Heap (`"pq:" u_se< "Heap"`, `libs/Heap/docs/README.md`), generic over
+priority (any ordered type) and item types, so Float priorities and
+Int items as asked. Where it differs from the ask's sketch:
+
+| Asked | Heap | Note |
+| ----- | ---- | ---- |
+| `e_mpty @` | `pq:e_mpty (0.0, 0)` | samples of the priority and item types (X_eTaL T9), as Stack |
+| `h pq:i_nsert (p, x)` | `(p, x) pq:i_nsert h` | data last, the entry first, as `x st:p_ush s` (plan A5) |
+| `pq:p_opMin h` gives `(h2, p, x)` | the same | |
+| `pq:p_eekMin h` gives `(p, x)` | the same | |
+| `pq:f_romPairs (ps, xs)` by heapify, O(n) | the same, built by one stable sort | a sorted vector is a heap; the page says why not Floyd's on bee71d5 (0.01 s for 16000) |
+| ties: any, insertion order preferred | insertion order | keys are (priority, sequence number); `pq:i_tems` and the laws show it |
+| `pq:v_alid? h` | the same | parts of one length, heap property, sequence numbers distinct |
+
+Also `pq:s_ize`, `pq:e_mpty?`, `pq:i_tems` (pop order). Empty pops and
+peeks stop with `error[empty-heap]`. No decrease-key: lazy deletion,
+as the ask plans. Laws (`libs/Heap/tests/laws.xtl`): nondecreasing
+pops, popped multiset equals inserted, insertion order on ties,
+`pq:v_alid?` after every operation, persistence.
+
+Costs, measured: n insertions 9.43 s and n pops 38.97 s at n = 16000,
+both O(n^2) on bee71d5: every write copies (DS3, your X1) and, found
+here, every read of one item of an array built by `a_mend` or `c_at`
+costs its length (DS4, below in our asks). A sorted vector is faster
+today for insert-all-then-pop-all; for Dijkstra's interleaved use the
+heap is the right structure and gets the textbook costs when DS3 and
+DS4 land, without an interface change. DS4 hits textbook loops there
+too (any `i s_elect v` in a loop), so it may be worth filing there as
+well, as X1 was.
 
 ### C10 and alg DS6, the binary tree (noted)
 

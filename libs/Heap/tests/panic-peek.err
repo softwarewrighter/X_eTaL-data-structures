@@ -1,0 +1,9 @@
+error[empty-heap]: p_eekMin of an empty heap
+   --> ../src/Heap.xtl:111:18
+    |
+111 |   0 = t_ally p ? "empty-heap" []S_IGNAL "p_eekMin of an empty heap"
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: panic-peek.xtl:4:1
+    |
+  4 | pq:p_eekMin pq:e_mpty (0.0, 0)
+    | ------------------------------ called from the program here

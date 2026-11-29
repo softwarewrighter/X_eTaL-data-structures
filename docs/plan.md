@@ -70,7 +70,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Queues | two-stack persistent queue, deque | Queue, Deque | live (alg DS1) |
 | Lists | singly linked list as index arrays, free list; SICP's `c_ons`, `c_ar`, `c_dr` over it | IndexedList | planned |
 | Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
-| Heaps | binary heap, d-ary heap, priority queue | Heap | planned (alg DS2) |
+| Heaps | binary heap priority queue (d-ary later) | Heap | live (alg DS2) |
 | Disjoint sets | union-find, ranked, path compression | UnionFind | planned (alg DS3) |
 | Range | prefix sums, difference arrays | Prefix | planned |
 | Range | Fenwick tree | Fenwick | planned |
@@ -98,7 +98,8 @@ with the gate, docs, a commit to main and a push.
   the user's request, so every later library lands on a working page);
   then what X_eTaL-algorithms is blocked on, in its order: Queue, Deque
   and Ring (alg DS1; done: two stacks measured 3.6 times faster than
-  one vector, all still O(n^2) by DS3), Heap (alg DS2), UnionFind (alg DS3), GraphCSR
+  one vector, all still O(n^2) by DS3), Heap (alg DS2; done: a read of one item
+  measured O(n) too, ask DS4), UnionFind (alg DS3), GraphCSR
   (alg DS4); then IndexedList, Rational, Interval.
 - Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
   Bloom.
