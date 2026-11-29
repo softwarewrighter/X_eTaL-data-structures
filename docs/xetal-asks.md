@@ -4,7 +4,7 @@ What the data structures need from X_eTaL and do not have yet, and
 bugs they uncovered. This repository does not change X_eTaL: each ask
 is filed here (and taken to `../X_eTaL`), the library uses the
 workaround noted below or waits, and the workaround is removed when
-the ask lands in the known-good commit (`XETAL_COMMIT`, now bee71d5).
+the ask lands in the known-good commit (`XETAL_COMMIT`, now bcdd353).
 
 Each entry: status (open, filed, landed, dropped), kind (bug or
 speed), which libraries need it, why, a minimal repro, and the
