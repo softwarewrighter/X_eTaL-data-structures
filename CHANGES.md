@@ -12,6 +12,7 @@ archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
 ## 2026-11-30
 
+- `chore` saga: step 6's recorded commit remapped to its rebased hash (f65cff7 to 57f2139).
 - `build` scripts/xetal.sh fetches the pinned commit by hash when a fetch of the branches does not bring it (a local ../X_eTaL whose main is behind its origin holds bcdd353 only on origin/main; the clone then failed with "unable to read tree").
 - `docs` UnionFind's costs rechecked at the new pin bcdd353 (rebased onto the pin move): within 10% of bee71d5; the full gate passes at bcdd353 (6 libraries, 45 baselines, 9 browser pages).
 - `chore` saga: complete foundation step 6 (union-find).
