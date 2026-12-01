@@ -126,8 +126,9 @@ inside one set already, and checks:
 
 ## Costs
 
-Measured on the pinned X_eTaL (bee71d5, `xetal run` natively, an
-Apple Silicon Mac). Each row merges n pseudo-random edges over n
+Measured on X_eTaL bee71d5 (`xetal run` natively, an Apple Silicon
+Mac) and rechecked at the pinned bcdd353, within 10% (8000 unions
+2.29 s, 16000 unions 8.36 s, `uf:f_romEdges` of 128000 0.31 s). Each row merges n pseudo-random edges over n
 elements, either one `uf:u_nion` at a time or with one
 `uf:f_romEdges`. The times include starting xetal, about 0.15 s.
 

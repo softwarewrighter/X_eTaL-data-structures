@@ -27,6 +27,12 @@ fi
 if ! git -C "$clone" cat-file -e "$commit^{commit}" 2>/dev/null; then
     git -C "$clone" fetch --quiet origin
 fi
+# A commit the source holds only on a remote-tracking ref (a local
+# ../X_eTaL whose main is behind its origin) is not fetched by name of
+# a branch: ask for it by its hash.
+if ! git -C "$clone" cat-file -e "$commit^{commit}" 2>/dev/null; then
+    git -C "$clone" fetch --quiet origin "$commit"
+fi
 git -C "$clone" checkout --quiet --detach "$commit"
 
 # This repo's .cargo/config.toml would send the build to ./target:
