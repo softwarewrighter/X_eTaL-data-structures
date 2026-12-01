@@ -12,6 +12,7 @@ archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
 ## 2026-11-30
 
+- `chore` saga: complete foundation step 6 (union-find).
 - `lib` UnionFind (`uf:`), answering X_eTaL-algorithms' alg DS3: disjoint sets of 1 to n as (parents, ranks, count), union by rank, path compression (`f_ind` returns the compressed structure with the root), `s_ame?`, `c_ount`, `s_ize`, `m_embers`, `v_alid?` (a parent's rank above its child's, count the roots), and the array formulation: `s_ets` by pointer jumping and `f_romEdges (n, from, to)`, every joining edge linked at a round by one `a_mend` then jumped, flat trees. Tests: basics, ten laws over 30 unions of 40 elements (valid, joined, count down by one exactly for different sets, find keeps the partition, `s_ame?` reflexive, symmetric, transitive, `s_ets` agreeing with finds, `f_romEdges` agreeing with unions, persistence, a cycle refused), four error cases (out-of-range in find and union, bad-edges twice); demos: connected regions of an image (both formulations agree), Kruskal's minimum spanning tree. Measured: 16000 unions 8.96 s (DS3, DS4), `f_romEdges` 0.17 s at 16000 and 0.37 s at 128000. The site lists it (Disjoint sets); README, plan, asks file (DS4's libraries) and the answer to X_eTaL-algorithms (alg DS3 available, mapping table) updated. Baselines created and reviewed.
 
 ## 2026-11-29
