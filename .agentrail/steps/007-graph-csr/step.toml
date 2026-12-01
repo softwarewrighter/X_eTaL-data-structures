@@ -1,6 +1,6 @@
 number = 7
 slug = "graph-csr"
-status = "pending"
+status = "in-progress"
 description = "Write libs/GraphCSR (alias gr:), answering X_eTaL-algorithms' ask DS4: graphs..."
 role = "production"
 context_files = []

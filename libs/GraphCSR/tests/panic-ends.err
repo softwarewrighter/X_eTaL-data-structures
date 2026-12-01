@@ -1,0 +1,9 @@
+error[bad-edges]: an edge end is not a vertex 1 to 3
+  --> ../src/GraphCSR.xtl:66:9
+   |
+66 |   out ? "bad-edges" []S_IGNAL "an edge end is not a vertex 1 to " c_at f_ormat n
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-ends.xtl:4:1
+   |
+ 4 | gr:f_romEdges (3, 1 0, 2 3)
+   | --------------------------- called from the program here

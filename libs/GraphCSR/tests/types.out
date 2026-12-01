@@ -1,0 +1,12 @@
+l:f_romWeighted : (Int, Int, Int, Float) -> (Int, Int, Float)
+l:f_romEdges : (Int, Int, Int) -> (Int, Int, Float)
+l:r_everse : (Int, Int, Float) -> (Int, Int, Float)
+l:o_rder : (Int, Int, Float) -> Int
+l:s_ize : (Int, Int, Float) -> Int
+l:n_eighbors : Int -> (Int, Int, Float) -> Int
+l:w_eights : Int -> (Int, Int, Float) -> Float
+l:o_utDegrees : (Int, Int, Float) -> Int
+l:c_sr : (Int, Int, Float) -> (Int, Int)
+l:e_dges : (Int, Int, Float) -> (Int, Int, Float)
+l:m_atrix : (Int, Int, Float) -> Int
+l:v_alid? : (Int, Int, Float) -> Int

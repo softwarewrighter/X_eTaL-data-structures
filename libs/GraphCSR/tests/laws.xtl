@@ -1,0 +1,46 @@
+#!/usr/bin/env xetal
+# GraphCSR's laws on a graph of 30 vertices and 80 edges (parallel
+# edges and loops included): the edges round-trip in the stated order;
+# the matrix agrees with X_eTaL-libraries' Graphs and has a 1 exactly at
+# each edge; every vertex's n_eighbors and w_eights are its CSR slice
+# and its edges in the order given; offsets are the running sum of the
+# out-degrees; r_everse transposes the matrix and twice gives the same
+# edges; v_alid?.
+"gr:" u_se< "GraphCSR"
+"gx:" u_se< "Graphs"
+"ch:" u_se< "Check"
+n := 30
+k := r_ange 80
+f := 1 + (7 * k) m_od n
+t := 1 + (k * k + 13 * k d_iv 7) m_od n
+w := f_loat (3 * k) m_od 17
+g := gr:f_romWeighted (n, f, t, w)
+o := g_rade f
+(ef, et, ew) := gr:e_dges g
+c1 := "edges round-trip, stably grouped by tail" ch:t_est (ef ch:i_s o s_elect f) ch:a_nd (et ch:i_s o s_elect t) ch:a_nd ew ch:i_s o s_elect w
+m := gr:m_atrix g
+c2 := "the matrix is Graphs' a_djacency" ch:t_est m ch:i_s n gx:a_djacency (2 c_at 80) r_eshape f c_at t
+at := (n * f - 1) + t
+c3 := "a 1 exactly at each edge" ch:t_est (s_ort u_nique at) ch:i_s w_here r_avel m
+(off, tg) := gr:c_sr g
+## u:s_lices v: whether vertices v to n each have n_eighbors and
+## w_eights equal to the CSR slice and to their edges in the given order.
+u:s_lices := { v ->
+  v > n ? 1
+  sl := (v s_elect off) + r_ange ((v + 1) s_elect off) - v s_elect off
+  mine := w_here f = v
+  a := (v gr:n_eighbors g) m_atch sl s_elect tg
+  b := (v gr:n_eighbors g) m_atch mine s_elect t
+  c := (v gr:w_eights g) m_atch mine s_elect w
+  a & b & c & u:s_lices v + 1
+}
+c4 := "n_eighbors is the CSR slice and the given order" ch:t_est ch:t_rue u:s_lices 1
+c5 := "offsets: 0, then the running sum of out-degrees" ch:t_est off ch:i_s 0 c_at '+ s_\ gr:o_utDegrees g
+r := gr:r_everse g
+c6 := "r_everse transposes the matrix" ch:t_est (gr:m_atrix r) ch:i_s o_\ m
+(rf, rt, rw) := gr:e_dges gr:r_everse r
+c7 := "r_everse twice: the same edges" ch:t_est (s_ort (n * rf) + rt) ch:i_s s_ort (n * f) + t
+c8 := "sizes" ch:t_est (30 80 ch:i_s (gr:o_rder g) c_at gr:s_ize g) ch:a_nd 30 80 ch:i_s (gr:o_rder r) c_at gr:s_ize r
+c9 := "valid, and the reverse too" ch:t_est ch:t_rue (gr:v_alid? g) & gr:v_alid? r
+c10 := "v_alid? refuses decreasing offsets" ch:t_est ch:t_rue n_ot gr:v_alid? (0 2 1 2, 1 2, 1.0 1.0)
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10

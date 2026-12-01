@@ -25,11 +25,11 @@ ask (this repository's DS3 is X1 there, with both benchmarks).
 
 | Ask | What | Status here | Where |
 | --- | ---- | ----------- | ----- |
-| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring, Heap, UnionFind on main, baselines passing at X_eTaL bee71d5 | libs/ |
+| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring, Heap, UnionFind, GraphCSR on main, baselines passing at X_eTaL bee71d5 | libs/ |
 | alg DS1 | queue, deque and stack of Ints | available: Stack, Queue, Deque (and Ring, bounded) | Stack, Queue, Deque, Ring |
 | alg DS2 | binary heap / priority queue of (Float priority, Int item) | available: Heap | Heap |
 | alg DS3 | union-find | available: UnionFind | UnionFind |
-| alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
+| alg DS4 | graph representations and conversions | available: GraphCSR | GraphCSR |
 | alg DS6 (to be filed there) | binary tree in parallel arrays | noted: BinaryTree, `(values, left, right, root)`, 0 for no child, with `v_alid?`; saga 3 here (trees and maps), sooner if their Saga 3 needs it first | BinaryTree |
 | alg DS5 | the shared trace shape and visualizer components | shape accepted (below); the reading crates come with the site, saga 1 step 3 | site/ |
 
@@ -100,6 +100,42 @@ by DS3/X1 and DS4); `uf:f_romEdges` 0.17 s at 16000 and 0.37 s at
 128000. Kruskal must union in weight order, so it takes the union form
 and gets the textbook cost when DS3 and DS4 land; components can use
 `uf:f_romEdges` today.
+
+### alg DS4, graph representations (available)
+
+GraphCSR (`"gr:" u_se< "GraphCSR"`, `libs/GraphCSR/docs/README.md`):
+(offsets, targets, weights), vertices 1 to n, directed, Float
+weights; an undirected graph is both directions of each edge. Where it
+differs from the ask's sketch:
+
+| Asked | GraphCSR | Note |
+| ----- | -------- | ---- |
+| `gr:f_romEdges (n, from, to)` | the same | weights 1.0 |
+| `gr:f_romWeighted (n, from, to, w)` | the same | |
+| `g gr:n_eighbors v` | `v gr:n_eighbors g` | data last (plan A5), as `(x, y) uf:u_nion u`; the stated order: the order the edges were given (a stable sort by tail) |
+| `g gr:w_eights v` | `v gr:w_eights g` | in the order of `gr:n_eighbors` |
+| `gr:c_sr g` | the same | offsets of length n + 1, from 0 to the edge count |
+| `gr:m_atrix g` | the same | X_eTaL-libraries' Graphs `a_djacency` of the same edges, imported, so they agree by construction (Ints 0 and 1, as Graphs gives) |
+| `gr:e_dges g` gives `(from, to)` | `(from, to, weights)` | grouped by tail, each group in the order given; the round trip is exact up to that stable grouping |
+| `gr:v_alid? g` | the same | |
+
+Also `gr:r_everse` (every edge turned around, for in-degrees and
+Kosaraju), `gr:o_rder`, `gr:s_ize`, `gr:o_utDegrees`. A vertex out of
+range is `error[out-of-range]`; mismatched or out-of-range edge
+vectors `error[bad-edges]`. Laws (`libs/GraphCSR/tests/laws.xtl`): the
+ask's three (round trip, a 1 exactly at each edge, `n_eighbors` the
+CSR slice) plus offsets as the running sum of out-degrees, `r_everse`
+transposing the matrix, and validity. Demos: degrees by a scan; a road
+map with a frontier BFS over the edge list that agrees with Graphs'
+`l_evels`.
+
+Costs, measured at bcdd353: building is sorts, 1.11 s for 1024000
+edges. One `gr:n_eighbors` costs the graph's size, not the vertex's
+degree, until DS4 lands (reading one item of any stored vector costs
+its length; found here to hold beyond `a_mend` results): `n_eighbors`
+of all 16000 vertices of a 64000-edge graph takes 4.24 s. A queue BFS
+or Dijkstra that asks vertex by vertex is O(n m) until then; a
+frontier BFS selecting all at once is not.
 
 ### C10 and alg DS6, the binary tree (noted)
 

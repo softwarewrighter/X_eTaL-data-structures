@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# GraphCSR: n_eighbors of a vertex past the last is error[out-of-range].
+"gr:" u_se< "GraphCSR"
+6 gr:n_eighbors gr:f_romEdges (5, 1 2, 2 3)

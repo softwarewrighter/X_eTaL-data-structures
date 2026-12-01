@@ -1,0 +1,33 @@
+#!/usr/bin/env xetal
+# A small road map: seven towns, roads both ways with their lengths in
+# km. The graph lists each town's roads; a breadth-first search over the
+# edge list, a whole frontier at a step, counts the roads from town 1
+# to every town, and agrees with X_eTaL-libraries' Graphs searching the
+# adjacency matrix. Run with "just demo GraphCSR roads".
+"gr:" u_se< "GraphCSR"
+"gx:" u_se< "Graphs"
+a := 1 1 2 2 3 4 5 6
+b := 2 3 3 4 5 5 6 7
+km := 12.0 30.5 9.0 21.0 14.5 7.0 18.0 26.0
+# each road both ways
+g := gr:f_romWeighted (7, a c_at b, b c_at a, km c_at km)
+gr:s_ize g
+3 gr:n_eighbors g
+3 gr:w_eights g
+# the nearest town to town 3
+near := 3 gr:n_eighbors g
+(f_irst g_rade 3 gr:w_eights g) s_elect near
+(tails, heads, _) := gr:e_dges g
+## u:l_evels (lv, front, k): the hop counts once every town reachable
+## from the frontier front (reached in k hops) has its count; -1 for a
+## town not reached.
+u:l_evels := { (lv, front, k) ->
+  0 = t_ally front ? lv
+  next := u_nique (w_here tails m_ember? front) s_elect heads
+  new := (next s_elect lv) = -1
+  fresh := new r_eplicate next
+  u:l_evels (lv a_mend (fresh, k + 1), fresh, k + 1)
+}
+hops := u:l_evels ((-1 + 0 * r_ange 7) a_mend (1, 0), 1, 0)
+hops
+hops m_atch (gr:m_atrix g) gx:l_evels 1

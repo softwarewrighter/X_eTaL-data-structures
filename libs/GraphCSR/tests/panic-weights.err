@@ -1,0 +1,9 @@
+error[bad-edges]: f_romWeighted of 2 tails, 2 heads and 3 weights
+  --> ../src/GraphCSR.xtl:64:37
+   |
+64 |   (m != t_ally b) | m != t_ally w ? "bad-edges" []S_IGNAL "f_romWeighted of " c_at (f_ormat m) c_at " tails, " c_at (f_ormat t_ally b) c_at " heads and " c_at (f_ormat t_ally w) c_at " weights"
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-weights.xtl:4:1
+   |
+ 4 | gr:f_romWeighted (3, 1 2, 2 3, 1.0 2.0 3.0)
+   | ------------------------------------------- called from the program here

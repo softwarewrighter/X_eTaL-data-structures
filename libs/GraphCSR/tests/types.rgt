@@ -1,0 +1,2 @@
+command = "../../../scripts/xt type ../src/GraphCSR.xtl"
+exit_code = 0

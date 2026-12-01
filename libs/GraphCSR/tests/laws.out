@@ -1,0 +1,11 @@
+ok: edges round-trip, stably grouped by tail
+ok: the matrix is Graphs' a_djacency
+ok: a 1 exactly at each edge
+ok: n_eighbors is the CSR slice and the given order
+ok: offsets: 0, then the running sum of out-degrees
+ok: r_everse transposes the matrix
+ok: r_everse twice: the same edges
+ok: sizes
+ok: valid, and the reverse too
+ok: v_alid? refuses decreasing offsets
+10 checks, all passed

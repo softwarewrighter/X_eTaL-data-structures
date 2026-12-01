@@ -54,7 +54,7 @@ Not asked for, by this policy (with what is used instead):
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
 | DS3 | open, a priority; one ask with X_eTaL-algorithms' X1 (the same text in both files, below) | speed | Reuse an array's storage when nothing else holds it, for `a_mend` and for extending by `c_at`: today each copies the whole array, so a push or one amend is O(n) and a structure built by n of them O(n^2). A runtime optimization, not a language change: values stay immutable, aliases and old versions are unchanged | Stack (every push), Queue, Deque, Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
-| DS4 | open (X_eTaL-algorithms cites it, not filed twice) | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by `a_mend` or `c_at` take time proportional to its length (an `r_ange` vector does not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
+| DS4 | open (X_eTaL-algorithms cites it, not filed twice) | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a stored vector (built by `a_mend`, `c_at`, `g_rade`, arithmetic, ...) take time proportional to its length (only range-like vectors such as `r_ange n` do not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), GraphCSR (each `n_eighbors` reads the offsets and selects from the targets), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
 | DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, next, head)` |
 
@@ -164,12 +164,26 @@ u:r_ec (20000, 0)
 | the same, by `f_irst (k + 100) d_rop p` (a view) | 64000 | 9.41 s |
 | the same vector passed as an argument and not read | 64000 | 0.11 s |
 
+Measured again 2026-12-01 at bcdd353, building GraphCSR, with the
+vector made other ways (the same loop, n = 64000):
+
+| the vector | 20000 reads |
+| ---------- | ----------- |
+| `r_ange n` | 0.18 s |
+| `(r_ange n) s_elect r_ange n` | 0.24 s |
+| `1 + r_ange n` | 0.22 s |
+| `g_rade r_ange n` | 2.98 s |
+| `(1 + 7 * r_ange n) m_od n` | 3.11 s |
+
 So the cost is in the read, it grows with the vector's length (about
 45 ns an item at 64000), and it does not depend on where the vector
-is held (a global or an argument). A vector straight from `r_ange` (and
-`f_loat r_ange` of 1000: 0.17 s) reads quickly, so the representation
-an `a_mend` or `c_at` result gets may be what is slow; that is a guess
-for X_eTaL to confirm, not a finding. Expected: reading one item by
+is held (a global or an argument). It is not particular to `a_mend`
+and `c_at`: a `g_rade` result or an arithmetic one (`m_od`) reads as
+slowly. Only the vectors that may still be ranges read quickly
+(`r_ange`, `1 + r_ange`, a range selected by a range), so it looks as
+if a read of one item of any array held as stored items costs its
+length (a copy or a conversion on each read?); that is a guess for
+X_eTaL to confirm, not a finding. Expected: reading one item by
 position is O(1) whatever made the array. It is filed as speed
 (possibly a bug) because no semantics change.
 

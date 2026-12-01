@@ -82,7 +82,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Trees | AVL, red-black, B-tree | AVL, ... | planned |
 | Tries | prefix trie as a transition matrix, radix tree | Trie | planned |
 | Graphs | adjacency matrix | Graphs | sibling |
-| Graphs | edge list, adjacency list, CSR | GraphCSR | planned (alg DS4) |
+| Graphs | edge list, adjacency list, CSR | GraphCSR | live (alg DS4) |
 | Matrices | COO and CSR sparse, banded | Sparse | planned |
 | Advanced | LRU cache, skip list, zipper, persistent vector | several | planned |
 | SICP | streams, environments, constraint networks | several | planned |
@@ -102,7 +102,8 @@ with the gate, docs, a commit to main and a push.
   measured O(n) too, ask DS4), UnionFind (alg DS3; done:
   n unions O(n^2) by DS3 and DS4, all edges at once by pointer jumping
   0.37 s for 128000), GraphCSR
-  (alg DS4); then IndexedList, Rational, Interval.
+  (alg DS4; done: built by sorts, 1024000 edges 1.11 s; DS4 found to
+  hold for any stored vector); then IndexedList, Rational, Interval.
 - Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
   Bloom.
 - Saga 3, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.

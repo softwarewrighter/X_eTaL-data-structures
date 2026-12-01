@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# GraphCSR: an edge end of 0 is error[bad-edges].
+"gr:" u_se< "GraphCSR"
+gr:f_romEdges (3, 1 0, 2 3)

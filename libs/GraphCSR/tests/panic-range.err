@@ -1,0 +1,9 @@
+error[out-of-range]: n_eighbors of vertex 6: the vertices are 1 to 5
+  --> ../src/GraphCSR.xtl:45:21
+   |
+45 |   (v < 1) | v > n ? "out-of-range" []S_IGNAL f c_at " of vertex " c_at (f_ormat v) c_at ": the vertices are 1 to " c_at f_ormat n
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-range.xtl:4:1
+   |
+ 4 | 6 gr:n_eighbors gr:f_romEdges (5, 1 2, 2 3)
+   | ------------------------------------------- called from the program here

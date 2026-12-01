@@ -67,6 +67,7 @@ pub const GROUPS: &[(&str, &[&str])] = &[
     ("Stacks and queues", &["Stack", "Queue", "Deque", "Ring"]),
     ("Priority queues", &["Heap"]),
     ("Disjoint sets", &["UnionFind"]),
+    ("Graphs", &["GraphCSR"]),
 ];
 
 /// A program after macro expansion, as `xetal expand` gives it (the

@@ -60,9 +60,9 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | [Ring](libs/Ring/README.md) | `rg:` | a fixed-capacity circular buffer in one array; demo: a moving mean of the last readings | live |
 | [Heap](libs/Heap/README.md) | `pq:` | a binary min-heap priority queue, ties in insertion order; demos: top-k of a stream, merging sorted runs | live |
 | [UnionFind](libs/UnionFind/README.md) | `uf:` | disjoint sets: union by rank and path compression, and all edges at once by pointer jumping; demos: connected regions of an image, Kruskal's spanning tree | live |
+| [GraphCSR](libs/GraphCSR/README.md) | `gr:` | directed graphs in compressed sparse row form from edge lists, with weights, reverse and the adjacency matrix; demos: degrees by a scan, a road map searched breadth first | live |
 
-Next: graph
-representations, then an index-linked list, rational numbers and
+Next: an index-linked list, rational numbers and
 intervals. The full catalog,
 with what is planned, is in [`docs/plan.md`](docs/plan.md).
 

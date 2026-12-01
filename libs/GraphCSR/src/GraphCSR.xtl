@@ -1,0 +1,143 @@
+## GraphCSR: directed graphs on the vertices 1 to n in compressed
+## sparse row form, built from edge lists: each vertex's successors and
+## edge weights as one slice of two vectors.
+## Import it with an alias of your choice: "gr:" u_se< "GraphCSR".
+## Put libs/GraphCSR/src on XETAL_PATH ("just path"); the reference is libs/GraphCSR/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A graph is three parts (offsets, targets, weights): targets and
+## weights hold every edge's head and weight, grouped by tail vertex,
+## and offsets (of length n + 1, from 0 to the edge count) say where
+## each vertex's group lies: vertex v's edges are positions
+## (v s_elect offsets) + 1 to (v + 1) s_elect offsets. Within a group
+## the edges keep the order they were given in. An undirected graph is
+## both directions of each edge. The adjacency matrix comes from
+## X_eTaL-libraries' Graphs, so the two forms agree by construction.
+
+"gx:" u_se< "Graphs"
+
+### The representation
+
+## h:g_raph (o, t, w): the three parts themselves, offsets and targets
+## tied to Ints and weights to Floats (a guard's results share a type;
+## never run).
+h:g_raph := { (o, t, w) ->
+  _ := { _u -> 1 ? 1 s_elect o; 1 ? 1 s_elect t; t_ally w }
+  _ := { _u -> 1 ? 1 s_elect w; 0.5 }
+  (o, t, w)
+}
+
+## h:o_ffsets (n, s): for tails s in ascending order, the n + 1 offsets:
+## item j is how many tails are below j. One sort of the tails merged
+## with the queries 1 to n + 1 (keys 2 s and 2 j - 1, so a query sorts
+## before the tails equal to it): a query's rank less its own number
+## counts the tails before it.
+h:o_ffsets := { (n, s) ->
+  j := r_ange n + 1
+  rk := g_rade g_rade (2 * s) c_at (2 * j) - 1
+  (((t_ally s) + j) s_elect rk) - j
+}
+
+## h:v_ertex (o, v, f): v, or error[out-of-range] (in function f) when v
+## is not a vertex.
+h:v_ertex := { (o, v, f) ->
+  n := (t_ally o) - 1
+  (v < 1) | v > n ? "out-of-range" []S_IGNAL f c_at " of vertex " c_at (f_ormat v) c_at ": the vertices are 1 to " c_at f_ormat n
+  v
+}
+
+## h:s_lice (o, v): the positions of vertex v's edges.
+h:s_lice := { (o, v) -> lo := v s_elect o; lo + r_ange ((v + 1) s_elect o) - lo }
+
+## h:t_ails (o): each edge's tail vertex, in the stored order.
+h:t_ails := { o -> ((1 d_rop o) - -1 d_rop o) r_eplicate r_ange (t_ally o) - 1 }
+
+### Making graphs
+
+## gr:f_romWeighted (n, from, to, w): the graph on the vertices 1 to n
+## with an edge from i s_elect from to i s_elect to of weight
+## i s_elect w for each i; each vertex's edges keep their order in the
+## list (a stable sort by tail). error[bad-edges] when the three
+## vectors' lengths differ or an end is not a vertex.
+l:f_romWeighted := { (n, a, b, w) ->
+  m := t_ally a
+  (m != t_ally b) | m != t_ally w ? "bad-edges" []S_IGNAL "f_romWeighted of " c_at (f_ormat m) c_at " tails, " c_at (f_ormat t_ally b) c_at " heads and " c_at (f_ormat t_ally w) c_at " weights"
+  out := '| r_/ 0 c_at (a < 1) | (a > n) | (b < 1) | b > n
+  out ? "bad-edges" []S_IGNAL "an edge end is not a vertex 1 to " c_at f_ormat n
+  g := g_rade a
+  h:g_raph (h:o_ffsets (n, g s_elect a), g s_elect b, g s_elect w)
+}
+
+## gr:f_romEdges (n, from, to): gr:f_romWeighted with every weight 1.0;
+## error[bad-edges] when the lengths differ or an end is not a vertex.
+l:f_romEdges := { (n, a, b) ->
+  (t_ally a) != t_ally b ? "bad-edges" []S_IGNAL "f_romEdges of " c_at (f_ormat t_ally a) c_at " tails and " c_at (f_ormat t_ally b) c_at " heads"
+  l:f_romWeighted (n, a, b, f_loat 1 + 0 * a)
+}
+
+## gr:r_everse g: g with every edge turned around (same weights);
+## each vertex's edges in the order of their tails in g.
+l:r_everse := { g ->
+  (o, t, w) := h:g_raph g
+  l:f_romWeighted ((t_ally o) - 1, t, h:t_ails o, w)
+}
+
+### Asking
+
+## gr:o_rder g: how many vertices.
+l:o_rder := { g -> (o, _, _) := h:g_raph g; (t_ally o) - 1 }
+
+## gr:s_ize g: how many edges.
+l:s_ize := { g -> (_, t, _) := h:g_raph g; t_ally t }
+
+## v gr:n_eighbors g: v's successors, an Int vector, in the order their
+## edges were given; error[out-of-range] when v is not a vertex.
+l:n_eighbors := { v g ->
+  (o, t, _) := h:g_raph g
+  (h:s_lice (o, h:v_ertex (o, v, "n_eighbors"))) s_elect t
+}
+
+## v gr:w_eights g: the weights of v's edges, in the order of
+## gr:n_eighbors; error[out-of-range] when v is not a vertex.
+l:w_eights := { v g ->
+  (o, _, w) := h:g_raph g
+  (h:s_lice (o, h:v_ertex (o, v, "w_eights"))) s_elect w
+}
+
+## gr:o_utDegrees g: how many edges leave each vertex.
+l:o_utDegrees := { g -> (o, _, _) := h:g_raph g; (1 d_rop o) - -1 d_rop o }
+
+### Other forms
+
+## gr:c_sr g: the pair (offsets, targets): offsets of length n + 1, from
+## 0 to the edge count; vertex v's successors are targets at positions
+## (v s_elect offsets) + 1 to (v + 1) s_elect offsets.
+l:c_sr := { g -> (o, t, _) := h:g_raph g; (o, t) }
+
+## gr:e_dges g: the triple (from, to, weights) of the edges, grouped by
+## tail vertex in ascending order, each group in the order given.
+l:e_dges := { g -> (o, t, w) := h:g_raph g; (h:t_ails o, t, w) }
+
+## gr:m_atrix g: the n by n adjacency matrix, 1 at (i, j) when there is
+## an edge from i to j (Ints, as X_eTaL-libraries' Graphs a_djacency
+## builds it from the same edges).
+l:m_atrix := { g ->
+  (o, t, _) := h:g_raph g
+  n := (t_ally o) - 1
+  0 = t_ally t ? (n c_at n) r_eshape 0
+  n gx:a_djacency (2 c_at t_ally t) r_eshape (h:t_ails o) c_at t
+}
+
+## gr:v_alid? g: the invariant: targets and weights of one length,
+## offsets starting at 0, nondecreasing and ending at the edge count,
+## every target a vertex.
+l:v_alid? := { g ->
+  (o, t, w) := h:g_raph g
+  n := (t_ally o) - 1
+  m := t_ally t
+  n < 0 ? 0
+  (m != t_ally w) | (0 != f_irst o) | m != f_irst -1 t_ake o ? 0
+  up := '& r_/ 1 c_at (-1 d_rop o) <= 1 d_rop o
+  inside := '& r_/ 1 c_at (t >= 1) & t <= n
+  up & inside
+}

@@ -1,0 +1,24 @@
+#!/usr/bin/env xetal
+# Degrees from the compressed sparse row form: a vertex's out-degree is
+# the difference of two neighboring offsets, and the offsets are the
+# running sum (a scan) of the out-degrees. In-degrees are the reverse
+# graph's out-degrees. Checked against X_eTaL-libraries' Graphs, which
+# sums the adjacency matrix's rows and columns. Run with
+# "just demo GraphCSR degrees".
+"gr:" u_se< "GraphCSR"
+"gx:" u_se< "Graphs"
+# who follows whom among six accounts
+from := 1 1 2 3 3 3 4 5 6 6
+to := 2 3 3 1 2 6 3 3 3 5
+g := gr:f_romEdges (6, from, to)
+(off, _) := gr:c_sr g
+off
+out := gr:o_utDegrees g
+out
+off m_atch 0 c_at '+ s_\ out
+in := gr:o_utDegrees gr:r_everse g
+in
+# the most followed account
+f_irst g_rade n_eg in
+m := gr:m_atrix g
+(out m_atch gx:o_utDegree m) & in m_atch gx:i_nDegree m
