@@ -46,7 +46,7 @@ set saga 1's order.
 | A3 | Reuse before writing: `scripts/xt` puts this repository's `libs/*/src` on `XETAL_PATH` first, then X_eTaL-libraries'. What exists there is imported, not rewritten (Numbers' `g_cd`, Check's test reports, Sets' vector sets, Graphs' adjacency matrices, Bits). A library here never takes a sibling library's name (`scripts/libs.py check` fails on it), since it would shadow it. |
 | A4 | Values are immutable (X_eTaL M1), so every operation returns a new structure and every structure is persistent by construction: undo is keeping the old value. A structure is one array when its parts share a type, and a tuple of arrays when they do not (X_eTaL's adt.md: a tuple is justified for one state of parts of different types). Links are indices, 1-origin, with 0 as the null link. |
 | A5 | API conventions, X_eTaL's own: data last, control first (`x st:p_ush s`, like `2 t_ake v`); one or two arguments curried, three or more as a tuple (lang-choices 16); predicates end in `?`; a library exports `v_alid?`, its invariant as a Bool, so tests and demos can check it after every operation; a misuse (pop of an empty stack) stops with an error of the library's own, `[]S_IGNAL` with a code such as `empty-stack`. Generic where the language allows: rank-erased types make most operations work on any element type, and on rows (a stack of vectors is a matrix). |
-| A6 | Testing: every library has types, test programs, demos and error cases as reg-rs baselines; laws (algebraic contracts such as `p_op p_ush x s` gives back `(s, x)`) are written as Check reports (`ch:t_est`), one line per law, so a broken law shows in the baseline as a FAIL line, which the test script refuses. Representation-independent contract tests run the same laws against each representation of an abstract type. Rust differential and property tests come with the Rust workspace (saga 3). |
+| A6 | Testing: every library has types, test programs, demos and error cases as reg-rs baselines; laws (algebraic contracts such as `p_op p_ush x s` gives back `(s, x)`) are written as Check reports (`ch:t_est`), one line per law, so a broken law shows in the baseline as a FAIL line, which the test script refuses. Representation-independent contract tests run the same laws against each representation of an abstract type. Rust differential and property tests come with the Rust workspace (saga 4). |
 | A7 | Macros only where a function or a guard cannot do the job (X_eTaL-libraries' rule): reading the source text of an argument, checking a notation at compile time, creating named definitions. Never because a library could have one. |
 | A8 | The live site: a Yew/WASM app in `site/`, built from X_eTaL-libraries' site (the same engine, `xetal-play`, compiled to WebAssembly), every library's page, source, types and demos runnable and editable in the browser, with X_eTaL-libraries' sources built into its store so imports work. `?run` in an address runs the named demo on load. Checked three ways: the site's native tests run every demo through `xetal-play` against its baseline; the gate loads every demo page in headless Chrome (`scripts/browser-check.sh`); `just check-live` does the same on the published site. `just pages` builds `pages/` (never tracked on main); `just publish` makes it the only commit of the `gh-pages` branch. This repository's port is 8491. |
 | A9 | Cost honesty: each library page states each operation's actual cost on the pinned runtime, not the textbook's. Whether `c_at` and `a_mend` copy their array (making an array-backed push O(n)) is measured, not assumed, before a page states a cost; a page says what was measured and what would change it. No claim of O(1), sharing, laziness or tail-call behavior that has not been measured. |
@@ -105,11 +105,13 @@ with the gate, docs, a commit to main and a push.
   (alg DS4); then IndexedList, Rational, Interval.
 - Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
   Bloom.
-- Saga 3, Rust: a Cargo workspace with independent Rust reference
+- Saga 3, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.
+- Saga 4, Rust: a Cargo workspace with independent Rust reference
   implementations, differential and property tests (proptest) that
   drive the X_eTaL libraries through `xetal-play`, and benchmarks
-  (native and WASM, instrumented and not, research section 7).
-- Saga 4, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.
+  (native and WASM, instrumented and not, research section 7). After
+  the trees and maps (decided 2026-12-01): reference implementations
+  and property tests are worth more with more structures to compare.
 - Saga 5, graphs and matrices: edge lists, CSR, sparse matrices.
 - Saga 6, abstraction and representation (SICP): one list contract
   over several representations (native array, index arrays, and
@@ -135,10 +137,17 @@ with the gate, docs, a commit to main and a push.
   `docs/research2.pdf`): ask DS1 (recursive types) dropped, the
   ConsList entry folded into IndexedList, DS3 restated as a runtime
   optimization and joined with X_eTaL-algorithms' X1.
+- 2026-12-01: trees and maps come before the Rust workspace (they
+  are now saga 3, Rust saga 4), and saga 1 is finished first: its
+  step 7, GraphCSR, answers X_eTaL-algorithms' alg DS4, which every
+  graph algorithm of their saga 3 needs.
+- 2026-12-01: ask DS4 (reading one item costs the whole array) is
+  filed once, here; X_eTaL-algorithms cites it rather than filing it
+  under a number of its own. DS3/X1 is one combined ask only because
+  both repositories had filed it independently; a second filing of
+  DS4 would be a duplicate for X_eTaL to merge.
 
 ## Open questions for the user
 
 1. Site before breadth: the site was moved into saga 1 (after the
    first library) so that a live page exists early. Keep it there?
-2. Rust differential tests (saga 3) before or after the trees and maps
-   of saga 4?

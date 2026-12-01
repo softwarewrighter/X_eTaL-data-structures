@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
+## 2026-12-01
+
+- `plan` The user's decisions: trees and maps before the Rust workspace (now saga 3 and saga 4), saga 1 finished first (GraphCSR next, for X_eTaL-algorithms' graph algorithms); ask DS4 filed once, here, and cited by X_eTaL-algorithms rather than filed again (DS3/X1 was combined only because both had filed it). plan.md (roadmap, decided, open question 2 removed), xetal-asks.md, X_eTaL-algorithms-asks.md.
+
 ## 2026-11-30
 
 - `chore` saga: step 6's recorded commit remapped to its rebased hash (f65cff7 to 57f2139).

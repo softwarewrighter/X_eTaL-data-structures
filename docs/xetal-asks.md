@@ -54,7 +54,7 @@ Not asked for, by this policy (with what is used instead):
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
 | DS3 | open, a priority; one ask with X_eTaL-algorithms' X1 (the same text in both files, below) | speed | Reuse an array's storage when nothing else holds it, for `a_mend` and for extending by `c_at`: today each copies the whole array, so a push or one amend is O(n) and a structure built by n of them O(n^2). A runtime optimization, not a language change: values stay immutable, aliases and old versions are unchanged | Stack (every push), Queue, Deque, Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
-| DS4 | open | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by `a_mend` or `c_at` take time proportional to its length (an `r_ange` vector does not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
+| DS4 | open (X_eTaL-algorithms cites it, not filed twice) | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a vector built by `a_mend` or `c_at` take time proportional to its length (an `r_ange` vector does not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
 | DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, next, head)` |
 
@@ -178,8 +178,10 @@ costs four times an insertion (Heap's page: 38.97 s for 16000 pops);
 any textbook loop that reads `i s_elect v` (a binary search, a
 union-find walk, a Fenwick query) is O(n) a read. Accepted when the
 loop above takes about the same time for every vector of the table.
-X_eTaL-algorithms' textbook loops read the same way, so it may file
-the same ask, as it did for DS3.
+X_eTaL-algorithms' textbook loops read the same way; it cites DS4
+rather than filing it again (decided with the user, 2026-12-01). DS3
+and X1 became one combined ask only because both repositories had
+already filed it independently.
 
 ### DS2: amend (landed)
 

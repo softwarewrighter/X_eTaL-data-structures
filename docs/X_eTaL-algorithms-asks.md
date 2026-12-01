@@ -30,7 +30,7 @@ ask (this repository's DS3 is X1 there, with both benchmarks).
 | alg DS2 | binary heap / priority queue of (Float priority, Int item) | available: Heap | Heap |
 | alg DS3 | union-find | available: UnionFind | UnionFind |
 | alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
-| alg DS6 (to be filed there) | binary tree in parallel arrays | noted: BinaryTree, `(values, left, right, root)`, 0 for no child, with `v_alid?`; saga 4, sooner if their Saga 3 needs it first | BinaryTree |
+| alg DS6 (to be filed there) | binary tree in parallel arrays | noted: BinaryTree, `(values, left, right, root)`, 0 for no child, with `v_alid?`; saga 3 here (trees and maps), sooner if their Saga 3 needs it first | BinaryTree |
 | alg DS5 | the shared trace shape and visualizer components | shape accepted (below); the reading crates come with the site, saga 1 step 3 | site/ |
 
 ## Answers
@@ -64,8 +64,9 @@ costs its length (DS4, below in our asks). A sorted vector is faster
 today for insert-all-then-pop-all; for Dijkstra's interleaved use the
 heap is the right structure and gets the textbook costs when DS3 and
 DS4 land, without an interface change. DS4 hits textbook loops there
-too (any `i s_elect v` in a loop), so it may be worth filing there as
-well, as X1 was.
+too (any `i s_elect v` in a loop); X_eTaL-algorithms cites DS4 rather
+than filing it again under a number of its own (decided with the user,
+2026-12-01), so X_eTaL sees one ask.
 
 ### alg DS3, union-find (available)
 
@@ -113,7 +114,7 @@ The binary tree X_eTaL-algorithms will file as DS6 is BinaryTree in
 the catalog, in the representation its note asks for: `(values, left,
 right, root)`, 1-origin, 0 for no child, a `v_alid?` that checks every
 link is a node or 0, each node has one parent, the root none, and
-there is no cycle. It is in saga 4 (trees and maps); if their Saga 3
+there is no cycle. It is in saga 3 (trees and maps); if their Saga 3
 is planned before that, file it and it moves up, as alg DS1-DS4 did.
 Recursive DFS by node index, iterative DFS with Stack, frontier BFS
 and matrix reachability all take that tuple as it is.
