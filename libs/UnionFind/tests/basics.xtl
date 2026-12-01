@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+# UnionFind: the basics. Run with "just run UnionFind basics".
+"uf:" u_se< "UnionFind"
+u := uf:n_ew 8
+u
+# union by rank: 2 goes under 1, 4 under 3, then 3's root under 1's
+u2 := (2, 4) uf:u_nion (3, 4) uf:u_nion (1, 2) uf:u_nion u
+u2
+uf:c_ount u2
+uf:s_ame? (u2, 2, 3)
+uf:s_ame? (u2, 1, 5)
+uf:s_ets u2
+uf:m_embers (u2, 4)
+# a union inside one set leaves the count
+u3 := (1, 4) uf:u_nion u2
+uf:c_ount u3
+# find compresses the path from 4 to its root
+(u4, r) := uf:f_ind (u2, 4)
+r
+u4
+uf:v_alid? u4
+# the array formulation: every edge at a round, then pointer jumping
+g := uf:f_romEdges (8, 2 5 7 3, 6 2 8 6)
+g
+uf:c_ount g
+uf:s_ets g
+uf:v_alid? g
+uf:c_ount uf:n_ew 0

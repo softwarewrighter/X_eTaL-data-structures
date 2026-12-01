@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# UnionFind: an edge end past n is error[bad-edges].
+"uf:" u_se< "UnionFind"
+uf:f_romEdges (4, 1 2, 2 5)

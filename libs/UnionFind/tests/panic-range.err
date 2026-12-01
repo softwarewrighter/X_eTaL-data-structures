@@ -1,0 +1,9 @@
+error[out-of-range]: f_ind of element 6: the elements are 1 to 5
+  --> ../src/UnionFind.xtl:24:28
+   |
+24 |   (x < 1) | x > t_ally p ? "out-of-range" []S_IGNAL f c_at " of element " c_at (f_ormat x) c_at ": the elements are 1 to " c_at f_ormat t_ally p
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-range.xtl:4:1
+   |
+ 4 | uf:f_ind (uf:n_ew 5, 6)
+   | ----------------------- called from the program here

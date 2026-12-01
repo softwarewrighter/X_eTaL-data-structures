@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# UnionFind: a find of an element past the last is error[out-of-range].
+"uf:" u_se< "UnionFind"
+uf:f_ind (uf:n_ew 5, 6)

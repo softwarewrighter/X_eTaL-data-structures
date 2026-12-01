@@ -1,0 +1,10 @@
+l:n_ew : Int -> (Int, Int, Int)
+l:f_romEdges : (Int, Int, Int) -> (Int, Int, Int)
+l:f_ind : ((Int, Int, Int), Int) -> ((Int, Int, Int), Int)
+l:u_nion : (Int, Int) -> (Int, Int, Int) -> (Int, Int, Int)
+l:s_ame? : Truthy a => ((Int, Int, Int), Int, Int) -> a
+l:c_ount : (Int, Int, Int) -> Int
+l:s_ize : (Int, Int, Int) -> Int
+l:s_ets : (Int, Int, Int) -> Int
+l:m_embers : ((Int, Int, Int), Int) -> Int
+l:v_alid? : (Int, Int, Int) -> Int

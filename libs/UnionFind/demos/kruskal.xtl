@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+# Kruskal's minimum spanning tree: take the edges lightest first and
+# keep each one whose ends are in different sets, merging them; an edge
+# inside one set would close a cycle. The sets are a union-find over
+# the vertices. Run with "just demo UnionFind kruskal".
+"uf:" u_se< "UnionFind"
+n := 6
+from := 1 1 1 2 2 3 3 4 5
+to := 2 3 6 3 4 4 6 5 6
+weight := 7.0 9.0 14.0 10.0 15.0 11.0 2.0 6.0 9.0
+order := g_rade weight
+## u:t_ake (u, k): the positions (in order) of the edges kept from the
+## k-th lightest on, and the sets after them.
+u:t_ake := { (u, k) ->
+  k > t_ally order ? (0 t_ake 0, u)
+  e := k s_elect order
+  (x, y) := (e s_elect from, e s_elect to)
+  uf:s_ame? (u, x, y) ? u:t_ake (u, k + 1)
+  (kept, v) := u:t_ake ((x, y) uf:u_nion u, k + 1)
+  (e c_at kept, v)
+}
+(kept, u) := u:t_ake (uf:n_ew n, 1)
+kept s_elect from
+kept s_elect to
+kept s_elect weight
+'+ r_/ kept s_elect weight
+# a spanning tree: n - 1 edges, and one set
+((t_ally kept) = n - 1) & 1 = uf:c_ount u

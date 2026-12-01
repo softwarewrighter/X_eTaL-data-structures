@@ -1,0 +1,11 @@
+ok: every union: valid, joins, counts, find keeps the partition
+ok: count is the number of distinct representatives
+ok: s_ets agrees with finding each element
+ok: s_ame? is reflexive
+ok: s_ame? is symmetric
+ok: s_ame? is transitive
+ok: f_romEdges gives the unions' partition
+ok: f_romEdges is valid, its count agrees
+ok: persistence: the start is untouched
+ok: v_alid? refuses a cycle
+10 checks, all passed

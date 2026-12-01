@@ -59,8 +59,9 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | [Deque](libs/Deque/README.md) | `dq:` | a persistent double-ended queue as two stacks; demo: sliding-window maximum, by deque and as one array expression | live |
 | [Ring](libs/Ring/README.md) | `rg:` | a fixed-capacity circular buffer in one array; demo: a moving mean of the last readings | live |
 | [Heap](libs/Heap/README.md) | `pq:` | a binary min-heap priority queue, ties in insertion order; demos: top-k of a stream, merging sorted runs | live |
+| [UnionFind](libs/UnionFind/README.md) | `uf:` | disjoint sets: union by rank and path compression, and all edges at once by pointer jumping; demos: connected regions of an image, Kruskal's spanning tree | live |
 
-Next: a binary heap (priority queue), union-find, graph
+Next: graph
 representations, then an index-linked list, rational numbers and
 intervals. The full catalog,
 with what is planned, is in [`docs/plan.md`](docs/plan.md).

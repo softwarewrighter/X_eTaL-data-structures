@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run panic-pairs.xtl"
+exit_code = 1

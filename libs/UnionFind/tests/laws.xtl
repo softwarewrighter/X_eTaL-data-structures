@@ -1,0 +1,58 @@
+#!/usr/bin/env xetal
+# UnionFind's laws, over 30 unions of 40 elements (some joining sets
+# already joined): v_alid? after every union; after (x, y) uf:u_nion,
+# x and y are in one set; c_ount drops by one when they were in
+# different sets and is unchanged otherwise; f_ind never changes the
+# partition; s_ame? is reflexive, symmetric and transitive; s_ets
+# (pointer jumping) agrees with finding each element; f_romEdges gives
+# the same partition as the unions; persistence.
+"uf:" u_se< "UnionFind"
+"ch:" u_se< "Check"
+n := 40
+xs := 1 + (7 * r_ange 30) m_od n
+ys := 1 + (5 + 13 * r_ange 30) m_od n
+e := r_ange n
+## u:s_tep (u, i): whether union i obeys the laws on u, and the result.
+u:s_tep := { (u, i) ->
+  (x, y) := (i s_elect xs, i s_elect ys)
+  was := uf:s_ame? (u, x, y)
+  v := (x, y) uf:u_nion u
+  drop := (uf:c_ount u) - uf:c_ount v
+  (f, _) := uf:f_ind (v, x)
+  ok := (uf:v_alid? v) & (uf:s_ame? (v, x, y)) & (drop = n_ot was) & (uf:s_ets f) m_atch uf:s_ets v
+  (ok, v)
+}
+## u:r_un (u, i): unions i to the last applied, and whether every one
+## obeyed the laws.
+u:r_un := { (u, i) -> i > t_ally xs ? (1, u); (ok, v) := u:s_tep (u, i); (rest, w) := u:r_un (v, i + 1); (ok & rest, w) }
+## u:r_oots (u, i): the roots of elements i to n, found one at a time.
+u:r_oots := { (u, i) -> i > n ? 0 t_ake 0; (_, r) := uf:f_ind (u, i); r c_at u:r_oots (u, i + 1) }
+## u:p_airs s: for every pair (i, j) of elements, whether s puts them
+## in one set, as a vector of n * n.
+pi := 1 + ((r_ange n * n) - 1) d_iv n
+pj := 1 + ((r_ange n * n) - 1) m_od n
+u:p_airs := { s -> (pi s_elect s) = pj s_elect s }
+u0 := uf:n_ew n
+(okAll, u) := u:r_un (u0, 1)
+s := uf:s_ets u
+c1 := "every union: valid, joins, counts, find keeps the partition" ch:t_est ch:t_rue okAll
+c2 := "count is the number of distinct representatives" ch:t_est (uf:c_ount u) ch:i_s t_ally u_nique s
+c3 := "s_ets agrees with finding each element" ch:t_est s ch:i_s u:r_oots (u, 1)
+## x u:s_ame y: whether u puts x and y in one set.
+u:s_ame := { x y -> uf:s_ame? (u, x, y) }
+refl := '& r_/ '{ _r u:s_ame _r } e_ach e
+c4 := "s_ame? is reflexive" ch:t_est ch:t_rue refl
+sym := (pi 'u:s_ame e_ach pj) m_atch pj 'u:s_ame e_ach pi
+c5 := "s_ame? is symmetric" ch:t_est ch:t_rue sym
+## u:t_r (a, b, c): if a is with b and b with c, a is with c.
+u:t_r := { (a, b, c) -> n_ot (a u:s_ame b) & b u:s_ame c ? 1; a u:s_ame c }
+## over the triples (x, x + 1, x + 2), and (an edge's two ends, a third)
+k := r_ange n - 2
+trans := '& r_/ '{ x := _r; i := 1 + (x - 1) m_od t_ally xs; (u:t_r (x, x + 1, x + 2)) & u:t_r (i s_elect xs, i s_elect ys, 1 + (3 * x) m_od n) } e_ach k
+c6 := "s_ame? is transitive" ch:t_est ch:t_rue trans
+g := uf:f_romEdges (n, xs, ys)
+c7 := "f_romEdges gives the unions' partition" ch:t_est (u:p_airs uf:s_ets g) ch:i_s u:p_airs s
+c8 := "f_romEdges is valid, its count agrees" ch:t_est ((uf:v_alid? g) ch:i_s 1) ch:a_nd (uf:c_ount g) ch:i_s uf:c_ount u
+c9 := "persistence: the start is untouched" ch:t_est (uf:s_ets u0) ch:i_s e
+c10 := "v_alid? refuses a cycle" ch:t_est ch:t_rue n_ot uf:v_alid? (2 1, 0 0, 1)
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10

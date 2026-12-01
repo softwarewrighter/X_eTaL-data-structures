@@ -1,0 +1,9 @@
+error[bad-edges]: f_romEdges: an edge end is not an element 1 to 4
+  --> ../src/UnionFind.xtl:82:9
+   |
+82 |   out ? "bad-edges" []S_IGNAL "f_romEdges: an edge end is not an element 1 to " c_at f_ormat n
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-edges.xtl:4:1
+   |
+ 4 | uf:f_romEdges (4, 1 2, 2 5)
+   | --------------------------- called from the program here

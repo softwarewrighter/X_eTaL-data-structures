@@ -1,0 +1,9 @@
+error[bad-edges]: f_romEdges of 3 starts and 2 ends
+  --> ../src/UnionFind.xtl:80:19
+   |
+80 |   m != t_ally b ? "bad-edges" []S_IGNAL "f_romEdges of " c_at (f_ormat m) c_at " starts and " c_at (f_ormat t_ally b) c_at " ends"
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-pairs.xtl:4:1
+   |
+ 4 | uf:f_romEdges (4, 1 2 3, 2 4)
+   | ----------------------------- called from the program here

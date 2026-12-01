@@ -1,0 +1,9 @@
+error[out-of-range]: u_nion of element 0: the elements are 1 to 3
+  --> ../src/UnionFind.xtl:24:28
+   |
+24 |   (x < 1) | x > t_ally p ? "out-of-range" []S_IGNAL f c_at " of element " c_at (f_ormat x) c_at ": the elements are 1 to " c_at f_ormat t_ally p
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-union.xtl:4:1
+   |
+ 4 | (1, 0) uf:u_nion uf:n_ew 3
+   | -------------------------- called from the program here

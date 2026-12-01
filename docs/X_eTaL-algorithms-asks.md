@@ -25,10 +25,10 @@ ask (this repository's DS3 is X1 there, with both benchmarks).
 
 | Ask | What | Status here | Where |
 | --- | ---- | ----------- | ----- |
-| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring, Heap on main, baselines passing at X_eTaL bee71d5 | libs/ |
+| alg DS0 | published, pinnable libraries | landed: Stack, Queue, Deque, Ring, Heap, UnionFind on main, baselines passing at X_eTaL bee71d5 | libs/ |
 | alg DS1 | queue, deque and stack of Ints | available: Stack, Queue, Deque (and Ring, bounded) | Stack, Queue, Deque, Ring |
 | alg DS2 | binary heap / priority queue of (Float priority, Int item) | available: Heap | Heap |
-| alg DS3 | union-find | planned, saga 1 step 6 | UnionFind |
+| alg DS3 | union-find | available: UnionFind | UnionFind |
 | alg DS4 | graph representations and conversions | planned, saga 1 step 7 | GraphCSR |
 | alg DS6 (to be filed there) | binary tree in parallel arrays | noted: BinaryTree, `(values, left, right, root)`, 0 for no child, with `v_alid?`; saga 4, sooner if their Saga 3 needs it first | BinaryTree |
 | alg DS5 | the shared trace shape and visualizer components | shape accepted (below); the reading crates come with the site, saga 1 step 3 | site/ |
@@ -66,6 +66,39 @@ heap is the right structure and gets the textbook costs when DS3 and
 DS4 land, without an interface change. DS4 hits textbook loops there
 too (any `i s_elect v` in a loop), so it may be worth filing there as
 well, as X1 was.
+
+### alg DS3, union-find (available)
+
+UnionFind (`"uf:" u_se< "UnionFind"`, `libs/UnionFind/docs/README.md`):
+(parents, ranks, count), elements 1 to n, union by rank and path
+compression. Where it differs from the ask's sketch:
+
+| Asked | UnionFind | Note |
+| ----- | --------- | ---- |
+| `uf:n_ew n` | the same | |
+| `uf:f_ind (u, x)` gives `(u2, r)` | the same | u2 has x's path compressed |
+| `u uf:u_nion (x, y)` | `(x, y) uf:u_nion u` | data last, the pair first, as `(p, x) pq:i_nsert h` (plan A5) |
+| `uf:s_ame? (u, x, y)` | the same | no compression (u is not returned) |
+| `uf:c_ount u` | the same | stored, O(1) |
+| `uf:s_ets u` | the same | all at once by pointer jumping (`p s_elect p` to a fixed point) |
+
+Also `uf:s_ize`, `uf:m_embers (u, x)` and `uf:v_alid?` (a parent's
+rank above its child's, so no cycle; count the number of roots), and
+`uf:f_romEdges (n, from, to)`: the sets of a whole edge list at once
+(each round links every joining edge's larger root under the smaller
+by one `a_mend`, then pointer jumping), for components where the
+union order does not matter. An element outside 1 to n is
+`error[out-of-range]`. Laws (`libs/UnionFind/tests/laws.xtl`): the
+ask's (reflexive, symmetric, transitive; joined after a union; count
+down by one exactly for different sets; `f_ind` keeps the partition),
+plus `uf:s_ets` agreeing with one find each and `uf:f_romEdges` with
+the unions. Demos: connected regions of an image; Kruskal.
+
+Costs, measured: n unions take 8.96 s at n = 16000 (O(n^2) on bee71d5,
+by DS3/X1 and DS4); `uf:f_romEdges` 0.17 s at 16000 and 0.37 s at
+128000. Kruskal must union in weight order, so it takes the union form
+and gets the textbook cost when DS3 and DS4 land; components can use
+`uf:f_romEdges` today.
 
 ### C10 and alg DS6, the binary tree (noted)
 

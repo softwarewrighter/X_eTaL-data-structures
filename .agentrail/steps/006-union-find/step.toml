@@ -1,6 +1,6 @@
 number = 6
 slug = "union-find"
-status = "pending"
+status = "in-progress"
 description = "Write libs/UnionFind (alias uf:), answering X_eTaL-algorithms' ask DS3: a par..."
 role = "production"
 context_files = []

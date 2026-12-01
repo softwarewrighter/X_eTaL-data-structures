@@ -1,0 +1,31 @@
+#!/usr/bin/env xetal
+# Connected regions of an image: pixels are the elements, and each two
+# lit pixels side by side or one above the other are an edge. The
+# regions are the sets; uf:f_romEdges finds them with every edge at a
+# round (the array formulation), and the same edges merged one union
+# at a time give the same regions. Run with "just demo UnionFind pixels".
+"uf:" u_se< "UnionFind"
+w := 8
+img := 1 1 0 0 0 1 1 0 1 0 0 1 0 0 1 0 1 1 0 1 1 0 0 0 0 0 0 0 1 0 1 1 1 0 1 0 0 0 1 1 0 0 1 1 1 0 0 0
+n := t_ally img
+h := n d_iv w
+(h c_at w) r_eshape img
+# the edges: right neighbors (not across a row's end) and those below
+i := r_ange n - 1
+right := w_here ((i m_od w) != 0) & (i s_elect img) & (i + 1) s_elect img
+j := r_ange n - w
+down := w_here (j s_elect img) & (j + w) s_elect img
+a := right c_at down
+b := (right + 1) c_at down + w
+g := uf:f_romEdges (n, a, b)
+# every unlit pixel is a set of its own: leave those out
+lit := w_here img
+## u:l_abels u: each pixel's region number (in order of the regions'
+## first lit pixels), 0 for unlit pixels.
+u:l_abels := { u -> s := uf:s_ets u; img * (u_nique lit s_elect s) i_ndexOf s }
+labels := u:l_abels g
+'m_ax r_/ labels
+(h c_at w) r_eshape labels
+## u:a_dd (u, k): edges k to the last merged one union at a time.
+u:a_dd := { (u, k) -> k > t_ally a ? u; u:a_dd ((k s_elect a, k s_elect b) uf:u_nion u, k + 1) }
+labels m_atch u:l_abels u:a_dd (uf:n_ew n, 1)

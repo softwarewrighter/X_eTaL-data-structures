@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# UnionFind: a union with element 0 is error[out-of-range].
+"uf:" u_se< "UnionFind"
+(1, 0) uf:u_nion uf:n_ew 3
