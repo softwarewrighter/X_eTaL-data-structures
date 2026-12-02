@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run panic-end.xtl"
+exit_code = 1

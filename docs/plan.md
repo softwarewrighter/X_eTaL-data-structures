@@ -68,7 +68,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Stacks | array-backed, persistent, minimum stack | Stack | live |
 | Queues | circular buffer (ring) | Ring | live |
 | Queues | two-stack persistent queue, deque | Queue, Deque | live (alg DS1) |
-| Lists | singly linked list as index arrays, free list; SICP's `c_ons`, `c_ar`, `c_dr` over it | IndexedList | planned |
+| Lists | singly linked list as index arrays, free list; SICP's `c_ons`, `c_ar`, `c_dr` over it | IndexedList | live |
 | Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
 | Heaps | binary heap priority queue (d-ary later) | Heap | live (alg DS2) |
 | Disjoint sets | union-find, ranked, path compression | UnionFind | live (alg DS3) |
@@ -103,7 +103,11 @@ with the gate, docs, a commit to main and a push.
   n unions O(n^2) by DS3 and DS4, all edges at once by pointer jumping
   0.37 s for 128000), GraphCSR
   (alg DS4; done: built by sorts, 1024000 edges 1.11 s; DS4 found to
-  hold for any stored vector); then IndexedList, Rational, Interval.
+  hold for any stored vector); IndexedList (done: SICP's list over
+  index arrays, every cell in use or free, list order by pointer
+  jumping, 1024000 cells in 2.81 s; one-cell changes O(n) until DS3
+  and DS4, a native vector 2 to 3 times faster today); then Rational,
+  Interval.
 - Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
   Bloom.
 - Saga 3, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.

@@ -65,6 +65,7 @@ include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 /// them (a test requires every library to be in exactly one).
 pub const GROUPS: &[(&str, &[&str])] = &[
     ("Stacks and queues", &["Stack", "Queue", "Deque", "Ring"]),
+    ("Lists", &["IndexedList"]),
     ("Priority queues", &["Heap"]),
     ("Disjoint sets", &["UnionFind"]),
     ("Graphs", &["GraphCSR"]),

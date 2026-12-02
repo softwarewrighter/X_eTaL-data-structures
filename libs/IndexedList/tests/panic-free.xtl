@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# IndexedList: a freed cell is not a cell of the list: error[not-a-cell].
+"il:" u_se< "IndexedList"
+(1, 99) il:i_nsertAfter il:c_dr il:f_romVector 10 20 30

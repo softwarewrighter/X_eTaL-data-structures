@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# IndexedList: r_emoveAfter of the last cell is error[at-end].
+"il:" u_se< "IndexedList"
+3 il:r_emoveAfter il:f_romVector 10 20 30

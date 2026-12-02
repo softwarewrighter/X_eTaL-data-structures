@@ -1,0 +1,9 @@
+error[at-end]: r_emoveAfter of cell 3, the last on the list
+   --> ../src/IndexedList.xtl:162:11
+    |
+162 |   m = 0 ? "at-end" []S_IGNAL "r_emoveAfter of cell " c_at (f_ormat a) c_at ", the last on the list"
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: panic-end.xtl:4:1
+    |
+  4 | 3 il:r_emoveAfter il:f_romVector 10 20 30
+    | ----------------------------------------- called from the program here

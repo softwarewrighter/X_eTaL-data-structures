@@ -1,0 +1,33 @@
+#!/usr/bin/env xetal
+# A least-recently-used order: a cache of three pages keeps them most
+# recent first. A page asked for again moves to the front (r_emove its
+# cell, then c_ons); a new page goes in front, and when there are more
+# than three the last one leaves. Cells freed by r_emove are reused by
+# c_ons, so four cells serve the whole run. Run with
+# "just demo IndexedList lru".
+"il:" u_se< "IndexedList"
+## u:a_sk (l, p): the pair (l after asking for page p, whether p was in
+## the cache).
+u:a_sk := { (l, p) ->
+  c := p il:f_ind l
+  c > 0 ? (p il:c_ons c il:r_emove l, 1)
+  l2 := p il:c_ons l
+  (il:l_ength l2) <= 3 ? (l2, 0)
+  ((f_irst -1 t_ake il:c_ells l2) il:r_emove l2, 0)
+}
+## u:r_un (l, ps, hits): ask for every page of ps in turn; the pair (the
+## cache at the end, each ask's hit (1) or miss (0)).
+u:r_un := { (l, ps, hits) ->
+  0 = t_ally ps ? (l, hits)
+  (l2, h) := u:a_sk (l, f_irst ps)
+  u:r_un (l2, 1 d_rop ps, hits c_at h)
+}
+asks := 1 2 3 1 4 2 5 1 2 3 4 5
+(l, hits) := u:r_un (il:e_mpty 0, asks, 0 t_ake 0)
+hits
+# the pages, most recent first
+il:t_oVector l
+# hits and misses
+('+ r_/ hits) c_at '+ r_/ 0 = hits
+# cells used, and the invariant
+(il:c_apacity l) c_at il:v_alid? l

@@ -1,0 +1,23 @@
+#!/usr/bin/env xetal
+# A line being typed, one character a cell: inserting or deleting
+# after a cursor cell relinks two cells and copies no text, whatever
+# the line's length. A deleted character's cell is reused by the next
+# insert. Run with "just demo IndexedList typing".
+"il:" u_se< "IndexedList"
+l1 := il:f_romVector "helo, wrld"
+il:t_oVector l1
+# delete the comma: the cell after the first "o"
+l2 := ((f_irst "o") il:f_ind l1) il:r_emoveAfter l1
+il:t_oVector l2
+# the cursor is the cell of the first "l"; type another "l" after it
+l3 := ((f_irst "l") il:f_ind l2, f_irst "l") il:i_nsertAfter l2
+il:t_oVector l3
+# type "o" after the "w"
+l4 := ((f_irst "w") il:f_ind l3, f_irst "o") il:i_nsertAfter l3
+il:t_oVector l4
+# capitalize: c_ons "H" in front of the rest
+l5 := (f_irst "H") il:c_ons il:c_dr l4
+il:t_oVector l5
+# the cells in order: one new cell, the freed ones reused
+il:c_ells l5
+(il:l_ength l5) c_at (il:c_apacity l5) c_at il:v_alid? l5

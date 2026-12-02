@@ -1,0 +1,10 @@
+ok: 200 operations agree with a native vector and keep v_alid?
+ok: cells are reused: fewer cells than operations
+ok: c_ar of c_ons; c_dr of c_ons
+ok: t_oVector of f_romVector
+ok: r_everse reverses, twice is the identity, and moves no value
+ok: l_ength
+ok: f_ind finds the first cell holding a value
+ok: v_alue and n_ext follow the cells
+ok: valid after r_everse; refuses a cycle, a shared cell, a lost cell
+9 checks, all passed

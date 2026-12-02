@@ -1,0 +1,56 @@
+#!/usr/bin/env xetal
+# IndexedList's laws: 200 operations (c_ons, c_dr, i_nsertAfter,
+# r_emoveAfter, r_emove, a fixed mix) agree at every step with the same
+# operations on a native vector, and keep v_alid?; cells are reused
+# before the arrays grow; c_ar of c_ons; t_oVector of f_romVector;
+# r_everse reverses and twice is the identity; f_ind finds the first.
+"il:" u_se< "IndexedList"
+"ch:" u_se< "Check"
+## u:b_ack v: v's items in the opposite order.
+u:b_ack := { v -> ((1 + t_ally v) - r_ange t_ally v) s_elect v }
+## u:r_un (l, v, i, ok): apply operation i (and the ones after it, to 200)
+## to the list l and to the vector v alike; the pair (l, ok), ok whether
+## every step agreed and was valid.
+u:r_un := { (l, v, i, ok) ->
+  i > 200 ? (l, ok)
+  n := t_ally v
+  op := (i * 3) m_od 7
+  x := i * 3
+  p := 1 + (i * 11) m_od 1 m_ax n
+  o := il:c_ells l
+  (l2, v2) := u:s_tep (l, v, o, op, x, p)
+  good := ((il:t_oVector l2) m_atch v2) & il:v_alid? l2
+  u:r_un (l2, v2, i + 1, ok & good)
+}
+## u:s_tep (l, v, o, op, x, p): one operation on both forms: c_ons x;
+## c_dr; insert x after the p-th item; remove the item after the p-th;
+## remove the p-th item. Any other op, or one that does not apply (an
+## empty list, the
+## last item) becomes a c_ons.
+u:s_tep := { (l, v, o, op, x, p) ->
+  n := t_ally v
+  (op = 1) & n > 0 ? (il:c_dr l, 1 d_rop v)
+  (op = 2) & n > 0 ? ((p s_elect o, x) il:i_nsertAfter l, (p t_ake v) c_at x c_at p d_rop v)
+  (op = 3) & p < n ? ((p s_elect o) il:r_emoveAfter l, (p t_ake v) c_at (p + 1) d_rop v)
+  (op = 4) & n > 0 ? ((p s_elect o) il:r_emove l, ((p - 1) t_ake v) c_at p d_rop v)
+  (x il:c_ons l, x c_at v)
+}
+(l, ok) := u:r_un (il:e_mpty 0, 0 t_ake 0, 1, 1)
+c1 := "200 operations agree with a native vector and keep v_alid?" ch:t_est ch:t_rue ok
+w := il:t_oVector l
+c2 := "cells are reused: fewer cells than operations" ch:t_est ch:t_rue (il:c_apacity l) < 200
+c3 := "c_ar of c_ons; c_dr of c_ons" ch:t_est (5 ch:i_s il:c_ar 5 il:c_ons l) ch:a_nd w ch:i_s il:t_oVector il:c_dr 5 il:c_ons l
+c4 := "t_oVector of f_romVector" ch:t_est (w ch:i_s il:t_oVector il:f_romVector w) ch:a_nd "" ch:i_s il:t_oVector il:f_romVector ""
+r := il:r_everse l
+(lv, _, _, _) := l
+(rv, _, _, _) := r
+c5 := "r_everse reverses, twice is the identity, and moves no value" ch:t_est ((u:b_ack w) ch:i_s il:t_oVector r) ch:a_nd (w ch:i_s il:t_oVector il:r_everse r) ch:a_nd rv ch:i_s lv
+c6 := "l_ength" ch:t_est (t_ally w) ch:i_s il:l_ength l
+o := il:c_ells l
+y := 3 s_elect w
+c7 := "f_ind finds the first cell holding a value" ch:t_est ((((w i_ndexOf y) s_elect o)) ch:i_s y il:f_ind l) ch:a_nd 0 ch:i_s -1 il:f_ind l
+vs := '{ c := _r; c il:v_alue l } e_ach o
+ns := '{ c := _r; c il:n_ext l } e_ach o
+c8 := "v_alue and n_ext follow the cells" ch:t_est (w ch:i_s vs) ch:a_nd ((1 d_rop o) c_at 0) ch:i_s ns
+c9 := "valid after r_everse; refuses a cycle, a shared cell, a lost cell" ch:t_est ch:t_rue (il:v_alid? r) & (0 = il:v_alid? (1 2 3, 2 3 1, 1, 0)) & (0 = il:v_alid? (1 2 3, 2 0 0, 1, 0)) & 0 = il:v_alid? (1 2 3, 2 0 -1, 1, 0)
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9

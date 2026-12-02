@@ -1,0 +1,223 @@
+## IndexedList: singly linked lists as parallel arrays, a cell being an
+## index: each cell's value and the index of the next cell, 0 the null
+## link, with a free list of cells to reuse. SICP's list (c_ons, c_ar,
+## c_dr, n_ull?) without nested pairs.
+## Import it with an alias of your choice: "il:" u_se< "IndexedList".
+## Put libs/IndexedList/src on XETAL_PATH ("just path"); the reference is libs/IndexedList/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A list is four parts (values, links, head, free): cell c holds
+## c s_elect values. A cell on the list links to the next cell on it, or
+## 0 at the end; head is the first cell (0 for the empty list). A free
+## cell's link is -1 - m, for m the next free cell (0 at the end), so a
+## link's sign says whether its cell is in use, and free is the first
+## free cell. Every cell is on the list or on the free list, never both
+## and never neither (v_alid?): c_dr and r_emoveAfter put the cell they
+## unlink on the free list, and c_ons and i_nsertAfter take one from it
+## before they grow the arrays. Values are scalars of one kind (numbers
+## or characters).
+
+### The representation
+
+## h:l_ist (v, k, h, f): the four parts themselves, links, head and free
+## tied to Ints (a guard's results share a type; never run).
+h:l_ist := { (v, k, h, f) ->
+  _ := { _u -> 1 ? h; 1 ? f; 1 ? 1 s_elect k; t_ally v }
+  (v, k, h, f)
+}
+
+## h:c_ell (k, c, f): c, or error[not-a-cell] (in function f) when c is
+## not a cell in use on the list.
+h:c_ell := { (k, c, f) ->
+  (c < 1) | c > t_ally k ? "not-a-cell" []S_IGNAL f c_at " of " c_at (f_ormat c) c_at ": the cells are 1 to " c_at f_ormat t_ally k
+  0 > c s_elect k ? "not-a-cell" []S_IGNAL f c_at " of " c_at (f_ormat c) c_at ": a free cell"
+  c
+}
+
+## h:t_ake (v, k, f, x): the four parts (values, links, cell, free): a
+## cell for x, the first free cell or else a new one at the end, holding
+## x, and the free list's new first cell; the cell's link is left for
+## the caller to set.
+h:t_ake := { (v, k, f, x) ->
+  f = 0 ? (v c_at x, k c_at 0, 1 + t_ally k, 0)
+  (v a_mend (f, x), k, f, -1 - f s_elect k)
+}
+
+## h:s_uccessors k: each cell's next cell along its own chain (the list
+## or the free list), a cell at the end of its chain its own successor.
+h:s_uccessors := { k ->
+  m := k m_ax -1 - k
+  m + (m = 0) * r_ange t_ally k
+}
+
+## h:j_ump (s, d, n): pointer jumping (Wyllie's list ranking): each round
+## adds the successor's distance to each cell's own and replaces each
+## successor by its successor, so a chain of length L takes about log2 L
+## rounds of whole-array selections. Stops when nothing changes or after
+## about log2 n rounds (a cycle never settles); the pair (s, d): every
+## cell's last cell and distance to it.
+h:j_ump := { (s, d, n) ->
+  q := s s_elect s
+  (q m_atch s) | n = 0 ? (s, d)
+  h:j_ump (q, d + s s_elect d, n d_iv 2)
+}
+
+## h:r_ank k: the pair (ends, distances) of h:j_ump for links k.
+h:r_ank := { k ->
+  s := h:s_uccessors k
+  h:j_ump (s, 0 + s != r_ange t_ally k, 1 + t_ally k)
+}
+
+## h:o_rder k: the cells in use in list order (largest distance to the
+## end first).
+h:o_rder := { k ->
+  (_, d) := h:r_ank k
+  w := w_here k >= 0
+  (g_rade n_eg w s_elect d) s_elect w
+}
+
+### Making lists
+
+## il:e_mpty x: the empty list whose values are like x (il:e_mpty 0,
+## il:e_mpty " "): an empty array still knows its kind.
+l:e_mpty := { x -> h:l_ist (0 t_ake x, 0 t_ake 0, 0, 0) }
+
+## il:f_romVector v: the list of v's items in order, in cells 1 to the
+## length (cell i linked to i + 1), no free cells.
+l:f_romVector := { v ->
+  n := t_ally v
+  e := r_ange n
+  h:l_ist (v, (1 + e) * e < n, 1 m_in n, 0)
+}
+
+### SICP's list
+
+## x il:c_ons l: the list with x in front of l's values, in a cell taken
+## from the free list, or a new one.
+l:c_ons := { x l ->
+  (v, k, h, f) := h:l_ist l
+  (v2, k2, c, f2) := h:t_ake (v, k, f, x)
+  h:l_ist (v2, k2 a_mend (c, h), c, f2)
+}
+
+## il:c_ar l: the first value; error[empty-list] when there is none.
+l:c_ar := { l ->
+  (v, _, h, _) := h:l_ist l
+  h = 0 ? "empty-list" []S_IGNAL "c_ar of the empty list"
+  h s_elect v
+}
+
+## il:c_dr l: the list without its first value, its cell freed;
+## error[empty-list] when there is none.
+l:c_dr := { l ->
+  (v, k, h, f) := h:l_ist l
+  h = 0 ? "empty-list" []S_IGNAL "c_dr of the empty list"
+  h:l_ist (v, k a_mend (h, -1 - f), h s_elect k, h)
+}
+
+## il:n_ull? l: whether l is the empty list.
+l:n_ull? := { l -> (_, _, h, _) := h:l_ist l; h = 0 }
+
+### Cells
+
+## il:h_ead l: the first cell, 0 for the empty list.
+l:h_ead := { l -> (_, _, h, _) := h:l_ist l; h }
+
+## c il:n_ext l: the cell after cell c, 0 at the end;
+## error[not-a-cell] when c is not in use.
+l:n_ext := { c l -> (_, k, _, _) := h:l_ist l; (h:c_ell (k, c, "n_ext")) s_elect k }
+
+## c il:v_alue l: cell c's value; error[not-a-cell] when c is not in use.
+l:v_alue := { c l -> (v, k, _, _) := h:l_ist l; (h:c_ell (k, c, "v_alue")) s_elect v }
+
+## il:c_ells l: the cells in use, in list order.
+l:c_ells := { l -> (_, k, _, _) := h:l_ist l; h:o_rder k }
+
+## x il:f_ind l: the first cell in list order holding x, 0 when none does.
+l:f_ind := { x l ->
+  (v, k, _, _) := h:l_ist l
+  o := h:o_rder k
+  i := (o s_elect v) i_ndexOf x
+  i > t_ally o ? 0
+  i s_elect o
+}
+
+### Changing lists
+
+## (c, x) il:i_nsertAfter l: l with x in a new cell right after cell c;
+## error[not-a-cell] when c is not in use.
+l:i_nsertAfter := { (c, x) l ->
+  (v, k, h, f) := h:l_ist l
+  a := h:c_ell (k, c, "i_nsertAfter")
+  (v2, k2, n, f2) := h:t_ake (v, k, f, x)
+  h:l_ist (v2, k2 a_mend ((n c_at a), (a s_elect k2) c_at n), h, f2)
+}
+
+## c il:r_emoveAfter l: l without the cell after cell c, that cell freed;
+## error[not-a-cell] when c is not in use, error[at-end] when c is last.
+l:r_emoveAfter := { c l ->
+  (v, k, h, f) := h:l_ist l
+  a := h:c_ell (k, c, "r_emoveAfter")
+  m := a s_elect k
+  m = 0 ? "at-end" []S_IGNAL "r_emoveAfter of cell " c_at (f_ormat a) c_at ", the last on the list"
+  h:l_ist (v, k a_mend ((a c_at m), (m s_elect k) c_at -1 - f), h, m)
+}
+
+## c il:r_emove l: l without cell c (its predecessor relinked, found by
+## h:o_rder), the cell freed; error[not-a-cell] when c is not in use.
+l:r_emove := { c l ->
+  (v, k, h, f) := h:l_ist l
+  a := h:c_ell (k, c, "r_emove")
+  a = h ? l:c_dr l
+  o := h:o_rder k
+  p := ((o i_ndexOf a) - 1) s_elect o
+  h:l_ist (v, k a_mend ((p c_at a), (a s_elect k) c_at -1 - f), h, a)
+}
+
+## il:r_everse l: the list in the opposite order, by turning every link
+## around (one a_mend); no value moves.
+l:r_everse := { l ->
+  (v, k, h, f) := h:l_ist l
+  h = 0 ? l
+  o := h:o_rder k
+  h:l_ist (v, k a_mend (o, 0 c_at -1 d_rop o), f_irst -1 t_ake o, f)
+}
+
+### Whole lists
+
+## il:t_oVector l: the values in list order.
+l:t_oVector := { l -> (v, k, _, _) := h:l_ist l; (h:o_rder k) s_elect v }
+
+## il:l_ength l: how many values.
+l:l_ength := { l -> (_, k, _, _) := h:l_ist l; '+ r_/ 0 c_at k >= 0 }
+
+## il:c_apacity l: how many cells, in use or free.
+l:c_apacity := { l -> (_, k, _, _) := h:l_ist l; t_ally k }
+
+## il:v_alid? l: the invariant: values and links of one length; every
+## link within range and to a cell of its own kind (in use or free);
+## head and free each the first cell of their chain or 0; each chain
+## without a cycle and reaching every cell of its kind from its first.
+l:v_alid? := { l ->
+  (v, k, h, f) := h:l_ist l
+  n := t_ally k
+  n != t_ally v ? 0
+  (h < 0) | (h > n) | (f < 0) | f > n ? 0
+  n = 0 ? 1
+  m := k m_ax -1 - k
+  '| r_/ 0 c_at m > n ? 0
+  ui := k >= 0
+  j := w_here m > 0
+  0 = ((j s_elect m) s_elect ui) m_atch j s_elect ui ? 0
+  (h > 0) & 0 = (h m_ax 1) s_elect ui ? 0
+  (f > 0) & (f m_ax 1) s_elect ui ? 0
+  (s, d) := h:r_ank k
+  0 = s m_atch s s_elect s ? 0
+  u := w_here ui
+  r := w_here 0 = ui
+  cu := (s_ort u s_elect d) m_atch (r_ange t_ally u) - 1
+  cr := (s_ort r s_elect d) m_atch (r_ange t_ally r) - 1
+  hd := ((h = 0) & 0 = t_ally u) | (h > 0) & ((t_ally u) - 1) = (h m_ax 1) s_elect d
+  fd := ((f = 0) & 0 = t_ally r) | (f > 0) & ((t_ally r) - 1) = (f m_ax 1) s_elect d
+  cu & cr & hd & fd
+}

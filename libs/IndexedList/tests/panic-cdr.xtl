@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# IndexedList: c_dr of the empty list is error[empty-list].
+"il:" u_se< "IndexedList"
+il:c_dr il:e_mpty 0

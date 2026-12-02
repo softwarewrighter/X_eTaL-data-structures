@@ -1,0 +1,43 @@
+#!/usr/bin/env xetal
+# IndexedList: making lists, SICP's c_ons, c_ar, c_dr and n_ull?, cells,
+# inserting and removing, reversing; each shown with its parts (values,
+# links, head, free), a free cell's link being -1 - the next free cell.
+"il:" u_se< "IndexedList"
+l := il:f_romVector 10 20 30
+l
+il:t_oVector l
+il:c_ar l
+d := il:c_dr l
+d
+il:t_oVector d
+c := 5 il:c_ons d
+c
+il:t_oVector c
+il:t_oVector 7 il:c_ons c
+il:n_ull? il:e_mpty 0
+il:n_ull? l
+il:t_oVector il:c_dr il:c_dr il:c_dr l
+e := 3 il:c_ons 2 il:c_ons 1 il:c_ons il:e_mpty 0
+e
+il:t_oVector e
+il:c_ells e
+i := (2, 99) il:i_nsertAfter e
+i
+il:t_oVector i
+il:c_ells i
+r := 2 il:r_emoveAfter i
+r
+il:t_oVector r
+il:t_oVector 4 il:r_emove i
+il:t_oVector 3 il:r_emove i
+99 il:f_ind i
+42 il:f_ind i
+(il:h_ead i) c_at (2 il:n_ext i) c_at 4 il:v_alue i
+v := il:r_everse i
+v
+il:t_oVector v
+(il:l_ength v) c_at il:c_apacity v
+il:t_oVector il:f_romVector "linked"
+il:t_oVector il:r_everse il:f_romVector "linked"
+(il:v_alid? l) c_at (il:v_alid? d) c_at (il:v_alid? r) c_at (il:v_alid? v) c_at il:v_alid? il:e_mpty 0
+il:v_alid? (1 2 3, 2 3 1, 1, 0)

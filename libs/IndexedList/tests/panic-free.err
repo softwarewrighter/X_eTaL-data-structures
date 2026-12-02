@@ -1,0 +1,9 @@
+error[not-a-cell]: i_nsertAfter of 1: a free cell
+  --> ../src/IndexedList.xtl:33:21
+   |
+33 |   0 > c s_elect k ? "not-a-cell" []S_IGNAL f c_at " of " c_at (f_ormat c) c_at ": a free cell"
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-free.xtl:4:1
+   |
+ 4 | (1, 99) il:i_nsertAfter il:c_dr il:f_romVector 10 20 30
+   | ------------------------------------------------------- called from the program here

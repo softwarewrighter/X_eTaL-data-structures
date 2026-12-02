@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# IndexedList: c_ar of the empty list is error[empty-list].
+"il:" u_se< "IndexedList"
+il:c_ar il:c_dr il:f_romVector 7

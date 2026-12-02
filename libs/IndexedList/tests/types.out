@@ -1,0 +1,19 @@
+l:e_mpty : a -> (a, Int, Int, Int)
+l:f_romVector : a -> (a, Int, Int, Int)
+l:c_ons : a -> (a, Int, Int, Int) -> (a, Int, Int, Int)
+l:c_ar : (a, Int, Int, Int) -> a
+l:c_dr : (a, Int, Int, Int) -> (a, Int, Int, Int)
+l:n_ull? : Truthy b => (a, Int, Int, Int) -> b
+l:h_ead : (a, Int, Int, Int) -> Int
+l:n_ext : Int -> (a, Int, Int, Int) -> Int
+l:v_alue : Int -> (a, Int, Int, Int) -> a
+l:c_ells : (a, Int, Int, Int) -> Int
+l:f_ind : Eq a => a -> (a, Int, Int, Int) -> Int
+l:i_nsertAfter : (Int, a) -> (a, Int, Int, Int) -> (a, Int, Int, Int)
+l:r_emoveAfter : Int -> (a, Int, Int, Int) -> (a, Int, Int, Int)
+l:r_emove : Int -> (a, Int, Int, Int) -> (a, Int, Int, Int)
+l:r_everse : (a, Int, Int, Int) -> (a, Int, Int, Int)
+l:t_oVector : (a, Int, Int, Int) -> a
+l:l_ength : (a, Int, Int, Int) -> Int
+l:c_apacity : (a, Int, Int, Int) -> Int
+l:v_alid? : (a, Int, Int, Int) -> Int

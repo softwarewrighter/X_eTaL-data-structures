@@ -54,9 +54,9 @@ Not asked for, by this policy (with what is used instead):
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
 | DS3 | open, a priority; one ask with X_eTaL-algorithms' X1 (the same text in both files, below) | speed | Reuse an array's storage when nothing else holds it, for `a_mend` and for extending by `c_at`: today each copies the whole array, so a push or one amend is O(n) and a structure built by n of them O(n^2). A runtime optimization, not a language change: values stay immutable, aliases and old versions are unchanged | Stack (every push), Queue, Deque, Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
-| DS4 | open (X_eTaL-algorithms cites it, not filed twice) | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a stored vector (built by `a_mend`, `c_at`, `g_rade`, arithmetic, ...) take time proportional to its length (only range-like vectors such as `r_ange n` do not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), GraphCSR (each `n_eighbors` reads the offsets and selects from the targets), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
+| DS4 | open (X_eTaL-algorithms cites it, not filed twice) | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a stored vector (built by `a_mend`, `c_at`, `g_rade`, arithmetic, ...) take time proportional to its length (only range-like vectors such as `r_ange n` do not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), GraphCSR (each `n_eighbors` reads the offsets and selects from the targets), IndexedList (each link followed reads the links), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
-| DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, next, head)` |
+| DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, links, head, free)` |
 
 X_eTaL-algorithms' X2 (self-calls in tail position in constant stack)
 is the other runtime priority the research names; this repository
@@ -225,8 +225,10 @@ error[type-mismatch]: expected a number, found Box (a, b)
 
 That is the intended behavior, not a defect, and no ask follows from
 it. The SICP list keeps its interface and changes its representation:
-IndexedList's cells are `(values, next, head)`, `c_dr` moves the head
-and `c_ons` adds a cell, all finite types; its page shows the
+IndexedList (live) is `(values, links, head, free)`: `c_dr` moves the
+head and frees its cell, `c_ons` takes a free cell or adds one, all
+finite types (the repro above still fails the same way at bcdd353,
+rechecked 2026-12-01); its page shows the
 nested-pair form above and says why X_eTaL does not take it. A macro
 cannot get round this (it expands to ordinary code, which the same
 checker types), and none is used.

@@ -1,0 +1,9 @@
+error[empty-list]: c_dr of the empty list
+   --> ../src/IndexedList.xtl:114:11
+    |
+114 |   h = 0 ? "empty-list" []S_IGNAL "c_dr of the empty list"
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: panic-cdr.xtl:4:1
+    |
+  4 | il:c_dr il:e_mpty 0
+    | ------------------- called from the program here
