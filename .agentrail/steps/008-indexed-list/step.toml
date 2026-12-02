@@ -1,9 +1,10 @@
 number = 8
 slug = "indexed-list"
-status = "in-progress"
+status = "completed"
 description = "Write libs/IndexedList (alias il:): a singly linked list as parallel arrays (..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:10:04"
+completed_at = "2026-12-01T17:22:46"
 task_type = "library"
-commits = []
+commits = ["913cd21efcb320f182837f1a11a7f95c44752e22"]
