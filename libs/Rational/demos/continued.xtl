@@ -1,0 +1,34 @@
+#!/usr/bin/env xetal
+# Continued fractions: a rational r is a0 + 1/(a1 + 1/(a2 + ...)),
+# its terms the quotients of Euclid's algorithm on its numerator and
+# denominator. The convergents, cut off after each term, are the best
+# approximations with small denominators; computed exactly, they
+# approach 355/113 (an approximation of pi) and the ratio of two
+# Fibonacci numbers. Run with "just demo Rational continued".
+"ra:" u_se< "Rational"
+## u:t_erms (n, d): the continued-fraction terms of n/d (d positive).
+u:t_erms := { (n, d) -> d = 0 ? 0 t_ake 0; (n d_iv d) c_at u:t_erms (d, n m_od d) }
+## u:v_alue t: the rational with terms t, folded from the last.
+u:v_alue := { t ->
+  1 = t_ally t ? ra:i_nteger f_irst t
+  (ra:i_nteger f_irst t) ra:p_lus (ra:i_nteger 1) ra:o_ver u:v_alue 1 d_rop t
+}
+## u:c_onvergents (t, i): the convergents of terms t from the i-th on, a
+## batch.
+u:c_onvergents := { (t, i) ->
+  c := u:v_alue i t_ake t
+  i = t_ally t ? c
+  r := u:c_onvergents (t, i + 1)
+  ((ra:n_umer c) c_at ra:n_umer r) ra:m_ake (ra:d_enom c) c_at ra:d_enom r
+}
+p := 355 ra:m_ake 113
+t := u:t_erms (ra:n_umer p, ra:d_enom p)
+t
+ra:s_how u:c_onvergents (t, 1)
+(u:v_alue t) ra:s_ame? p
+# 89/55: every term is 1 (the last, 2, is 1 + 1/1), and the
+# convergents are ratios of Fibonacci numbers
+g := u:t_erms (89, 55)
+g
+ra:s_how u:c_onvergents (g, 1)
+ra:s_how u:v_alue u:t_erms (-7, 3)

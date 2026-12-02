@@ -1,0 +1,25 @@
+#!/usr/bin/env xetal
+# Egyptian fractions: every fraction between 0 and 1 is a sum of
+# distinct unit fractions 1/k. The greedy method (Fibonacci's) takes the
+# largest unit fraction that fits, 1/ceil(d/n), and repeats on what is
+# left; the numerator left shrinks each time, so it ends. The sum is
+# checked exactly, with no rounding. Run with
+# "just demo Rational egyptian".
+"ra:" u_se< "Rational"
+## u:g_reedy (r, ks): the unit denominators ks, then those for r.
+u:g_reedy := { (r, ks) ->
+  n := ra:n_umer r
+  0 = n ? ks
+  d := ra:d_enom r
+  k := (d + n - 1) d_iv n
+  u:g_reedy (r ra:m_inus 1 ra:m_ake k, ks c_at k)
+}
+## u:e_gyptian r: the unit fractions summing to r, largest first.
+u:e_gyptian := { r -> 1 ra:m_ake u:g_reedy (r, 0 t_ake 0) }
+f := 4 ra:m_ake 13
+e := u:e_gyptian f
+ra:s_how e
+(ra:t_otal e) ra:s_ame? f
+ra:s_how u:e_gyptian 7 ra:m_ake 15
+ra:s_how u:e_gyptian 9 ra:m_ake 20
+ra:s_how ra:t_otal u:e_gyptian 9 ra:m_ake 20

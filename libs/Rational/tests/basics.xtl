@@ -1,0 +1,33 @@
+#!/usr/bin/env xetal
+# Rational: making numbers in lowest terms (the sign in the numerator),
+# the selectors, arithmetic on one number and on a batch, comparing in
+# Ints, the text form, Floats.
+"ra:" u_se< "Rational"
+h := 1 ra:m_ake 2
+h
+ra:s_how h
+ra:s_how 6 ra:m_ake -8
+ra:s_how 0 ra:m_ake -5
+ra:s_how 10 ra:m_ake 5
+t := 1 ra:m_ake 3
+ra:s_how h ra:p_lus t
+ra:s_how h ra:m_inus t
+ra:s_how h ra:t_imes t
+ra:s_how h ra:o_ver t
+ra:s_how ra:n_egative h
+# a batch: 1/1 to 1/6, and each item plus 1/2
+b := 1 ra:m_ake r_ange 6
+b
+ra:s_how b
+ra:s_how b ra:p_lus h
+ra:s_how ra:t_otal b
+(ra:n_umer b ra:t_imes b) c_at ra:d_enom b ra:t_imes b
+ra:s_how (r_ange 6) ra:m_ake 4
+h ra:c_ompare b
+b ra:l_ess? h
+h ra:s_ame? 3 ra:m_ake 6
+(2 ra:m_ake 3) ra:c_ompare 3 ra:m_ake 5
+ra:t_oFloat 1 ra:m_ake 8
+ra:s_how ra:i_nteger 1 2 3
+ra:s_how ra:t_otal (0 t_ake 0) ra:m_ake 0 t_ake 1
+(ra:v_alid? b) c_at (ra:v_alid? h) c_at (ra:v_alid? (2, 4)) c_at ra:v_alid? (1, -2)

@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../demos/egyptian.xtl"
+exit_code = 0

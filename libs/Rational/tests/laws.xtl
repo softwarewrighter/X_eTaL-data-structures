@@ -1,0 +1,35 @@
+#!/usr/bin/env xetal
+# Rational's laws on a batch of 60 sample numbers (and the same batch
+# rotated twice, for b and c): field laws (commutative, associative,
+# distributive, identities, inverses), lowest terms unique (k n / k d is
+# n / d), comparing agrees with Floats and with subtraction's sign, and
+# t_otal agrees with adding one at a time.
+"ra:" u_se< "Rational"
+"ch:" u_se< "Check"
+k := r_ange 60
+a := ((k m_od 13) - 6) ra:m_ake 1 + k m_od 7
+b := ((k m_od 11) - 4) ra:m_ake 1 + (3 * k) m_od 8
+c := (((5 * k) m_od 9) - 4) ra:m_ake 2 + k m_od 5
+z := ra:i_nteger 0 * k
+o := ra:i_nteger 1 + 0 * k
+## u:e_q (x, y): whether every item of x equals y's.
+u:e_q := { (x, y) -> '& r_/ 1 c_at x ra:s_ame? y }
+c1 := "plus and times commute" ch:t_est ch:t_rue (u:e_q (a ra:p_lus b, b ra:p_lus a)) & u:e_q (a ra:t_imes b, b ra:t_imes a)
+c2 := "plus and times associate" ch:t_est ch:t_rue (u:e_q ((a ra:p_lus b) ra:p_lus c, a ra:p_lus b ra:p_lus c)) & u:e_q ((a ra:t_imes b) ra:t_imes c, a ra:t_imes b ra:t_imes c)
+c3 := "times distributes over plus" ch:t_est ch:t_rue u:e_q (a ra:t_imes b ra:p_lus c, (a ra:t_imes b) ra:p_lus a ra:t_imes c)
+c4 := "0 and 1 are identities" ch:t_est ch:t_rue (u:e_q (a ra:p_lus z, a)) & u:e_q (a ra:t_imes o, a)
+c5 := "a - a is 0, a + -a is 0, a - b is a + -b" ch:t_est ch:t_rue (u:e_q (a ra:m_inus a, z)) & (u:e_q (a ra:p_lus ra:n_egative a, z)) & u:e_q (a ra:m_inus b, a ra:p_lus ra:n_egative b)
+nz := w_here 0 != ra:n_umer b
+bn := (nz s_elect ra:n_umer b) ra:m_ake nz s_elect ra:d_enom b
+an := (nz s_elect ra:n_umer a) ra:m_ake nz s_elect ra:d_enom a
+c6 := "(a / b) * b is a, b / b is 1, for b not 0" ch:t_est ch:t_rue (u:e_q ((an ra:o_ver bn) ra:t_imes bn, an)) & u:e_q (bn ra:o_ver bn, ra:i_nteger 1 + 0 * nz)
+m := 1 + k m_od 9
+c7 := "lowest terms are unique: k n / k d is n / d" ch:t_est ((ra:n_umer a) c_at ra:d_enom a) ch:i_s (ra:n_umer ((m * ra:n_umer a) ra:m_ake m * ra:d_enom a)) c_at ra:d_enom (m * ra:n_umer a) ra:m_ake m * ra:d_enom a
+c8 := "every result is valid (lowest terms, sign in the numerator)" ch:t_est ch:t_rue (ra:v_alid? a ra:p_lus b) & (ra:v_alid? a ra:t_imes c) & (ra:v_alid? a ra:m_inus c) & ra:v_alid? an ra:o_ver bn
+fl := (0 + (ra:t_oFloat a) > ra:t_oFloat b) - 0 + (ra:t_oFloat a) < ra:t_oFloat b
+d := ra:n_umer a ra:m_inus b
+c9 := "c_ompare agrees with Floats and with the sign of a - b" ch:t_est ((a ra:c_ompare b) ch:i_s fl) ch:a_nd (a ra:c_ompare b) ch:i_s (0 + d > 0) - 0 + d < 0
+## u:a_dd (s, r, i): s plus items i onward of r, one at a time.
+u:a_dd := { (s, r, i) -> i > t_ally ra:n_umer r ? s; u:a_dd (s ra:p_lus (i s_elect ra:n_umer r) ra:m_ake i s_elect ra:d_enom r, r, i + 1) }
+c10 := "t_otal is adding one at a time" ch:t_est (ra:s_how ra:t_otal a) ch:i_s ra:s_how u:a_dd (ra:i_nteger 0, a, 1)
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10

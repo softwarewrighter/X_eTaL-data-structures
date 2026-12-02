@@ -1,0 +1,9 @@
+error[zero-denominator]: o_ver: a denominator is 0
+  --> ../src/Rational.xtl:31:32
+   |
+31 |   '| r_/ 0 c_at r_avel d = 0 ? "zero-denominator" []S_IGNAL f c_at ": a denominator is 0"
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-over.xtl:4:2
+   |
+ 4 | (1 ra:m_ake 2) ra:o_ver ra:i_nteger 0
+   |  ------------------------------------ called from the program here

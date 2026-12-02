@@ -63,7 +63,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 
 | Module | Structures | Library | Status |
 | ------ | ---------- | ------- | ------ |
-| Abstractions | rational numbers (SICP 2.1.1) | Rational | planned |
+| Abstractions | rational numbers (SICP 2.1.1) | Rational | live |
 | Abstractions | intervals (SICP 2.1.4) | Interval | planned |
 | Stacks | array-backed, persistent, minimum stack | Stack | live |
 | Queues | circular buffer (ring) | Ring | live |
@@ -106,7 +106,9 @@ with the gate, docs, a commit to main and a push.
   hold for any stored vector); IndexedList (done: SICP's list over
   index arrays, every cell in use or free, list order by pointer
   jumping, 1024000 cells in 2.81 s; one-cell changes O(n) until DS3
-  and DS4, a native vector 2 to 3 times faster today); then Rational,
+  and DS4, a native vector 2 to 3 times faster today), Rational (done:
+  batches by the same functions; lowest terms by Numbers' g_cd, which
+  is item by item: a whole-array Euclid measured 12 times faster); then
   Interval.
 - Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
   Bloom.
@@ -156,3 +158,9 @@ with the gate, docs, a commit to main and a push.
 
 1. Site before breadth: the site was moved into saga 1 (after the
    first library) so that a live page exists early. Keep it there?
+2. A whole-array gcd: Rational's lowest terms use X_eTaL-libraries'
+   Numbers `g_cd` (plan A3), which runs Euclid item by item through
+   `e_ach`. Euclid on the whole arrays at once measured 12 times faster
+   (128000 pairs: 1.17 s against 12.29 s). Ask X_eTaL-libraries to
+   adopt the whole-array form in Numbers (this repository has no asks
+   file for it yet), or write it here as a private helper?

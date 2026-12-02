@@ -1,6 +1,6 @@
 number = 9
 slug = "rational"
-status = "pending"
+status = "in-progress"
 description = "Write libs/Rational (alias ra:): SICP 2.1.1 rational numbers behind an abstra..."
 role = "production"
 context_files = []

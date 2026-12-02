@@ -1,0 +1,143 @@
+## Rational: exact rational numbers as a pair of Int arrays (numerators,
+## denominators) behind an abstraction barrier (SICP 2.1.1): one value
+## and a batch of values are the same representation, and arithmetic
+## works on a whole batch at once.
+## Import it with an alias of your choice: "ra:" u_se< "Rational".
+## Put libs/Rational/src on XETAL_PATH ("just path"); the reference is libs/Rational/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A rational is two parts (n, d) of one shape: item i is the number
+## (i s_elect n) / i s_elect d, in lowest terms, the sign in the
+## numerator and the denominator positive (0 is 0/1), so each number has
+## exactly one form and equality is equality of the parts. Only m_ake
+## and the selectors n_umer and d_enom know this; everything else goes
+## through them. Numerators and denominators are X_eTaL's 64-bit Ints,
+## so a result (or a product of denominators on the way) past about
+## 9.2e18 is an overflow error. The gcd comes
+## from X_eTaL-libraries' Numbers.
+
+"nu:" u_se< "Numbers"
+
+### The representation
+
+## h:r_at (n, d): the two parts themselves, tied to Ints (a guard's
+## results share a type; never run).
+h:r_at := { (n, d) -> _ := { _u -> 1 ? n; 1 ? d; t_ally n }; (n, d) }
+
+## h:n_orm (n, d, f): n/d in lowest terms with the sign in the
+## numerator; error[zero-denominator] (in function f) when a denominator
+## is 0.
+h:n_orm := { (n, d, f) ->
+  '| r_/ 0 c_at r_avel d = 0 ? "zero-denominator" []S_IGNAL f c_at ": a denominator is 0"
+  g := n nu:g_cd d
+  s := 1 - 2 * d < 0
+  h:r_at ((s * n) d_iv g, (s * d) d_iv g)
+}
+
+## h:o_ne (n, d): the text of one number: "3/4", or "3" when d is 1.
+h:o_ne := { (n, d) -> d = 1 ? f_ormat n; (f_ormat n) c_at "/" c_at f_ormat d }
+
+## h:j_oin (n, d, i): the texts of items i onward, separated by spaces.
+h:j_oin := { (n, d, i) ->
+  t := h:o_ne (i s_elect n, i s_elect d)
+  i = t_ally n ? t
+  t c_at " " c_at h:j_oin (n, d, i + 1)
+}
+
+### Constructors and selectors
+
+## n ra:m_ake d: the rationals n/d (item by item, or one number), in
+## lowest terms; error[zero-denominator] when a denominator is 0.
+l:m_ake := { n d -> h:n_orm (n, d, "m_ake") }
+
+## ra:i_nteger n: the whole numbers n as rationals, n/1.
+l:i_nteger := { n -> h:r_at (n, 1 + 0 * n) }
+
+## ra:n_umer r: the numerators (the sign is here).
+l:n_umer := { r -> (n, _) := h:r_at r; n }
+
+## ra:d_enom r: the denominators, all positive.
+l:d_enom := { r -> (_, d) := h:r_at r; d }
+
+### Arithmetic, item by item (a single number pairs with every item)
+
+## a ra:p_lus b: the sums.
+l:p_lus := { a b ->
+  (x, y) := (l:n_umer a, l:d_enom a)
+  (u, v) := (l:n_umer b, l:d_enom b)
+  h:n_orm ((x * v) + u * y, y * v, "p_lus")
+}
+
+## a ra:m_inus b: the differences a - b.
+l:m_inus := { a b ->
+  (x, y) := (l:n_umer a, l:d_enom a)
+  (u, v) := (l:n_umer b, l:d_enom b)
+  h:n_orm ((x * v) - u * y, y * v, "m_inus")
+}
+
+## a ra:t_imes b: the products.
+l:t_imes := { a b ->
+  h:n_orm ((l:n_umer a) * l:n_umer b, (l:d_enom a) * l:d_enom b, "t_imes")
+}
+
+## a ra:o_ver b: the quotients a / b; error[zero-denominator] when an
+## item of b is 0.
+l:o_ver := { a b ->
+  h:n_orm ((l:n_umer a) * l:d_enom b, (l:d_enom a) * l:n_umer b, "o_ver")
+}
+
+## ra:n_egative r: the negatives, -r.
+l:n_egative := { r -> h:r_at (0 - l:n_umer r, l:d_enom r) }
+
+## ra:t_otal r: the sum of every item of a batch, one rational (0 for
+## an empty batch): numerators over the least common multiple of the
+## distinct denominators, added at once.
+l:t_otal := { r ->
+  n := r_avel l:n_umer r
+  d := r_avel l:d_enom r
+  m := h:l_cms (1, u_nique d)
+  h:n_orm ('+ r_/ 0 c_at n * m d_iv d, m, "t_otal")
+}
+
+## h:l_cms (m, d): the least common multiple of m and every item of d.
+h:l_cms := { (m, d) -> 0 = t_ally d ? m; h:l_cms (m nu:l_cm f_irst d, 1 d_rop d) }
+
+### Comparing, in Ints (no Floats)
+
+## a ra:s_ame? b: whether the numbers are equal, item by item (lowest
+## terms are unique, so the parts are equal).
+l:s_ame? := { a b -> ((l:n_umer a) = l:n_umer b) & (l:d_enom a) = l:d_enom b }
+
+## a ra:c_ompare b: -1, 0 or 1 as a is below, equal to or above b, item
+## by item, by cross-multiplying (denominators are positive).
+l:c_ompare := { a b ->
+  p := (l:n_umer a) * l:d_enom b
+  q := (l:n_umer b) * l:d_enom a
+  (0 + p > q) - 0 + p < q
+}
+
+## a ra:l_ess? b: whether a is below b, item by item.
+l:l_ess? := { a b -> -1 = a l:c_ompare b }
+
+### Other forms
+
+## ra:s_how r: the text, "3/4", or "3" for a whole number; a batch's
+## items separated by spaces ("1/2 -1/3 2").
+l:s_how := { r ->
+  n := r_avel l:n_umer r
+  0 = t_ally n ? ""
+  h:j_oin (n, r_avel l:d_enom r, 1)
+}
+
+## ra:t_oFloat r: the nearest Floats (for printing and plotting; the
+## arithmetic here never uses them).
+l:t_oFloat := { r -> (f_loat l:n_umer r) / f_loat l:d_enom r }
+
+## ra:v_alid? r: the invariant: parts of one shape, denominators
+## positive, every pair in lowest terms.
+l:v_alid? := { r ->
+  (n, d) := h:r_at r
+  0 = (s_hape n) m_atch s_hape d ? 0
+  0 = '& r_/ 1 c_at r_avel d > 0 ? 0
+  '& r_/ 1 c_at r_avel 1 = n nu:g_cd d
+}

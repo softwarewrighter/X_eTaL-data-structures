@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Rational: dividing by 0 is error[zero-denominator], naming o_ver.
+"ra:" u_se< "Rational"
+(1 ra:m_ake 2) ra:o_ver ra:i_nteger 0

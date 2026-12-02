@@ -1,0 +1,16 @@
+l:m_ake : Int -> Int -> (Int, Int)
+l:i_nteger : Int -> (Int, Int)
+l:n_umer : (Int, Int) -> Int
+l:d_enom : (Int, Int) -> Int
+l:p_lus : (Int, Int) -> (Int, Int) -> (Int, Int)
+l:m_inus : (Int, Int) -> (Int, Int) -> (Int, Int)
+l:t_imes : (Int, Int) -> (Int, Int) -> (Int, Int)
+l:o_ver : (Int, Int) -> (Int, Int) -> (Int, Int)
+l:n_egative : (Int, Int) -> (Int, Int)
+l:t_otal : (Int, Int) -> (Int, Int)
+l:s_ame? : Truthy a => (Int, Int) -> (Int, Int) -> a
+l:c_ompare : (Int, Int) -> (Int, Int) -> Int
+l:l_ess? : Truthy a => (Int, Int) -> (Int, Int) -> a
+l:s_how : (Int, Int) -> Char
+l:t_oFloat : (Int, Int) -> Float
+l:v_alid? : (Int, Int) -> Int

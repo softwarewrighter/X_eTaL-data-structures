@@ -1,0 +1,11 @@
+ok: plus and times commute
+ok: plus and times associate
+ok: times distributes over plus
+ok: 0 and 1 are identities
+ok: a - a is 0, a + -a is 0, a - b is a + -b
+ok: (a / b) * b is a, b / b is 1, for b not 0
+ok: lowest terms are unique: k n / k d is n / d
+ok: every result is valid (lowest terms, sign in the numerator)
+ok: c_ompare agrees with Floats and with the sign of a - b
+ok: t_otal is adding one at a time
+10 checks, all passed

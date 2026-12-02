@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
+## 2026-12-02
+
+- `lib` Rational (`ra:`): SICP 2.1.1 rational numbers as (numerators, denominators) Int arrays in lowest terms, sign in the numerator, so one number and a batch are one representation; `m_ake`, `i_nteger`, `n_umer`, `d_enom`, `p_lus`, `m_inus`, `t_imes`, `o_ver`, `n_egative`, `t_otal` (over the lcm of the distinct denominators), `s_ame?`, `c_ompare` and `l_ess?` by cross-multiplying (no Floats), `s_how` (`3/4`, a batch space-separated), `t_oFloat`, `v_alid?`; gcd and lcm from X_eTaL-libraries' Numbers (plan A3); error[zero-denominator] from `m_ake` and `o_ver`. Tests: basics, ten field and normalization laws on batches of 60, two error cases; demos: Egyptian fractions (greedy), continued fractions and convergents. Measured: p_lus of 1024000 22.09 s, almost all Numbers' item-by-item `g_cd` (a whole-array Euclid measured 12 times faster: plan open question 2); t_otal 0.39 s at 16000. Site group Abstractions; README, plan updated. Baselines created and reviewed.
+
 ## 2026-12-01
 
 - `docs` CHANGES.md: a stray blank line in the 2026-12-01 list removed.
