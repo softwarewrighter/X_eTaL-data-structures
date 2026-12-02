@@ -1,0 +1,31 @@
+#!/usr/bin/env xetal
+# Two resistors in parallel, each known only within a tolerance. The
+# combined resistance is r1 r2 / (r1 + r2), which is also
+# 1 / (1/r1 + 1/r2): equal formulas for exact numbers, but not for
+# intervals. Interval arithmetic treats every occurrence of a name as
+# an independent number, so the first formula, which names each
+# resistor twice, lets them disagree with themselves and gives a wider
+# interval; the second names each once and gives the exact range.
+# Run with "just demo Interval resistors".
+"iv:" u_se< "Interval"
+r1 := iv:w_ithPercent (6.8, 10)
+r2 := iv:w_ithPercent (4.7, 5)
+iv:s_how r1
+iv:s_how r2
+one := iv:p_oint 1
+twice := (r1 iv:t_imes r2) iv:o_ver r1 iv:p_lus r2
+once := one iv:o_ver (one iv:o_ver r1) iv:p_lus one iv:o_ver r2
+iv:s_how twice
+iv:s_how once
+# their percents: the formula naming each resistor once is tighter
+(iv:p_ercent twice) c_at iv:p_ercent once
+# the true extremes, at the corners: both low, both high
+lo := ((iv:l_ow r1) * iv:l_ow r2) / (iv:l_ow r1) + iv:l_ow r2
+hi := ((iv:h_igh r1) * iv:h_igh r2) / (iv:h_igh r1) + iv:h_igh r2
+lo c_at hi
+# r1 / r1 is not 1, and r1 - r1 is not 0
+iv:s_how r1 iv:o_ver r1
+iv:s_how r1 iv:m_inus r1
+# a batch: five tolerances at once, the exact formula
+t := iv:w_ithPercent (4.7 + f_loat 0 * r_ange 5, r_ange 5)
+iv:s_how one iv:o_ver (one iv:o_ver r1) iv:p_lus one iv:o_ver t

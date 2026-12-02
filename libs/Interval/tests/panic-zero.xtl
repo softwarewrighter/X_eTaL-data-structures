@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Interval: dividing by an interval that holds 0 is error[spans-zero].
+"iv:" u_se< "Interval"
+(1 iv:m_ake 2) iv:o_ver -1 iv:m_ake 1

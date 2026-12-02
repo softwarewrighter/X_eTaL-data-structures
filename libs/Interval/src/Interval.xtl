@@ -1,0 +1,115 @@
+## Interval: interval arithmetic (SICP 2.1.4): each number known only
+## to lie between a low and a high bound, as a pair of Float arrays
+## (lows, highs), so one interval and a batch of intervals are the same
+## representation and the arithmetic works on a whole batch at once.
+## Import it with an alias of your choice: "iv:" u_se< "Interval".
+## Put libs/Interval/src on XETAL_PATH ("just path"); the reference is libs/Interval/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## An interval is two parts (l, h) of one shape: item i is every number
+## x with (i s_elect l) <= x <= i s_elect h. An operation on intervals
+## gives the interval holding every result of the operation on numbers
+## from them. Only m_ake and the selectors l_ow and h_igh know this.
+## The bounds are Floats and are computed with ordinary rounding (no
+## outward rounding), so a bound can be off by a rounding error.
+
+### The representation
+
+## h:i_v (l, h): the two parts themselves, tied to Floats (a guard's
+## results share a type; never run).
+h:i_v := { (l, h) -> _ := { _u -> 1 ? l; 1 ? h; 0.5 }; (l, h) }
+
+## h:c_heck (l, h, f): the interval (l, h), or error[bad-interval] (in
+## function f) when a low bound is above its high bound.
+h:c_heck := { (l, h, f) ->
+  '| r_/ 0 c_at r_avel l > h ? "bad-interval" []S_IGNAL f c_at ": a low bound is above its high bound"
+  h:i_v (l, h)
+}
+
+## h:o_ne (l, h): the text of one interval, "[1.5, 2.0]".
+h:o_ne := { (l, h) -> "[" c_at (f_ormat l) c_at ", " c_at (f_ormat h) c_at "]" }
+
+## h:j_oin (l, h, i): the texts of items i onward, separated by spaces.
+h:j_oin := { (l, h, i) ->
+  t := h:o_ne (i s_elect l, i s_elect h)
+  i = t_ally l ? t
+  t c_at " " c_at h:j_oin (l, h, i + 1)
+}
+
+### Constructors and selectors
+
+## lo iv:m_ake hi: the intervals from lo to hi, item by item (Ints or
+## Floats); error[bad-interval] when a low bound is above its high one.
+l:m_ake := { lo hi -> h:c_heck (f_loat lo, f_loat hi, "m_ake") }
+
+## iv:p_oint x: the intervals holding just x, from x to x.
+l:p_oint := { x -> h:i_v (f_loat x, f_loat x) }
+
+## iv:w_ithPercent (c, p): the intervals of center c and a tolerance of p
+## percent of c either way (a resistor of 6.8 ohms, 10 percent).
+l:w_ithPercent := { (c, p) ->
+  w := a_bs (f_loat c) * (f_loat p) / 100.0
+  h:i_v ((f_loat c) - w, (f_loat c) + w)
+}
+
+## iv:l_ow i: the low bounds.
+l:l_ow := { i -> (l, _) := h:i_v i; l }
+
+## iv:h_igh i: the high bounds.
+l:h_igh := { i -> (_, h) := h:i_v i; h }
+
+## iv:c_enter i: the midpoints.
+l:c_enter := { i -> ((l:l_ow i) + l:h_igh i) / 2.0 }
+
+## iv:w_idth i: half the distance between the bounds (SICP's width).
+l:w_idth := { i -> ((l:h_igh i) - l:l_ow i) / 2.0 }
+
+## iv:p_ercent i: the width as a percent of the center's size.
+l:p_ercent := { i -> 100.0 * (l:w_idth i) / a_bs l:c_enter i }
+
+### Arithmetic, item by item (a single interval pairs with every item)
+
+## a iv:p_lus b: the sums: low plus low to high plus high.
+l:p_lus := { a b -> h:i_v ((l:l_ow a) + l:l_ow b, (l:h_igh a) + l:h_igh b) }
+
+## a iv:m_inus b: the differences a - b: low minus high to high minus low.
+l:m_inus := { a b -> h:i_v ((l:l_ow a) - l:h_igh b, (l:h_igh a) - l:l_ow b) }
+
+## a iv:t_imes b: the products: the least and greatest of the four
+## products of the bounds.
+l:t_imes := { a b ->
+  (p, q) := (l:l_ow a, l:h_igh a)
+  (r, s) := (l:l_ow b, l:h_igh b)
+  (w, x, y, z) := (p * r, p * s, q * r, q * s)
+  h:i_v (w m_in x m_in y m_in z, w m_ax x m_ax y m_ax z)
+}
+
+## a iv:o_ver b: the quotients a / b, a times b's reciprocals;
+## error[spans-zero] when an item of b holds 0 (the quotient would be
+## unbounded).
+l:o_ver := { a b ->
+  (r, s) := (l:l_ow b, l:h_igh b)
+  '| r_/ 0 c_at r_avel (r <= 0.0) & s >= 0.0 ? "spans-zero" []S_IGNAL "o_ver: a divisor's interval holds 0"
+  a l:t_imes h:i_v (1.0 / s, 1.0 / r)
+}
+
+### Asking
+
+## x iv:c_ontains? i: whether each number x lies in its interval.
+l:c_ontains? := { x i -> ((l:l_ow i) <= x) & x <= l:h_igh i }
+
+## iv:s_how i: the text, "[1.5, 2.0]"; a batch's items separated by
+## spaces.
+l:s_how := { i ->
+  l := r_avel l:l_ow i
+  0 = t_ally l ? ""
+  h:j_oin (l, r_avel l:h_igh i, 1)
+}
+
+## iv:v_alid? i: the invariant: parts of one shape, every low bound at
+## most its high bound (which also rules out NaN bounds).
+l:v_alid? := { i ->
+  (l, h) := h:i_v i
+  0 = (s_hape l) m_atch s_hape h ? 0
+  '& r_/ 1 c_at r_avel l <= h
+}

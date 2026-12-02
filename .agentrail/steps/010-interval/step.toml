@@ -1,6 +1,6 @@
 number = 10
 slug = "interval"
-status = "pending"
+status = "in-progress"
 description = "Write libs/Interval (alias iv:): SICP 2.1.4 interval arithmetic as a tuple (l..."
 role = "production"
 context_files = []

@@ -1,0 +1,42 @@
+#!/usr/bin/env xetal
+# Interval's laws on batches of 40 sample intervals (some negative,
+# some spanning 0): for numbers x in a and y in b (each interval's
+# bounds and a point inside), x + y, x - y, x * y and x / y lie in
+# a + b, a - b, a * b and a / b; the bounds of the results are reached
+# (each is an exact result at the bounds); widths add under p_lus and
+# m_inus; p_lus and t_imes commute; a - a holds 0 but is not 0 (the
+# dependency problem); every result is valid.
+"iv:" u_se< "Interval"
+"ch:" u_se< "Check"
+k := r_ange 40
+a := (f_loat (k m_od 9) - 4) iv:m_ake f_loat ((k m_od 9) - 4) + 1 + k m_od 3
+b := (f_loat (k m_od 7) - 3) iv:m_ake f_loat ((k m_od 7) - 3) + 2 + k m_od 4
+## u:p_oints i: four numbers in each interval: the low bound, a third of
+## the way, the center and the high bound (one batch per point).
+u:p_oints := { i -> (iv:l_ow i, (iv:l_ow i) + ((iv:h_igh i) - iv:l_ow i) / 3.0, iv:c_enter i, iv:h_igh i) }
+(x1, x2, x3, x4) := u:p_oints a
+(y1, y2, y3, y4) := u:p_oints b
+## u:i_n (v, i): whether every number of v lies in its interval of i.
+u:i_n := { (v, i) -> '& r_/ 1 c_at v iv:c_ontains? i }
+s := a iv:p_lus b
+d := a iv:m_inus b
+m := a iv:t_imes b
+c1 := "x + y lies in a + b" ch:t_est ch:t_rue (u:i_n (x1 + y1, s)) & (u:i_n (x2 + y4, s)) & (u:i_n (x3 + y2, s)) & u:i_n (x4 + y3, s)
+c2 := "x - y lies in a - b" ch:t_est ch:t_rue (u:i_n (x1 - y1, d)) & (u:i_n (x2 - y4, d)) & (u:i_n (x3 - y2, d)) & u:i_n (x4 - y3, d)
+c3 := "x * y lies in a * b" ch:t_est ch:t_rue (u:i_n (x1 * y1, m)) & (u:i_n (x2 * y4, m)) & (u:i_n (x3 * y2, m)) & (u:i_n (x4 * y3, m)) & (u:i_n (x1 * y4, m)) & u:i_n (x4 * y1, m)
+nz := w_here ((iv:l_ow b) > 0.0) | (iv:h_igh b) < 0.0
+bn := (nz s_elect iv:l_ow b) iv:m_ake nz s_elect iv:h_igh b
+an := (nz s_elect iv:l_ow a) iv:m_ake nz s_elect iv:h_igh a
+q := an iv:o_ver bn
+(p1, p2, p3, p4) := u:p_oints an
+(r1, r2, r3, r4) := u:p_oints bn
+c4 := "x / y lies in a / b, for b not holding 0" ch:t_est ch:t_rue (0 < t_ally nz) & (u:i_n (p1 / r1, q)) & (u:i_n (p2 / r4, q)) & (u:i_n (p3 / r2, q)) & u:i_n (p4 / r3, q)
+lo := (x1 * y1) m_in (x1 * y4) m_in (x4 * y1) m_in x4 * y4
+hi := (x1 * y1) m_ax (x1 * y4) m_ax (x4 * y1) m_ax x4 * y4
+c5 := "the bounds are reached: a + b and a * b are exact at the bounds" ch:t_est ((iv:l_ow s) ch:i_s x1 + y1) ch:a_nd ((iv:h_igh s) ch:i_s x4 + y4) ch:a_nd ((iv:l_ow m) ch:i_s lo) ch:a_nd (iv:h_igh m) ch:i_s hi
+c6 := "widths add under p_lus and m_inus" ch:t_est ((iv:w_idth s) ch:n_ear (iv:w_idth a) + iv:w_idth b) ch:a_nd (iv:w_idth d) ch:n_ear (iv:w_idth a) + iv:w_idth b
+c7 := "p_lus and t_imes commute" ch:t_est ((iv:s_how s) ch:i_s iv:s_how b iv:p_lus a) ch:a_nd (iv:s_how m) ch:i_s iv:s_how b iv:t_imes a
+z := a iv:m_inus a
+c8 := "a - a holds 0 but is twice as wide as a, not [0, 0]" ch:t_est ch:t_rue (u:i_n (f_loat 0 * k, z)) & '& r_/ (iv:w_idth z) = 2.0 * iv:w_idth a
+c9 := "every result is valid" ch:t_est ch:t_rue (iv:v_alid? s) & (iv:v_alid? d) & (iv:v_alid? m) & (iv:v_alid? q) & iv:v_alid? z
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9

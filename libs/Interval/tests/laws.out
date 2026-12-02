@@ -1,0 +1,10 @@
+ok: x + y lies in a + b
+ok: x - y lies in a - b
+ok: x * y lies in a * b
+ok: x / y lies in a / b, for b not holding 0
+ok: the bounds are reached: a + b and a * b are exact at the bounds
+ok: widths add under p_lus and m_inus
+ok: p_lus and t_imes commute
+ok: a - a holds 0 but is twice as wide as a, not [0, 0]
+ok: every result is valid
+9 checks, all passed

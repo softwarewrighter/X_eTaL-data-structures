@@ -124,6 +124,7 @@ and making the batches.
 | `ra:t_otal` of 128000 | 0.77 s |
 | `ra:t_otal` of 1024000 | 6.31 s |
 | 16000 single numbers added one at a time | 0.64 s |
+| `ra:s_how` of a batch of 4000 | 1.02 s |
 
 Almost all the time goes to lowest terms. Numbers' `g_cd` runs
 Euclid's algorithm item by item (`e_ach` of a recursive function),
@@ -131,7 +132,9 @@ about 10 microseconds an item. Euclid on the whole arrays at once,
 every pair taking a step at each round until all are done, measured
 about 12 times faster (1.17 s against 12.29 s for 128000 pairs); this
 library uses Numbers' `g_cd` (reuse before writing) and would gain
-that speed if Numbers adopted the whole-array form.
+that speed if Numbers adopted the whole-array form. `ra:s_how` is for
+reading: it joins the items' texts one at a time, reading one item a
+step, which is O(n^2) on today's X_eTaL (ask DS4).
 
 ## Demos
 

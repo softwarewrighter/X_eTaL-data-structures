@@ -1,0 +1,9 @@
+error[spans-zero]: o_ver: a divisor's interval holds 0
+  --> ../src/Interval.xtl:92:48
+   |
+92 |   '| r_/ 0 c_at r_avel (r <= 0.0) & s >= 0.0 ? "spans-zero" []S_IGNAL "o_ver: a divisor's interval holds 0"
+   |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-zero.xtl:4:2
+   |
+ 4 | (1 iv:m_ake 2) iv:o_ver -1 iv:m_ake 1
+   |  ------------------------------------ called from the program here

@@ -1,0 +1,15 @@
+l:m_ake : (Num a, Num b) => a -> b -> (Float, Float)
+l:p_oint : Num a => a -> (Float, Float)
+l:w_ithPercent : (Num a, Num b) => (a, b) -> (Float, Float)
+l:l_ow : (Float, Float) -> Float
+l:h_igh : (Float, Float) -> Float
+l:c_enter : (Float, Float) -> Float
+l:w_idth : (Float, Float) -> Float
+l:p_ercent : (Float, Float) -> Float
+l:p_lus : (Float, Float) -> (Float, Float) -> (Float, Float)
+l:m_inus : (Float, Float) -> (Float, Float) -> (Float, Float)
+l:t_imes : (Float, Float) -> (Float, Float) -> (Float, Float)
+l:o_ver : (Float, Float) -> (Float, Float) -> (Float, Float)
+l:c_ontains? : Truthy a => Float -> (Float, Float) -> a
+l:s_how : (Float, Float) -> Char
+l:v_alid? : (Float, Float) -> Int

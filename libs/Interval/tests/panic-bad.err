@@ -1,0 +1,9 @@
+error[bad-interval]: m_ake: a low bound is above its high bound
+  --> ../src/Interval.xtl:25:32
+   |
+25 |   '| r_/ 0 c_at r_avel l > h ? "bad-interval" []S_IGNAL f c_at ": a low bound is above its high bound"
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-bad.xtl:4:1
+   |
+ 4 | 1 2 3 iv:m_ake 2 1 4
+   | -------------------- called from the program here

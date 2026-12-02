@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Interval: a low bound above its high bound is error[bad-interval].
+"iv:" u_se< "Interval"
+1 2 3 iv:m_ake 2 1 4

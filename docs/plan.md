@@ -64,7 +64,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Module | Structures | Library | Status |
 | ------ | ---------- | ------- | ------ |
 | Abstractions | rational numbers (SICP 2.1.1) | Rational | live |
-| Abstractions | intervals (SICP 2.1.4) | Interval | planned |
+| Abstractions | intervals (SICP 2.1.4) | Interval | live |
 | Stacks | array-backed, persistent, minimum stack | Stack | live |
 | Queues | circular buffer (ring) | Ring | live |
 | Queues | two-stack persistent queue, deque | Queue, Deque | live (alg DS1) |
@@ -92,7 +92,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 Each saga is an agentrail saga (`agentrail status`); each step ends
 with the gate, docs, a commit to main and a push.
 
-- Saga 1, foundation (current): repository scaffold (pins, scripts,
+- Saga 1, foundation (done 2026-12-02, archived): repository scaffold (pins, scripts,
   gate, docs; done); Stack (done; measured: every push copies, ask
   DS3); the live site on GitHub Pages (done; moved forward at
   the user's request, so every later library lands on a working page);
@@ -108,10 +108,28 @@ with the gate, docs, a commit to main and a push.
   jumping, 1024000 cells in 2.81 s; one-cell changes O(n) until DS3
   and DS4, a native vector 2 to 3 times faster today), Rational (done:
   batches by the same functions; lowest terms by Numbers' g_cd, which
-  is item by item: a whole-array Euclid measured 12 times faster); then
-  Interval.
-- Saga 2, core structures: Prefix, Fenwick, SegmentTree, BitSet and
-  Bloom.
+  is item by item: a whole-array Euclid measured 12 times faster), Interval (done:
+  bounds as Float arrays, a batch at the speed of a few whole-array
+  operations, 8192000 products 5.43 s; the parallel-resistors demo).
+- Saga 2, core structures (next): the flat structures, each one
+  vector or a few, whose whole-array forms suit X_eTaL best. Steps:
+  1. Prefix: prefix sums and difference arrays (range sums and range
+     updates by scans), the baseline every range structure is
+     measured against.
+  2. Fenwick: a binary indexed tree over one vector (point update,
+     prefix query), built in one pass; its one-item updates measured
+     against DS3 and DS4, batch updates as one `a_mend`.
+  3. SegmentTree: a flat segment tree (1-origin heap layout, as
+     Heap) for range sums, minima and maxima, a sparse table for
+     static minima (whole-array doubling), the lazy form if the
+     measurements make it worth it.
+  4. BitSet: sets of 1 to n as Int words (X_eTaL-libraries' Bits for
+     the word operations), union, intersection, rank and select.
+  5. Bloom: a Bloom filter over a BitSet with k hashes, its measured
+     false-positive rate against the formula.
+  Each answers what X_eTaL-algorithms asks when its range-query
+  sagas file it; each page measures the batch form against one item
+  at a time.
 - Saga 3, trees and maps: BinaryTree, AVL, Trie, HashMap, LRU.
 - Saga 4, Rust: a Cargo workspace with independent Rust reference
   implementations, differential and property tests (proptest) that

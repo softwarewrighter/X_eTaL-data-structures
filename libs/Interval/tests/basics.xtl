@@ -1,0 +1,27 @@
+#!/usr/bin/env xetal
+# Interval: making intervals (bounds, points, a center and a percent),
+# the selectors, arithmetic on one interval and on a batch, dividing,
+# containment, the text form.
+"iv:" u_se< "Interval"
+a := 1 iv:m_ake 2
+a
+iv:s_how a
+b := -1 iv:m_ake 3
+iv:s_how a iv:p_lus b
+iv:s_how a iv:m_inus b
+iv:s_how a iv:t_imes b
+iv:s_how b iv:o_ver a
+iv:s_how a iv:m_inus a
+iv:s_how iv:p_oint 2.5
+r := iv:w_ithPercent (6.8, 10)
+iv:s_how r
+(iv:c_enter r) c_at (iv:w_idth r) c_at iv:p_ercent r
+# a batch: [0, 1] to [4, 5], each times [1, 2]
+c := ((r_ange 5) - 1) iv:m_ake r_ange 5
+iv:s_how c
+iv:s_how c iv:t_imes a
+(iv:l_ow c) c_at iv:h_igh c
+2.5 iv:c_ontains? c
+(1.0 1.5 2.0 2.5) iv:c_ontains? a
+iv:s_how (2 iv:m_ake 4) iv:o_ver -2 iv:m_ake -1
+(iv:v_alid? c) c_at (iv:v_alid? a iv:m_inus a) c_at iv:v_alid? (2.0, 1.0)
