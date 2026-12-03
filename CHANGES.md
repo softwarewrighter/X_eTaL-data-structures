@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
+## 2026-12-03
+
+- `chore` saga: archived step 10's recorded commit remapped to its rebased hash (93a6b28 to 8db1d7a), after rebasing onto the CLAUDE.md warnings rule; site/ builds and passes clippy with no warnings.
+
 ## 2026-12-02
 
 - 18:55 `build` Rust pinned at 1.100.1 in rust-toolchain.toml (with rustfmt, clippy and the wasm32 target; the user, as in X_eTaL), so every machine and agent builds and lints with one version. `just warnings` (scripts/check-warnings.sh) runs the two never-deferred checks, a warning-free `cargo build --all-targets` and `cargo clippy --all-targets --all-features -- -D warnings`, in every Cargo workspace or those named; `just toolchain-bump [VERSION]` (scripts/toolchain-bump.sh) moves the pin after `rustup update` and runs the check. docs/toolchain.md says how; CLAUDE.md points to it. `just warnings` passes at 1.100.1.
