@@ -12,7 +12,8 @@ archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
 ## 2026-12-03
 
-- `chore` saga: archived step 10's recorded commit remapped to its rebased hash (93a6b28 to 8db1d7a), after rebasing onto the CLAUDE.md warnings rule; site/ builds and passes clippy with no warnings.
+- `fix` scripts/check-warnings.sh: an empty skip list under `set -u` stopped it with `skip[@]: unbound variable` on macOS's bash 3.2, so `just warnings` failed before checking anything; the list is now expanded only when set. `just warnings` passes: site/, no warnings at rustc 1.100.1.
+- `chore` saga: archived step 10's recorded commit remapped to its rebased hash (93a6b28 to 8db1d7a, then 5012977 after a second rebase onto the toolchain pin), after rebasing onto the CLAUDE.md warnings rule; site/ builds and passes clippy with no warnings.
 
 ## 2026-12-02
 
