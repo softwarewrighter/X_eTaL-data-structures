@@ -399,6 +399,8 @@ Read before working:
 - `docs/plan.md` -- architecture decisions (A1-A12), the catalog, the
   saga roadmap
 - `docs/xetal-asks.md` -- what the data structures need from X_eTaL
+- `docs/xetal-libraries-asks.md` -- what the data structures need
+  from X_eTaL-libraries
 - `docs/X_eTaL-algorithms-asks.md` -- what X_eTaL-algorithms (which
   depends on this repository, never the reverse) needs from it; its
   contract (C1-C10) is in that repository's
@@ -433,7 +435,10 @@ Read before working:
    (`scripts/libs.py check`).
 3. Reuse before writing (plan A3): X_eTaL-libraries is on `XETAL_PATH`
    after this repository's libraries (`scripts/xt`); import what it
-   has (Numbers, Check, Sets, Graphs, Bits, ...), never copy it.
+   has (Numbers, Check, Sets, Graphs, Bits, ...), never copy it. When
+   what it has is too slow or missing, write the needed form as a
+   private `h:` helper and ask for it in `docs/xetal-libraries-asks.md`
+   (Rational's whole-array gcd, XL1; decided with the user 2026-12-04).
 4. Implementations and text are original (plan A10): DSA Studio
    (AGPL) and SICP are references for ideas only, cited on each page;
    never copy code or text from differently licensed sources.

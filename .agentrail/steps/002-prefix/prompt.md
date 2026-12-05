@@ -1,0 +1,1 @@
+libs/Prefix: prefix sums and difference arrays (range sums and range updates by scans), the baseline every range structure is measured against. Library layout per CLAUDE.md rule 1: tests (basics, laws, panics, types), demo(s), docs page with measured costs (batch vs one item at a time), README catalog, site GROUPS, CHANGES, plan. End-of-step checklist in CLAUDE.md.

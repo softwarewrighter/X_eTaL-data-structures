@@ -1,0 +1,1 @@
+libs/Bloom: a Bloom filter over a BitSet with k hashes, its measured false-positive rate against the formula. Full library layout, tests, demo, page, site, docs. Final step of saga 2: complete with --done and archive. End-of-step checklist in CLAUDE.md.

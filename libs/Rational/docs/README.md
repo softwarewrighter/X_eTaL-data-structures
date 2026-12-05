@@ -12,7 +12,8 @@ once.
 Put each library's `src/` directory on `XETAL_PATH` (`just path`
 prints them; see the [README](../../../README.md)); `ra:` is the
 recommended alias. Rational imports X_eTaL-libraries' Numbers for the
-greatest common divisor and least common multiple.
+least common multiple; its greatest common divisor is a private
+whole-array copy (below, Costs).
 
 ## The idea
 
@@ -117,22 +118,28 @@ and making the batches.
 
 | Work | Time |
 | ---- | ---- |
-| `a ra:p_lus b`, batches of 16000 | 0.46 s |
-| `a ra:p_lus b`, batches of 128000 | 2.76 s |
-| `a ra:p_lus b`, batches of 1024000 | 22.09 s |
-| `ra:t_otal` of 16000 | 0.39 s |
-| `ra:t_otal` of 128000 | 0.77 s |
-| `ra:t_otal` of 1024000 | 6.31 s |
-| 16000 single numbers added one at a time | 0.64 s |
-| `ra:s_how` of a batch of 4000 | 1.02 s |
+| `a ra:p_lus b`, batches of 16000 | 0.17 s |
+| `a ra:p_lus b`, batches of 128000 | 0.56 s |
+| `a ra:p_lus b`, batches of 1024000 | 4.01 s |
+| `ra:t_otal` of 16000 | 0.14 s |
+| `ra:t_otal` of 128000 | 0.22 s |
+| `ra:t_otal` of 1024000 | 1.13 s |
+| 16000 single numbers added one at a time | 0.87 s |
+| `ra:s_how` of a batch of 4000 | 1.04 s |
 
-Almost all the time goes to lowest terms. Numbers' `g_cd` runs
-Euclid's algorithm item by item (`e_ach` of a recursive function),
-about 10 microseconds an item. Euclid on the whole arrays at once,
-every pair taking a step at each round until all are done, measured
-about 12 times faster (1.17 s against 12.29 s for 128000 pairs); this
-library uses Numbers' `g_cd` (reuse before writing) and would gain
-that speed if Numbers adopted the whole-array form. `ra:s_how` is for
+Most of the time goes to lowest terms, a gcd for every result.
+X_eTaL-libraries' Numbers `g_cd` runs Euclid's algorithm one pair at a
+time (`e_ach` of a recursive function), so Rational keeps a private
+copy that runs it on the whole arrays: each round, every unfinished
+pair takes one step and the finished ones drop out, so a round costs
+the pairs still going. With Numbers' `g_cd`, `ra:p_lus` of 1024000
+took 20.75 s and `ra:t_otal` of 1024000 3.52 s. Adopting the
+whole-array form in Numbers is ask XL1
+([`docs/xetal-libraries-asks.md`](../../../docs/xetal-libraries-asks.md));
+when it lands, Rational imports it again. A single number uses
+Euclid's plain recursion, which is faster for one pair, but its shape
+handling makes one-at-a-time work about a third slower than with
+Numbers' `g_cd` (0.87 s against 0.67 s for 16000). `ra:s_how` is for
 reading: it joins the items' texts one at a time, reading one item a
 step, which is O(n^2) on today's X_eTaL (ask DS4).
 

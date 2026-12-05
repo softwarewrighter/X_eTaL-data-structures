@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
+## 2026-12-05
+
+- `lib` Rational: lowest terms by a private whole-array Euclid (`h:g_cd`, `h:e_uclid`: every unfinished pair takes a step each round and finished pairs drop out; `h:p_air` for a single number) instead of X_eTaL-libraries' Numbers `g_cd`, which runs Euclid one pair at a time through `e_ach` (the user, 2026-12-04: a private copy for now, and an ask). Measured, best of two: `p_lus` of 1024000 20.75 s to 4.01 s, `t_otal` of 1024000 3.52 s to 1.13 s; 16000 single adds 0.67 s to 0.87 s (shape handling). Baselines unchanged. New docs/xetal-libraries-asks.md with ask XL1 (Numbers' g_cd on whole arrays, repro and measurements); plan open question 2 recorded as decided, A3 and CLAUDE.md rule 3 say how a too-slow import is handled; Rational's page re-measured. Saga 2 (`core`) started: Rational's gcd, then Prefix, Fenwick, SegmentTree, BitSet, Bloom.
+
 ## 2026-12-03
 
 - `fix` scripts/check-warnings.sh: an empty skip list under `set -u` stopped it with `skip[@]: unbound variable` on macOS's bash 3.2, so `just warnings` failed before checking anything; the list is now expanded only when set. `just warnings` passes: site/, no warnings at rustc 1.100.1.

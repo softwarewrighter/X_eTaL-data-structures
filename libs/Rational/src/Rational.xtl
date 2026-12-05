@@ -13,8 +13,8 @@
 ## and the selectors n_umer and d_enom know this; everything else goes
 ## through them. Numerators and denominators are X_eTaL's 64-bit Ints,
 ## so a result (or a product of denominators on the way) past about
-## 9.2e18 is an overflow error. The gcd comes
-## from X_eTaL-libraries' Numbers.
+## 9.2e18 is an overflow error. The gcd is private (h:g_cd, whole
+## arrays); the lcm in t_otal comes from X_eTaL-libraries' Numbers.
 
 "nu:" u_se< "Numbers"
 
@@ -29,7 +29,7 @@ h:r_at := { (n, d) -> _ := { _u -> 1 ? n; 1 ? d; t_ally n }; (n, d) }
 ## is 0.
 h:n_orm := { (n, d, f) ->
   '| r_/ 0 c_at r_avel d = 0 ? "zero-denominator" []S_IGNAL f c_at ": a denominator is 0"
-  g := n nu:g_cd d
+  g := h:g_cd (n, d)
   s := 1 - 2 * d < 0
   h:r_at ((s * n) d_iv g, (s * d) d_iv g)
 }
@@ -42,6 +42,37 @@ h:j_oin := { (n, d, i) ->
   t := h:o_ne (i s_elect n, i s_elect d)
   i = t_ally n ? t
   t c_at " " c_at h:j_oin (n, d, i + 1)
+}
+
+## h:g_cd (a, b): the greatest common divisors, item by item (a single
+## number pairs with every item), by Euclid's algorithm on the whole
+## arrays at once (h:e_uclid), or on the one pair of a single number
+## (h:p_air, which is faster for one). X_eTaL-libraries' Numbers g_cd runs
+## Euclid one pair at a time through e_ach; this private copy is asked
+## for there (docs/xetal-libraries-asks.md, XL1).
+h:g_cd := { (a, b) ->
+  x := r_avel a + 0 * b
+  y := r_avel b + 0 * a
+  w := s_hape a + 0 * b
+  1 = t_ally x ? w r_eshape (f_irst x) h:p_air f_irst y
+  w r_eshape h:e_uclid (x, y, 0 * x, r_ange t_ally x)
+}
+
+## a h:p_air b: the gcd of two numbers, Euclid's algorithm one step at
+## a time.
+h:p_air := { a b -> b = 0 ? a_bs a; b h:p_air a m_od b }
+
+## h:e_uclid (a, b, g, i): g with the gcd of each pair (a, b) written at
+## its position in i: each round the pairs whose b is 0 are done (their
+## gcd is a's size), and every other pair takes one step, (b, a mod b),
+## so a round costs the pairs still going, not the whole batch.
+h:e_uclid := { (a, b, g, i) ->
+  0 = t_ally i ? g
+  z := b = 0
+  d := w_here z
+  r := w_here 0 = z
+  c := r s_elect b
+  h:e_uclid (c, (r s_elect a) m_od c, g a_mend (d s_elect i, a_bs d s_elect a), r s_elect i)
 }
 
 ### Constructors and selectors
@@ -139,5 +170,5 @@ l:v_alid? := { r ->
   (n, d) := h:r_at r
   0 = (s_hape n) m_atch s_hape d ? 0
   0 = '& r_/ 1 c_at r_avel d > 0 ? 0
-  '& r_/ 1 c_at r_avel 1 = n nu:g_cd d
+  '& r_/ 1 c_at r_avel 1 = h:g_cd (n, d)
 }

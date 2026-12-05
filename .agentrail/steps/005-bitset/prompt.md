@@ -1,0 +1,1 @@
+libs/BitSet: sets of 1 to n as Int words (X_eTaL-libraries' Bits for word operations), union, intersection, rank and select. Full library layout, tests, demo, page, site, docs. End-of-step checklist in CLAUDE.md.

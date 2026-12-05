@@ -172,6 +172,8 @@ demo.
   catalog, the roadmap
 - [`docs/xetal-asks.md`](docs/xetal-asks.md) -- features and fixes the
   data structures need from X_eTaL
+- [`docs/xetal-libraries-asks.md`](docs/xetal-libraries-asks.md) --
+  what they need from X_eTaL-libraries
 - [`docs/X_eTaL-algorithms-asks.md`](docs/X_eTaL-algorithms-asks.md) --
   what [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms),
   which builds on these libraries, needs from them

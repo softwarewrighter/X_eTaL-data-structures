@@ -43,7 +43,7 @@ set saga 1's order.
 | - | -------- |
 | A1 | X_eTaL is the implementation language. Each structure is a library, `libs/<Name>/`, laid out exactly as X_eTaL-libraries lays out its libraries: `src/<Name>.xtl` (and `.xtlm` where a macro earns its place), `tests/` (reg-rs baselines: `types.rgt` pins the exports' types, one baseline per test program, `demo-D.rgt` per demo), `docs/README.md` (the reference page), `demos/` and a short `README.md`. The scripts are X_eTaL-libraries' scripts, adapted. |
 | A2 | X_eTaL is used only at the commit in `XETAL_COMMIT` (`../X_eTaL/docs/vendoring.md`): `just xetal` clones it into `work/xetal/` and links `bin/xetal`. X_eTaL-libraries is used only at `LIBRARIES_COMMIT`, cloned into `work/libraries/`. Both are moved only at a saga start or when an ask lands, in a commit of their own, with every baseline re-run. Pins at the start: X_eTaL bee71d5 (2026-11-27; newer than X_eTaL-libraries' 8c49bd8 because it has `a_mend`, functional amend, which heaps, rings, union-find and Fenwick trees need; the ten sibling libraries this repository imports were re-run at bee71d5, every baseline identical) and X_eTaL-libraries c7e812e. |
-| A3 | Reuse before writing: `scripts/xt` puts this repository's `libs/*/src` on `XETAL_PATH` first, then X_eTaL-libraries'. What exists there is imported, not rewritten (Numbers' `g_cd`, Check's test reports, Sets' vector sets, Graphs' adjacency matrices, Bits). A library here never takes a sibling library's name (`scripts/libs.py check` fails on it), since it would shadow it. |
+| A3 | Reuse before writing: `scripts/xt` puts this repository's `libs/*/src` on `XETAL_PATH` first, then X_eTaL-libraries'. What exists there is imported, not rewritten (Numbers' `l_cm`, Check's test reports, Sets' vector sets, Graphs' adjacency matrices, Bits). A library here never takes a sibling library's name (`scripts/libs.py check` fails on it), since it would shadow it. |
 | A4 | Values are immutable (X_eTaL M1), so every operation returns a new structure and every structure is persistent by construction: undo is keeping the old value. A structure is one array when its parts share a type, and a tuple of arrays when they do not (X_eTaL's adt.md: a tuple is justified for one state of parts of different types). Links are indices, 1-origin, with 0 as the null link. |
 | A5 | API conventions, X_eTaL's own: data last, control first (`x st:p_ush s`, like `2 t_ake v`); one or two arguments curried, three or more as a tuple (lang-choices 16); predicates end in `?`; a library exports `v_alid?`, its invariant as a Bool, so tests and demos can check it after every operation; a misuse (pop of an empty stack) stops with an error of the library's own, `[]S_IGNAL` with a code such as `empty-stack`. Generic where the language allows: rank-erased types make most operations work on any element type, and on rows (a stack of vectors is a matrix). |
 | A6 | Testing: every library has types, test programs, demos and error cases as reg-rs baselines; laws (algebraic contracts such as `p_op p_ush x s` gives back `(s, x)`) are written as Check reports (`ch:t_est`), one line per law, so a broken law shows in the baseline as a FAIL line, which the test script refuses. Representation-independent contract tests run the same laws against each representation of an abstract type. Rust differential and property tests come with the Rust workspace (saga 4). |
@@ -107,12 +107,15 @@ with the gate, docs, a commit to main and a push.
   index arrays, every cell in use or free, list order by pointer
   jumping, 1024000 cells in 2.81 s; one-cell changes O(n) until DS3
   and DS4, a native vector 2 to 3 times faster today), Rational (done:
-  batches by the same functions; lowest terms by Numbers' g_cd, which
-  is item by item: a whole-array Euclid measured 12 times faster), Interval (done:
+  batches by the same functions; lowest terms by a private
+  whole-array Euclid, 5 times faster than Numbers' item-by-item g_cd
+  for p_lus of 1024000, asked of X_eTaL-libraries as XL1), Interval (done:
   bounds as Float arrays, a batch at the speed of a few whole-array
   operations, 8192000 products 5.43 s; the parallel-resistors demo).
-- Saga 2, core structures (next): the flat structures, each one
-  vector or a few, whose whole-array forms suit X_eTaL best. Steps:
+- Saga 2, core structures (active, saga `core`, from 2026-12-04):
+  the flat structures, each one vector or a few, whose whole-array
+  forms suit X_eTaL best. Steps (the saga's numbering is one more: its
+  step 1 was Rational's private gcd, done 2026-12-04):
   1. Prefix: prefix sums and difference arrays (range sums and range
      updates by scans), the baseline every range structure is
      measured against.
@@ -171,14 +174,12 @@ with the gate, docs, a commit to main and a push.
   under a number of its own. DS3/X1 is one combined ask only because
   both repositories had filed it independently; a second filing of
   DS4 would be a duplicate for X_eTaL to merge.
+- 2026-12-04: a whole-array gcd (was open question 2). Rational keeps
+  a private whole-array Euclid for now, and adopting it in Numbers is
+  asked of X_eTaL-libraries in the new `docs/xetal-libraries-asks.md`
+  (XL1); Rational imports Numbers' `g_cd` again once it lands.
 
 ## Open questions for the user
 
 1. Site before breadth: the site was moved into saga 1 (after the
    first library) so that a live page exists early. Keep it there?
-2. A whole-array gcd: Rational's lowest terms use X_eTaL-libraries'
-   Numbers `g_cd` (plan A3), which runs Euclid item by item through
-   `e_ach`. Euclid on the whole arrays at once measured 12 times faster
-   (128000 pairs: 1.17 s against 12.29 s). Ask X_eTaL-libraries to
-   adopt the whole-array form in Numbers (this repository has no asks
-   file for it yet), or write it here as a private helper?

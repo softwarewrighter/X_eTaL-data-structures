@@ -1,0 +1,1 @@
+libs/Fenwick: binary indexed tree over one vector (point update, prefix query), built in one pass; one-item updates measured against DS3 and DS4, batch updates as one a_mend. Full library layout, tests, demo, page, site, docs. End-of-step checklist in CLAUDE.md.

@@ -1,0 +1,1 @@
+libs/SegmentTree: flat segment tree (1-origin heap layout, as Heap) for range sums, minima and maxima; a sparse table for static minima (whole-array doubling); the lazy form if measurements make it worth it. Full library layout, tests, demo, page, site, docs. End-of-step checklist in CLAUDE.md.
