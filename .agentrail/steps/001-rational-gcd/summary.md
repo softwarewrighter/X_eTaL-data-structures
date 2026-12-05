@@ -1,0 +1,1 @@
+Rational lowest terms by a private whole-array Euclid (compacting rounds; plain recursion for one pair): p_lus 1024000 20.75s->4.01s, t_otal 3.52s->1.13s, single adds 0.67->0.87s. New docs/xetal-libraries-asks.md with XL1 (Numbers g_cd on whole arrays). Plan question 2 decided; CLAUDE rule 3 and A3 updated; Rational page re-measured. Gate ok.

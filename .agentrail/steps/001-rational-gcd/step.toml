@@ -1,8 +1,9 @@
 number = 1
 slug = "rational-gcd"
-status = "in-progress"
+status = "completed"
 description = "Rational: replace nu:g_cd (item by item through e_ach) with a private whole-a..."
 role = "production"
 context_files = []
 created_at = "2026-12-04T17:21:40"
-commits = []
+completed_at = "2026-12-05T09:00:06"
+commits = ["593dbb3d2f5b1243115de26cd0bd758378643ee4"]
