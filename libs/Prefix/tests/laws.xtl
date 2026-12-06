@@ -1,0 +1,45 @@
+#!/usr/bin/env xetal
+# Prefix's laws on 60 items (some negative) and 200 runs: i_tems and
+# m_ake, d_ifferences and f_romDifferences undo each other; s_um agrees
+# with adding the items of each run directly; a run's sum splits at any
+# point; p_refix and t_otal are runs from 1; a_ddRanges agrees with
+# adding each update to its run directly, in any order and in any
+# split into batches (a single update too); s_earch agrees with counting the prefix sums
+# below each target; Floats too; every table is valid.
+"px:" u_se< "Prefix"
+"ch:" u_se< "Check"
+n := 60
+k := r_ange n
+v := ((k * 7) m_od 11) - 3
+p := px:m_ake v
+q := r_ange 200
+i := 1 + (q * 13) m_od n
+j := (i - 1) + (q * 7) m_od (n + 2) - i
+## u:m_ask (i, j): a row for each run, 1 at the items i to j.
+u:m_ask := { (i, j) ->
+  cs := ((t_ally i) c_at n) r_eshape k
+  lo := 2 1 t_ranspose (n c_at t_ally i) r_eshape i
+  hi := 2 1 t_ranspose (n c_at t_ally j) r_eshape j
+  0 + (cs >= lo) & cs <= hi
+}
+## u:n_aive (i, j, v): each run's sum, adding its items directly.
+u:n_aive := { (i, j, v) -> '+ r_/_2 (u:m_ask (i, j)) * ((t_ally i) c_at n) r_eshape v }
+c1 := "i_tems and m_ake, differences and running sums undo each other" ch:t_est ((px:i_tems p) ch:i_s v) ch:a_nd ((px:f_romDifferences px:d_ifferences v) ch:i_s v) ch:a_nd (px:d_ifferences px:f_romDifferences v) ch:i_s v
+c2 := "s_um agrees with adding each run's items" ch:t_est ((i, j) px:s_um p) ch:i_s u:n_aive (i, j, v)
+m := (i - 1) + ((j + 1) - i) d_iv 2
+c3 := "a run's sum splits at any point" ch:t_est ((i, j) px:s_um p) ch:i_s ((i, m) px:s_um p) + (m + 1, j) px:s_um p
+c4 := "p_refix and t_otal are runs from 1; empty runs are 0" ch:t_est ((j px:p_refix p) ch:i_s (1, j) px:s_um p) ch:a_nd ((px:t_otal p) ch:i_s n px:p_refix p) ch:a_nd ((i, i - 1) px:s_um p) ch:i_s 0 * i
+x := ((q * 5) m_od 9) - 4
+w := '+ r_/_1 (u:m_ask (i, j)) * 2 1 t_ranspose (n c_at t_ally x) r_eshape x
+c5 := "a_ddRanges agrees with adding each update to its run" ch:t_est ((i, j, x) px:a_ddRanges v) ch:i_s v + w
+h := 100
+c6 := "a_ddRanges in any order, in two batches, and one update then the rest" ch:t_est ((((r_ev i, r_ev j, r_ev x) px:a_ddRanges v) ch:i_s v + w) ch:a_nd ((h d_rop i, h d_rop j, h d_rop x) px:a_ddRanges (h t_ake i, h t_ake j, h t_ake x) px:a_ddRanges v) ch:i_s v + w) ch:a_nd ((1 d_rop i, 1 d_rop j, 1 d_rop x) px:a_ddRanges (f_irst i, f_irst j, f_irst x) px:a_ddRanges v) ch:i_s v + w
+u := (k * 5) m_od 4
+r := px:m_ake u
+t := (r_ange 3 + px:t_otal r) - 2
+c7 := "s_earch counts the prefix sums below each target" ch:t_est (t px:s_earch r) ch:i_s '+ r_/_2 0 + (((t_ally t) c_at n + 1) r_eshape r) < 2 1 t_ranspose ((n + 1) c_at t_ally t) r_eshape t
+f := (f_loat v) / 8.0
+g := px:m_ake f
+c8 := "Floats: s_um and a_ddRanges agree with adding directly" ch:t_est (((i, j) px:s_um g) ch:n_ear '+ r_/_2 (f_loat u:m_ask (i, j)) * ((t_ally i) c_at n) r_eshape f) ch:a_nd ((i, j, 0.5) px:a_ddRanges f) ch:n_ear f + 0.5 * f_loat '+ r_/_1 u:m_ask (i, j)
+c9 := "every table is valid" ch:t_est ch:t_rue (px:v_alid? p) & (px:v_alid? r) & (px:v_alid? g) & px:v_alid? px:m_ake (i, j, x) px:a_ddRanges v
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9

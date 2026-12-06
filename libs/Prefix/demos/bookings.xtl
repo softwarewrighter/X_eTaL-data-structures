@@ -1,0 +1,25 @@
+#!/usr/bin/env xetal
+# A small hotel's two weeks. Each booking holds a room from its first
+# night to its last; adding 1 to those nights for every booking at once
+# (a difference array, a_ddRanges) gives the rooms taken each night,
+# and a prefix table of the nightly prices gives what each stay costs
+# by one subtraction (s_um). Run with "just demo Prefix bookings".
+"px:" u_se< "Prefix"
+nights := 14
+first := 1 2 2 3 5 6 6 7 9 10 11 12
+last := 3 4 6 3 9 7 12 8 13 10 14 14
+taken := (first, last, 1) px:a_ddRanges nights r_eshape 0
+# rooms taken, night by night
+taken
+# the busiest night and how many rooms it needs
+peak := 'm_ax r_/ taken
+(f_irst w_here taken = peak) c_at peak
+# room nights sold: the bookings' lengths add up to the nightly counts
+('+ r_/ (last - first) + 1) c_at '+ r_/ taken
+# prices: 80 a night, 120 on Fridays and Saturdays (nights 5, 6, 12, 13)
+price := 80 + 40 * (r_ange nights) m_ember? 5 6 12 13
+p := px:m_ake price
+# each stay's cost, all at once
+(first, last) px:s_um p
+# and the takings, which are also the sum of rooms times price
+('+ r_/ (first, last) px:s_um p) c_at '+ r_/ taken * price

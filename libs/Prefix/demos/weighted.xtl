@@ -1,0 +1,18 @@
+#!/usr/bin/env xetal
+# Choosing items in proportion to their weights: lay the weights end to
+# end (a prefix table) and pick the item whose stretch holds a target
+# between 0 and the total (s_earch, a binary search). Twenty targets
+# spread evenly over the total pick each item about as often as its
+# share of the weight; a random target would pick it with exactly that
+# probability. Run with "just demo Prefix weighted".
+"px:" u_se< "Prefix"
+weights := 1.0 4.0 2.0 0.0 3.0
+p := px:m_ake weights
+p
+# twenty targets, the middles of twenty equal parts of the total
+t := ((f_loat r_ange 20) - 0.5) * (px:t_otal p) / 20.0
+picks := t px:s_earch p
+picks
+# how often each item was picked, against weight / total * 20
+'{ c := _r; '+ r_/ 0 + picks = c } e_ach r_ange 5
+20.0 * weights / px:t_otal p

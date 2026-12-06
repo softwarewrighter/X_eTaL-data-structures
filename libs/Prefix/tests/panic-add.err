@@ -1,0 +1,9 @@
+error[bad-range]: a_ddRanges: a run must lie within the 5 items, from i to j with 1 <= i <= j + 1
+  --> ../src/Prefix.xtl:24:28
+   |
+24 |   '| r_/ 0 c_at r_avel b ? "bad-range" []S_IGNAL f c_at ": a run must lie within the " c_at (f_ormat n) c_at " items, from i to j with 1 <= i <= j + 1"
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-add.xtl:5:1
+   |
+ 5 | (1 4, 3 2, 7) px:a_ddRanges 0 0 0 0 0
+   | ------------------------------------- called from the program here

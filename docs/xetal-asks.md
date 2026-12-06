@@ -55,6 +55,7 @@ Not asked for, by this policy (with what is used instead):
 | - | ------ | ---- | --- | --------- | ---------- |
 | DS3 | open, a priority; one ask with X_eTaL-algorithms' X1 (the same text in both files, below) | speed | Reuse an array's storage when nothing else holds it, for `a_mend` and for extending by `c_at`: today each copies the whole array, so a push or one amend is O(n) and a structure built by n of them O(n^2). A runtime optimization, not a language change: values stay immutable, aliases and old versions are unchanged | Stack (every push), Queue, Deque, Ring, Heap, UnionFind, Fenwick, IndexedList | batch operations where an algorithm allows (`st:p_ushAll`: one copy for many items); each page states the measured cost |
 | DS4 | open (X_eTaL-algorithms cites it, not filed twice) | speed (bug?) | Reading one item costs the whole array: `i s_elect v` and `f_irst v` on a stored vector (built by `a_mend`, `c_at`, `g_rade`, arithmetic, ...) take time proportional to its length (only range-like vectors such as `r_ange n` do not), so every O(log n) or O(1) read in a loop is O(n) | Heap (two key reads a level of a pop), UnionFind (a read a step up a path), GraphCSR (each `n_eighbors` reads the offsets and selects from the targets), IndexedList (each link followed reads the links), and every library that reads in a loop | none found: reading through a view is slower; batch reads into one vector selection where an algorithm allows; each page states the measured cost |
+| DS5 | open | speed | A scan of Floats takes O(n^2): `'+ s_\ f_loat r_ange n` takes 0.73 s at n = 2000 and 56 s at 16000 (Ints: 0.18 s at 16000), apparently every running sum computed as its own reduce (reduce folds from the right, and Float addition is not associative) | Prefix (prefix tables and difference arrays of Floats), and every library or algorithm with a running sum of Floats | running sums by doubling (Hillis and Steele, log2 n rounds of whole-array additions; 1024000 Floats in about 1 s); used for Ints too, which scan in O(n) but not much faster |
 | DS2 | landed (bee71d5, X_eTaL G3) | feature | Functional update (amend): an array with items at given positions replaced | Ring, Heap, UnionFind, Fenwick, IndexedList | none needed: `a_mend` (pinned bee71d5) |
 | DS1 | dropped (2026-11-28, by the policy above) | feature | Recursive types, so a SICP cons list of nested pairs could be built to any depth | (ConsList, no longer planned) | index arrays: IndexedList is the SICP list, with `c_ons`, `c_ar`, `c_dr` over `(values, links, head, free)` |
 
@@ -196,6 +197,46 @@ X_eTaL-algorithms' textbook loops read the same way; it cites DS4
 rather than filing it again (decided with the user, 2026-12-01). DS3
 and X1 became one combined ask only because both repositories had
 already filed it independently.
+
+### DS5: a scan of Floats takes O(n^2)
+
+Found building Prefix, 2026-12-05, on bcdd353 (natively, `xetal run`,
+starting xetal included):
+
+```
+k := r_ange 16000
+f_irst -1 t_ake '+ s_\ f_loat k m_od 7
+```
+
+| `'+ s_\` of | n | time |
+| ------------ | - | ---- |
+| Floats | 1000 | 0.30 s |
+| Floats | 2000 | 0.73 s |
+| Floats | 4000 | 3.97 s |
+| Floats | 8000 | 16.30 s |
+| Floats | 16000 | 56.22 s |
+| Ints | 16000 | 0.18 s |
+| Ints | 1024000 | 0.45 s |
+
+Doubling n multiplies the time by about four for Floats, and Ints
+stay linear. A guess for X_eTaL to confirm: the reference defines a
+scan as every running reduce, and a reduce folds from the right
+(`'- r_/ 1 2 3` is 1 - (2 - 3)), so for an operation that is not
+associative (Float addition, by rounding) each running result is a
+fold of its own, O(n) each; Int addition is associative, so the scan
+can accumulate. Expected: a scan of Floats in O(n), for example by
+accumulating left to right for `+` and `*` (equal to the right fold up
+to rounding) or by a scan whose order is documented as left to right.
+Which of those is X_eTaL's choice: the ask is only that a running sum
+of Floats not be quadratic.
+
+Workaround: Prefix's running sums are by doubling (Hillis and Steele):
+log2 n rounds, each adding to every item the one d places before it,
+all whole-array operations; 1024000 Floats in about 1 s. Its rounding
+differs from both folds (it adds in a tree), which the laws allow for
+(`ch:n_ear`). It is used for Ints too, where it is about twice as slow
+as `'+ s_\` (0.88 s against 0.45 s for 1024000) but keeps one code
+path for both.
 
 ### DS2: amend (landed)
 

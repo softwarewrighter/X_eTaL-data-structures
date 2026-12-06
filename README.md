@@ -64,10 +64,10 @@ Interpretation of Computer Programs*, and APL's whole-array thinking.
 | [GraphCSR](libs/GraphCSR/README.md) | `gr:` | directed graphs in compressed sparse row form from edge lists, with weights, reverse and the adjacency matrix; demos: degrees by a scan, a road map searched breadth first | live |
 | [Rational](libs/Rational/README.md) | `ra:` | exact rational numbers in lowest terms, one number or a whole batch at once, SICP's abstraction barrier; demos: Egyptian fractions, continued fractions | live |
 | [Interval](libs/Interval/README.md) | `iv:` | interval arithmetic on Float bounds, one interval or a whole batch at once; demo: resistors in parallel, where equal formulas give different intervals | live |
+| [Prefix](libs/Prefix/README.md) | `px:` | prefix sums and difference arrays: range sums by one subtraction, a batch of range updates in one pass, searching a running total; demos: a hotel's bookings, weighted choice | live |
 
-Next: prefix sums, Fenwick and segment trees, bit sets and Bloom
-filters. The full catalog,
-with what is planned, is in [`docs/plan.md`](docs/plan.md).
+Next: Fenwick and segment trees, bit sets and Bloom filters. The
+full catalog, with what is planned, is in [`docs/plan.md`](docs/plan.md).
 
 Libraries here build on
 [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries)

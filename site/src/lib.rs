@@ -70,6 +70,7 @@ pub const GROUPS: &[(&str, &[&str])] = &[
     ("Disjoint sets", &["UnionFind"]),
     ("Graphs", &["GraphCSR"]),
     ("Abstractions", &["Rational", "Interval"]),
+    ("Range queries", &["Prefix"]),
 ];
 
 /// A program after macro expansion, as `xetal expand` gives it (the

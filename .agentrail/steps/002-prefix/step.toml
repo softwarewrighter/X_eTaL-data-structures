@@ -1,6 +1,6 @@
 number = 2
 slug = "prefix"
-status = "pending"
+status = "in-progress"
 description = "libs/Prefix: prefix sums and difference arrays (range sums and range updates ..."
 role = "production"
 context_files = []

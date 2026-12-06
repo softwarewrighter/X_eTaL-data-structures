@@ -1,0 +1,10 @@
+ok: i_tems and m_ake, differences and running sums undo each other
+ok: s_um agrees with adding each run's items
+ok: a run's sum splits at any point
+ok: p_refix and t_otal are runs from 1; empty runs are 0
+ok: a_ddRanges agrees with adding each update to its run
+ok: a_ddRanges in any order, in two batches, and one update then the rest
+ok: s_earch counts the prefix sums below each target
+ok: Floats: s_um and a_ddRanges agree with adding directly
+ok: every table is valid
+9 checks, all passed

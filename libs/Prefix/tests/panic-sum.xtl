@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Prefix: a run past the last item is error[bad-range].
+"px:" u_se< "Prefix"
+(2, 9) px:s_um px:m_ake 3 1 4 1 5

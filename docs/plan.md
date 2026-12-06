@@ -72,7 +72,7 @@ libraries. Status: `planned`, `live` (library, tests, page), `deferred`
 | Lists | procedural pairs (SICP 2.1.3) | in Abstractions lessons | planned |
 | Heaps | binary heap priority queue (d-ary later) | Heap | live (alg DS2) |
 | Disjoint sets | union-find, ranked, path compression | UnionFind | live (alg DS3) |
-| Range | prefix sums, difference arrays | Prefix | planned |
+| Range | prefix sums, difference arrays | Prefix | live |
 | Range | Fenwick tree | Fenwick | planned |
 | Range | segment tree, lazy segment tree, sparse table | SegmentTree | planned |
 | Bit structures | bit vector, bitset, Bloom filter | BitSet, Bloom | planned |
@@ -118,7 +118,10 @@ with the gate, docs, a commit to main and a push.
   step 1 was Rational's private gcd, done 2026-12-04):
   1. Prefix: prefix sums and difference arrays (range sums and range
      updates by scans), the baseline every range structure is
-     measured against.
+     measured against. Done 2026-12-05: running sums by doubling,
+     since a Float scan is O(n^2) (ask DS5); 1024000 range sums
+     1.66 s and range updates 4.72 s as batches; one update at a
+     time O(n) each, which is what Fenwick improves on.
   2. Fenwick: a binary indexed tree over one vector (point update,
      prefix query), built in one pass; its one-item updates measured
      against DS3 and DS4, batch updates as one `a_mend`.

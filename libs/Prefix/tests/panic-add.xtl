@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Prefix: a run that ends before it starts (other than the empty run)
+# is error[bad-range] in a_ddRanges.
+"px:" u_se< "Prefix"
+(1 4, 3 2, 7) px:a_ddRanges 0 0 0 0 0

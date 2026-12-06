@@ -1,0 +1,11 @@
+l:m_ake : Num a => a -> a
+l:i_tems : Num a => a -> a
+l:l_ength : a -> Int
+l:t_otal : a -> a
+l:p_refix : Int -> a -> a
+l:s_um : Num a => (Int, Int) -> a -> a
+l:s_earch : Ord a => a -> a -> Int
+l:d_ifferences : Num a => a -> a
+l:f_romDifferences : Num a => a -> a
+l:a_ddRanges : Num a => (Int, Int, a) -> a -> a
+l:v_alid? : Num a => a -> Int

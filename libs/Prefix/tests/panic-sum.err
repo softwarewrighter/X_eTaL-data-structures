@@ -1,0 +1,9 @@
+error[bad-range]: s_um: a run must lie within the 5 items, from i to j with 1 <= i <= j + 1
+  --> ../src/Prefix.xtl:24:28
+   |
+24 |   '| r_/ 0 c_at r_avel b ? "bad-range" []S_IGNAL f c_at ": a run must lie within the " c_at (f_ormat n) c_at " items, from i to j with 1 <= i <= j + 1"
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-sum.xtl:4:1
+   |
+ 4 | (2, 9) px:s_um px:m_ake 3 1 4 1 5
+   | --------------------------------- called from the program here

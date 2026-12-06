@@ -1,0 +1,135 @@
+## Prefix: prefix sums and difference arrays, the plain way to answer
+## range sums and to apply range updates: a scan makes a table from
+## which the sum of any run of items is one subtraction, and a batch of
+## updates to runs of items is gathered into one difference array and
+## applied by one scan.
+## Import it with an alias of your choice: "px:" u_se< "Prefix".
+## Put libs/Prefix/src on XETAL_PATH ("just path"); the reference is libs/Prefix/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## A prefix table of the items v (Ints or Floats) is the vector p of
+## length 1 + t_ally v whose item k + 1 is the sum of v's first k items:
+## p starts with 0 and ends with the total. The sum of items i to j is
+## then ((j + 1) s_elect p) - i s_elect p, the same work for any run.
+## Positions in the functions here count items from 1; a run from i to
+## j holds the items i, i + 1, ..., j, and i = j + 1 is the empty run.
+
+### Checking positions
+
+## h:r_uns (i, j, n, f): nothing (0) when every run from i to j lies
+## within n items (1 <= i, i <= j + 1, j <= n); error[bad-range] (in
+## function f) otherwise.
+h:r_uns := { (i, j, n, f) ->
+  b := (i < 1) | (j > n) | i > j + 1
+  '| r_/ 0 c_at r_avel b ? "bad-range" []S_IGNAL f c_at ": a run must lie within the " c_at (f_ormat n) c_at " items, from i to j with 1 <= i <= j + 1"
+  0
+}
+
+## h:b_isect (p, x, lo, hi): the vectorized binary search of s_earch:
+## for each x, the least position in lo..hi - 1 of the nondecreasing p
+## whose item is at least x, or hi when there is none; every search
+## halves its interval each round, all at once.
+h:b_isect := { (p, x, lo, hi) ->
+  0 = '| r_/ 0 c_at r_avel lo < hi ? lo
+  m := ((lo + hi) d_iv 2) m_in t_ally p
+  a := (lo < hi) & x <= m s_elect p
+  b := (lo < hi) & 0 = a
+  h:b_isect (p, x, (lo * 0 = b) + b * m + 1, (hi * 0 = a) + a * m)
+}
+
+## h:s_can (s, d): the running sums of s, by doubling (Hillis and
+## Steele): each round adds to every item the one d places before it,
+## d = 1, 2, 4, ..., so about log2 n rounds of whole-array additions.
+## Used instead of '+ s_\, which on Floats takes O(n^2) on today's
+## X_eTaL (ask DS5) and is not much faster on Ints.
+h:s_can := { (s, d) ->
+  d >= t_ally s ? s
+  h:s_can (s + (d r_eshape 0 * f_irst s) c_at (0 - d) d_rop s, d + d)
+}
+
+### Prefix sums
+
+## px:m_ake v: the prefix table of the items v: 0, then the running
+## sums (h:s_can).
+l:m_ake := { v -> 0 c_at h:s_can (v, 1) }
+
+## px:i_tems p: the items back from a prefix table (neighbors'
+## differences).
+l:i_tems := { p -> -2 '- n_wise p }
+
+## px:l_ength p: how many items the table covers.
+l:l_ength := { p -> (t_ally p) - 1 }
+
+## px:t_otal p: the sum of all the items.
+l:t_otal := { p -> f_irst -1 t_ake p }
+
+## k px:p_refix p: the sums of the first k items, for each k (0 to the
+## length); error[bad-range] outside that.
+l:p_refix := { k p ->
+  _ := h:r_uns (1, k, (t_ally p) - 1, "p_refix")
+  (k + 1) s_elect p
+}
+
+## (i, j) px:s_um p: the sums of the items i to j, for each pair (a
+## single i or j pairs with every item of the other); 0 for an empty
+## run (i = j + 1); error[bad-range] when a run is outside the items.
+l:s_um := { (i, j) p ->
+  _ := h:r_uns (i, j, (t_ally p) - 1, "s_um")
+  ((j + 1) s_elect p) - i s_elect p
+}
+
+## x px:s_earch p: for a table of items that are not negative (so p
+## never decreases), the least k whose prefix sum k is at least x, for
+## each x: the item where a running total first reaches x (0 when x is
+## 0 or less, the length + 1 when the total is below x). Binary search,
+## all of x at once.
+l:s_earch := { x p ->
+  o := (s_hape x) r_eshape 1
+  (h:b_isect (p, x, o, o * 1 + t_ally p)) - 1
+}
+
+### Difference arrays
+
+## px:d_ifferences v: each item minus the one before it (the first item
+## as it is), so px:f_romDifferences gives v back.
+l:d_ifferences := { v -> 0 = t_ally v ? v; v - 0 c_at -1 d_rop v }
+
+## px:f_romDifferences d: the items whose differences are d (the
+## running sums).
+l:f_romDifferences := { d -> h:s_can (d, 1) }
+
+## (i, j, x) px:a_ddRanges v: v with x added to the items i to j, for
+## every triple at once (a single i, j or x pairs with every item of
+## the others; an empty run adds nothing); error[bad-range] when a run
+## is outside the items. The updates go into one difference array (x at
+## i, -x after j): sorted by position, the running sums of their amounts
+## at the last event of each position give, by differences, each
+## position's total, written in with one a_mend; one running sum of
+## that array is what every item gains. O(n log n + m log m) for m
+## updates, not O(n) for each. A single update is added directly, in
+## two comparisons and one selection.
+l:a_ddRanges := { (i, j, x) v ->
+  n := t_ally v
+  _ := h:r_uns (i, j, n, "a_ddRanges")
+  m := (t_ally r_avel i + 0 * j) m_ax t_ally r_avel x
+  a := m r_eshape r_avel i + 0 * j
+  b := m r_eshape r_avel j + 0 * i
+  y := m r_eshape r_avel x
+  1 = m ? v + (1 + ((r_ange n) >= f_irst a) & (r_ange n) <= f_irst b) s_elect (0 * y) c_at y
+  e := a c_at b + 1
+  k := w_here e <= n
+  0 = t_ally k ? v
+  g := g_rade k s_elect e
+  s := (g s_elect k) s_elect e
+  c := h:s_can ((g s_elect k) s_elect y c_at 0 - y, 1)
+  z := s != (1 d_rop s) c_at n + 1
+  t := z r_eplicate c
+  d := (0 * v) a_mend (z r_eplicate s, t - (0 * 1 t_ake t) c_at -1 d_rop t)
+  v + h:s_can (d, 1)
+}
+
+### The invariant
+
+## px:v_alid? p: whether p is a prefix table: at least one item, the
+## first 0.
+l:v_alid? := { p -> 0 = t_ally p ? 0; 0 = f_irst p }

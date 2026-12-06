@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run panic-add.xtl"
+exit_code = 1
