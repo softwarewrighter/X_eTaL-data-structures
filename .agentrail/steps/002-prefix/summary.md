@@ -1,0 +1,1 @@
+libs/Prefix: prefix tables, range sums, vectorized search, difference arrays with batch range updates; running sums by doubling because Float '+ s_\ is O(n^2) (new ask DS5). Laws 9 checks, 2 error cases, 2 demos, site group Range queries. Gate ok, no Rust warnings.
