@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X_eTaL data structures</title>
+  <link rel="icon" href="favicon.ico" />
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-data-structures/xetal-data-structures-site-d80968aba256aac2.js';
+const wasm = await init({ module_or_path: '/X_eTaL-data-structures/xetal-data-structures-site-d80968aba256aac2_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  
+  <link rel="stylesheet" href="/X_eTaL-data-structures/style-ee00b5890defe4eb.css" integrity="sha384-/aZUMRxNaHVr5/6gda74NpOAfwRwc3fLBvs4dEh5PzvSaY24yKt/mPC+tA/W8dpY"/>
+  <!-- JuliaMono (style.css) and KaTeX, both from jsDelivr, nothing redistributed here. -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/cormullion/juliamono@v0.63.2/webfonts/JuliaMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css" integrity="sha384-rdqqrpVNEfmY6hsVFS50HU5L84tWeMdr4XpF+TJPvLR6e8YxPgRyDzzpawPHMQE6" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.js" integrity="sha384-oeXTyN/gxEn/v98/oDFW+7XVfZrp59R6Tporzsg2uNs9g+G9Xel/Afxdamc4Mags" crossorigin="anonymous"></script>
+<link rel="modulepreload" href="/X_eTaL-data-structures/xetal-data-structures-site-d80968aba256aac2.js" crossorigin="anonymous" integrity="sha384-4//OpjTtBRIGSKCOsW5vbydU/eBkRuX7uQg60qH7I2RLObhBpUpjmyYDTQVMNxVn"><link rel="preload" href="/X_eTaL-data-structures/xetal-data-structures-site-d80968aba256aac2_bg.wasm" crossorigin="anonymous" integrity="sha384-B9q2RAQjPwJV4+lJPjo3Kb7kx+zYK29Za3J8+VRezqCPqZkbApsYiMUWZ9enmSss" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
