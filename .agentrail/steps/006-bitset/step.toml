@@ -1,4 +1,4 @@
-number = 5
+number = 6
 slug = "bitset"
 status = "pending"
 description = "libs/BitSet: sets of 1 to n as Int words (X_eTaL-libraries' Bits for word ope..."

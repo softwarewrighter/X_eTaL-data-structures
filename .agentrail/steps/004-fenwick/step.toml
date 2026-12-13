@@ -1,4 +1,4 @@
-number = 3
+number = 4
 slug = "fenwick"
 status = "pending"
 description = "libs/Fenwick: binary indexed tree over one vector (point update, prefix query..."

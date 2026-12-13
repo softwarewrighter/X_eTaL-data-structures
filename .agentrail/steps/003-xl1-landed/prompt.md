@@ -1,0 +1,1 @@
+XL1 landed in X_eTaL-libraries ce4d208 (n:g_cd and n:l_cm on whole arrays; needs X_eTaL b43a5346 or later). Pin X_eTaL to b43a5346 and X_eTaL-libraries to ce4d208, each in its own commit with every baseline re-run; then drop Rational's private h:g_cd and h:e_uclid for Numbers' n:g_cd, mark XL1 landed in docs/xetal-libraries-asks.md, update Rational's pages and CHANGES.md.

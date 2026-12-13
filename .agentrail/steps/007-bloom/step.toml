@@ -1,4 +1,4 @@
-number = 6
+number = 7
 slug = "bloom"
 status = "pending"
 description = "libs/Bloom: a Bloom filter over a BitSet with k hashes, its measured false-po..."

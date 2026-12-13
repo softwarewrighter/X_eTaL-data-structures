@@ -1,0 +1,8 @@
+number = 3
+slug = "xl1-landed"
+status = "in-progress"
+description = "XL1 landed in X_eTaL-libraries ce4d208 (n:g_cd and n:l_cm on whole arrays; ne..."
+role = "production"
+context_files = []
+created_at = "2026-12-13T11:02:27"
+commits = []

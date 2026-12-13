@@ -1,4 +1,4 @@
-number = 4
+number = 5
 slug = "segment-tree"
 status = "pending"
 description = "libs/SegmentTree: flat segment tree (1-origin heap layout, as Heap) for range..."
