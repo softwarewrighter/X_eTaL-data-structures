@@ -10,6 +10,12 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
+## 2026-12-13
+
+- `vendor` X_eTaL-libraries to ce4d208 (XL1: Numbers' g_cd and l_cm on whole arrays). Every library's baselines pass unchanged.
+- `vendor` X_eTaL to b43a534 (needed by X_eTaL-libraries ce4d208). Every library's baselines pass unchanged.
+- `plan` Step 3 inserted (xl1-landed): XL1 landed in X_eTaL-libraries ce4d208; pin it and drop Rational's private gcd. Fenwick and the rest move up one.
+
 ## 2026-12-05
 
 - `chore` saga: complete core step 2 (prefix).
