@@ -13,8 +13,9 @@
 ## and the selectors n_umer and d_enom know this; everything else goes
 ## through them. Numerators and denominators are X_eTaL's 64-bit Ints,
 ## so a result (or a product of denominators on the way) past about
-## 9.2e18 is an overflow error. The gcd is private (h:g_cd, whole
-## arrays); the lcm in t_otal comes from X_eTaL-libraries' Numbers.
+## 9.2e18 is an overflow error. The gcd and the lcm in t_otal come from
+## X_eTaL-libraries' Numbers, which runs Euclid on whole arrays; a
+## single number takes a private shortcut (h:g_cd).
 
 "nu:" u_se< "Numbers"
 
@@ -44,36 +45,20 @@ h:j_oin := { (n, d, i) ->
   t c_at " " c_at h:j_oin (n, d, i + 1)
 }
 
-## h:g_cd (a, b): the greatest common divisors, item by item (a single
-## number pairs with every item), by Euclid's algorithm on the whole
-## arrays at once (h:e_uclid), or on the one pair of a single number
-## (h:p_air, which is faster for one). X_eTaL-libraries' Numbers g_cd runs
-## Euclid one pair at a time through e_ach; this private copy is asked
-## for there (docs/xetal-libraries-asks.md, XL1).
+## h:g_cd (a, b): the greatest common divisors, item by item: Numbers'
+## g_cd, which runs Euclid on the whole arrays, but for a single pair,
+## where Euclid's plain recursion (h:p_air) is faster (asked of
+## X_eTaL-libraries as XL2, docs/xetal-libraries-asks.md).
 h:g_cd := { (a, b) ->
   x := r_avel a + 0 * b
-  y := r_avel b + 0 * a
   w := s_hape a + 0 * b
-  1 = t_ally x ? w r_eshape (f_irst x) h:p_air f_irst y
-  w r_eshape h:e_uclid (x, y, 0 * x, r_ange t_ally x)
+  1 = t_ally x ? w r_eshape (f_irst x) h:p_air f_irst r_avel b + 0 * a
+  a nu:g_cd b
 }
 
 ## a h:p_air b: the gcd of two numbers, Euclid's algorithm one step at
 ## a time.
 h:p_air := { a b -> b = 0 ? a_bs a; b h:p_air a m_od b }
-
-## h:e_uclid (a, b, g, i): g with the gcd of each pair (a, b) written at
-## its position in i: each round the pairs whose b is 0 are done (their
-## gcd is a's size), and every other pair takes one step, (b, a mod b),
-## so a round costs the pairs still going, not the whole batch.
-h:e_uclid := { (a, b, g, i) ->
-  0 = t_ally i ? g
-  z := b = 0
-  d := w_here z
-  r := w_here 0 = z
-  c := r s_elect b
-  h:e_uclid (c, (r s_elect a) m_od c, g a_mend (d s_elect i, a_bs d s_elect a), r s_elect i)
-}
 
 ### Constructors and selectors
 

@@ -107,9 +107,10 @@ with the gate, docs, a commit to main and a push.
   index arrays, every cell in use or free, list order by pointer
   jumping, 1024000 cells in 2.81 s; one-cell changes O(n) until DS3
   and DS4, a native vector 2 to 3 times faster today), Rational (done:
-  batches by the same functions; lowest terms by a private
-  whole-array Euclid, 5 times faster than Numbers' item-by-item g_cd
-  for p_lus of 1024000, asked of X_eTaL-libraries as XL1), Interval (done:
+  batches by the same functions; lowest terms by a whole-array
+  Euclid, 5 times faster than the item-by-item one for p_lus of
+  1024000: privately at first, from Numbers' g_cd since XL1 landed,
+  with a one-pair shortcut asked as XL2), Interval (done:
   bounds as Float arrays, a batch at the speed of a few whole-array
   operations, 8192000 products 5.43 s; the parallel-resistors demo).
 - Saga 2, core structures (active, saga `core`, from 2026-12-04):
@@ -181,6 +182,10 @@ with the gate, docs, a commit to main and a push.
   a private whole-array Euclid for now, and adopting it in Numbers is
   asked of X_eTaL-libraries in the new `docs/xetal-libraries-asks.md`
   (XL1); Rational imports Numbers' `g_cd` again once it lands.
+- 2026-12-13: XL1 landed in X_eTaL-libraries ce4d208 (it needs X_eTaL
+  b43a534); both pinned, Rational imports Numbers' `g_cd` and keeps
+  only a one-pair shortcut, asked as XL2 (one number at a time was
+  2.3 times slower without it).
 
 ## Open questions for the user
 

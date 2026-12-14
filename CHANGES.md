@@ -12,6 +12,7 @@ archive), `vendor` a move of the pinned X_eTaL or X_eTaL-libraries.
 
 ## 2026-12-13
 
+- `lib` Rational: lowest terms from X_eTaL-libraries' Numbers `g_cd` again, now that it runs Euclid on whole arrays (XL1 landed, ce4d208); the private `h:e_uclid` is gone. A single pair keeps Euclid's plain recursion (`h:g_cd` calls `h:p_air`), since through Numbers' `g_cd` 16000 numbers added one at a time took 2.03 s against 0.87 s: new ask XL2. Measured, best of three: `p_lus` of 1024000 3.64 s (3.46 s with the private copy), `t_otal` of 1024000 1.11 s (1.00 s). Two error baselines rebased after review: only their source line moved (31 to 32). Rational's page re-measured; asks and plan updated.
 - `vendor` X_eTaL-libraries to ce4d208 (XL1: Numbers' g_cd and l_cm on whole arrays). Every library's baselines pass unchanged.
 - `vendor` X_eTaL to b43a534 (needed by X_eTaL-libraries ce4d208). Every library's baselines pass unchanged.
 - `plan` Step 3 inserted (xl1-landed): XL1 landed in X_eTaL-libraries ce4d208; pin it and drop Rational's private gcd. Fenwick and the rest move up one.

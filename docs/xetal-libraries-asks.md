@@ -6,7 +6,7 @@ the sibling repository this one imports from (plan A3: reuse before
 writing). This repository does not change X_eTaL-libraries: each ask
 is filed here (and taken to `../X_eTaL-libraries`), the library here
 uses the workaround noted below, and the workaround is removed when
-the ask lands in the pinned commit (`LIBRARIES_COMMIT`, now c7e812e).
+the ask lands in the pinned commit (`LIBRARIES_COMMIT`, now ce4d208).
 
 Asks of X_eTaL itself are in [`xetal-asks.md`](xetal-asks.md); what
 X_eTaL-algorithms asks of this repository is in
@@ -20,7 +20,8 @@ the workaround in use.
 
 | # | Status | Kind | Ask | Libraries | Workaround |
 | - | ------ | ---- | --- | --------- | ---------- |
-| XL1 | open | speed | Numbers' `g_cd` (and `l_cm`, which calls it) on whole arrays: Euclid's algorithm on every pair at once, not one pair at a time through `e_ach` | Rational (lowest terms after every operation) | a private copy in Rational (`h:g_cd`, `h:e_uclid`) |
+| XL1 | landed (ce4d208) | speed | Numbers' `g_cd` (and `l_cm`, which calls it) on whole arrays: Euclid's algorithm on every pair at once, not one pair at a time through `e_ach` | Rational (lowest terms after every operation) | none: Rational imports it again (its private `h:e_uclid` is gone) |
+| XL2 | open | speed | Numbers' `g_cd` on a single pair: Euclid's plain recursion, as before XL1, when the arguments hold one pair | Rational (one number at a time, as its demos work) | a private shortcut in Rational (`h:g_cd` calls `h:p_air` for one pair, else `nu:g_cd`) |
 
 ## Details
 
@@ -82,3 +83,33 @@ Workaround: `h:g_cd` and `h:e_uclid` in
 `libs/Rational/src/Rational.xtl` (with `h:p_air` for one pair). When
 Numbers' `g_cd` works on whole arrays in the pinned X_eTaL-libraries,
 Rational goes back to importing it and drops the private copy.
+
+Landed in X_eTaL-libraries ce4d208 (pinned 2026-12-13, with X_eTaL
+b43a534, which it needs): 128000 pairs take 0.24 s and 1024000 take
+1.42 s there. Rational now calls `nu:g_cd` for every batch and
+`h:e_uclid` is gone. Measured here on the same inputs, best of three:
+`ra:p_lus` on batches of 1024000 takes 3.64 s (3.46 s with the private
+copy) and `ra:t_otal` of 1024000 1.11 s (1.00 s). One pair is XL2.
+
+### XL2: Numbers' g_cd on a single pair
+
+Found while taking XL1 (2026-12-13). Numbers' whole-array `g_cd` has
+no shortcut for one pair, so code that works on one number at a time
+pays the array work on every call. With every gcd through `nu:g_cd`,
+16000 single Rational numbers added one at a time took 2.03 s; with
+Euclid's plain recursion for a single pair, 0.87 s:
+
+```
+"nu:" u_se< "Numbers"
+u:l_oop := { (s, i) -> i = 0 ? s; u:l_oop (s + (i * 7919) nu:g_cd 1 + i m_od 97, i - 1) }
+u:l_oop (0, 16000)
+```
+
+This takes 1.52 s for its 16000 single gcds (X_eTaL b43a534,
+X_eTaL-libraries ce4d208, starting xetal included).
+
+Ask: when both arguments hold one pair (`1 = t_ally r_avel a + 0 *
+b`), Numbers' `g_cd` uses the recursive form, keeping the shape.
+
+Workaround: Rational's `h:g_cd` does exactly that and otherwise calls
+`nu:g_cd`; `h:p_air` is the recursion. Both go when XL2 lands.

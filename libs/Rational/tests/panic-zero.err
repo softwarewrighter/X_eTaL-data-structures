@@ -1,7 +1,7 @@
 error[zero-denominator]: m_ake: a denominator is 0
-  --> ../src/Rational.xtl:31:32
+  --> ../src/Rational.xtl:32:32
    |
-31 |   '| r_/ 0 c_at r_avel d = 0 ? "zero-denominator" []S_IGNAL f c_at ": a denominator is 0"
+32 |   '| r_/ 0 c_at r_avel d = 0 ? "zero-denominator" []S_IGNAL f c_at ": a denominator is 0"
    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-zero.xtl:4:1
    |
